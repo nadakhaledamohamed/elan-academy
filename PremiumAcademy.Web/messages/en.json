@@ -743,5 +743,86 @@
       "Payment through PayPal and refunds",
       "Conduct in lessons and child safety"
     ]
+  },
+  "chat": {
+    "title": "Élan Advisor",
+    "subtitle": "Academy guide · answers instantly",
+    "open": "Open the academy advisor",
+    "close": "Close the advisor",
+    "placeholder": "Ask about courses, fees or booking…",
+    "send": "Send",
+    "clear": "Clear conversation",
+    "typing": "The advisor is writing",
+    "note": "Answers come from the academy's published information. Your conversation is saved only in this browser.",
+    "welcome": "Assalamu alaikum, and welcome to Élan Academy. I can help you choose a course, explain plans and fees, or walk you through booking a free trial. What would you like to know?",
+    "welcomeBack": "Welcome back. Your earlier conversation is above. How can I help today?",
+    "quick": {
+      "courses": "Explore courses",
+      "trial": "Book free trial",
+      "pricing": "Pricing & plans",
+      "contact": "Contact support",
+      "path": "Learning path recommendation"
+    },
+    "act": {
+      "allCourses": "See all courses",
+      "fees": "Open Plans & Fees",
+      "book": "Open the booking form",
+      "whatsapp": "Message on WhatsApp",
+      "email": "Send an email",
+      "faq": "Read the FAQ",
+      "tutor": "Our Tutor page",
+      "about": "About the academy",
+      "advisor": "Recommend a path for me",
+      "prefill": "Prepare my booking",
+      "viewCourse": "View course"
+    },
+    "a": {
+      "greeting": "Wa alaikum assalam. How can I help you today?",
+      "thanks": "You are most welcome. If anything else comes to mind, just ask.",
+      "courses": "We teach five courses, all live and one-to-one, for children and adults. Choose one to see what it covers, or let me recommend a path.",
+      "pricing": "Plans are monthly and depend on two choices: lessons per week (1 to 5) and lesson length (30, 45 or 60 minutes). Prices run from {min} to {max} a month, and the trial lesson is free. These prices are provisional until launch.",
+      "schedule": "You choose your lesson times from the tutor's available times, shown in your own time zone. Lessons run on fixed days each week, from one to five lessons a week.",
+      "enroll": "Booking a free trial takes five short steps:\n1. Choose a course (or “Not sure yet”).\n2. Tell us about the student.\n3. Pick your preferred days and time.\n4. Leave your email and WhatsApp number.\n5. Review and send.\nNo payment is taken. I can prepare the form with your details if you like.",
+      "trial": "The first lesson is free and comes before any payment. You meet the tutor, she assesses the student's level, and you decide afterwards whether to continue.",
+      "method": "Every student follows four moves: an assessment in the trial lesson, a personal plan, live one-to-one teaching where mistakes are corrected as they happen, and regular review with clear feedback.",
+      "tutor": "Every lesson is taught by the academy's one tutor, so the student is never passed between teachers. Her full profile will be published on the Our Tutor page.",
+      "contact": "You can reach the academy directly on WhatsApp or by email. WhatsApp is usually quickest.",
+      "payment": "Payment is made securely through PayPal, in US dollars. The academy never sees or stores card details.",
+      "policy": "The academy's rescheduling, cancellation and refund terms are being finalised and will be published before launch. For now, please ask the academy directly.",
+      "device": "You need a computer, tablet or phone with a steady internet connection and a working microphone. A larger screen makes reading easier.",
+      "age": "Both children and adults are welcome, at any level. Complete beginners start with the Foundation course.",
+      "fallback": "I may not have that detail yet. I can help with courses, fees, schedules, the free trial and booking, or you can ask the academy directly.",
+      "courseIntro": "{name}: {desc}",
+      "suggest": "This may be relevant to what you are looking for:",
+      "error": "I could not reach the live assistant just now, so here is what the academy has published:"
+    },
+    "advisor": {
+      "start": "Gladly. Three short questions and I will suggest a path.",
+      "q1": "Who is the student?",
+      "child": "A child (under 18)",
+      "adult": "An adult",
+      "q2": "How well can they read Arabic or the Quran now?",
+      "beginner": "Not at all yet",
+      "some": "A little, slowly",
+      "confident": "Confidently",
+      "q3": "What is the main goal?",
+      "read": "Learn to read the Quran",
+      "recite": "Recite more accurately",
+      "memorise": "Memorise the Quran",
+      "arabic": "Learn the Arabic language",
+      "understand": "Understand Islam better",
+      "one": "I would suggest {first}.",
+      "two": "I would suggest starting with {first}, then moving on to {second}.",
+      "childNote": "For children, shorter lessons a few times a week often work well; the tutor will advise after the trial.",
+      "confirm": "The trial lesson confirms the right starting point before any payment."
+    },
+    "lead": {
+      "askName": "Before the form, may I take three details so it is ready for you? First, what is your name?",
+      "askEmail": "Thank you, {name}. What is your email address?",
+      "badEmail": "That does not look like an email address. Could you check it?",
+      "askGoal": "And what would you like to achieve from the lessons?",
+      "done": "Thank you. I have added your name, email and goal to the booking form. Open it to choose your days and times.",
+      "skip": "Skip and open the form"
+    }
   }
 }

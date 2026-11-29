@@ -56,6 +56,16 @@ export function BookingPage() {
     setF((p) => ({ ...p, zone }));
     const all = (Intl as unknown as { supportedValuesOf?: (k: string) => string[] }).supportedValuesOf?.('timeZone') ?? [];
     setZones(all.includes(zone) ? all : [zone, ...all]);
+    // Details gathered by the advisor arrive as ?name=&email=&goal=&course= and prefill the form.
+    const q = new URLSearchParams(window.location.search);
+    const course = q.get('course');
+    setF((p) => ({
+      ...p,
+      studentName: q.get('name')?.slice(0, 80) ?? p.studentName,
+      email: q.get('email')?.slice(0, 120) ?? p.email,
+      goal: q.get('goal')?.slice(0, 300) ?? p.goal,
+      course: courses.some((c) => c.slug === course) ? (course as CourseSlug) : p.course,
+    }));
     // A plan chosen on the fees table arrives as ?plan=w2-m45 (2 lessons a week, 45 minutes).
     const m = /^w([1-5])-m(30|45|60)$/.exec(new URLSearchParams(window.location.search).get('plan') ?? '');
     if (m) setPlan(`${t('fees.perWeek', { count: Number(m[1]) })} · ${t('fees.minutes', { count: Number(m[2]) })}`);

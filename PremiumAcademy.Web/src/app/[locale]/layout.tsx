@@ -7,6 +7,7 @@ import { routing, dirOf } from '@/i18n/routing';
 import { Providers } from '@/components/providers';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 import '../globals.css';
 
 type Params = Promise<{ locale: string }>;
@@ -39,6 +40,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <Header />
             <main id="main">{children}</main>
             <Footer />
+            <ChatWidget />
           </Providers>
         </NextIntlClientProvider>
       </body>

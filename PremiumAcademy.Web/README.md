@@ -24,6 +24,8 @@ Requires Node 20 or newer. TypeScript is pinned to 5.x because Next.js 15 does n
 | `src/components/geometry` | `Rosette`, `Halo` and `CourseEmblem` (one cover artwork per course) |
 | `src/components/scroll.tsx` | Lenis smooth scrolling, scroll progress bar, GSAP ScrollTrigger scrub and parallax, word-by-word text reveal |
 | `src/components/motion.tsx` | Shared Framer Motion pieces: reveal, stagger, counter, tilt, magnetic |
+| `src/components/chat/ChatWidget.tsx` | The Élan Advisor: floating chat on every page, quick actions, course advisor, booking hand-off, saved history |
+| `src/lib/advisor.ts` | The advisor's built-in engine: English and Arabic topic matching and the learning-path rule |
 | `src/components/home` | Homepage sections; `CourseCards.tsx` is the parchment course section |
 | `src/components/layout` | Header, full-screen menu, language and theme switches, footer |
 | `src/i18n` | Locale routing, request config and locale-aware `Link` |
@@ -45,6 +47,10 @@ Built: design system, both themes, English and Arabic (RTL), and every public pa
 | `/privacy`, `/terms` | Holding pages that list what the final text will cover |
 
 The booking and contact forms have no server yet. They write the request into WhatsApp or the visitor's email app and say so on screen; nothing is reported as sent by the site. Stage 3 replaces this with the API.
+
+## The advisor and AI
+
+The advisor answers from the academy's published content and needs no server. To have open questions answered by an AI model, deploy `../chat-proxy` and set `NEXT_PUBLIC_CHAT_API_URL`; the provider key stays on that server. Without it, or if it is unreachable, the built-in answers are used.
 
 ## Placeholders to replace
 
