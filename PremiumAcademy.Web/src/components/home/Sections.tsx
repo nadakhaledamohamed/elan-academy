@@ -3,9 +3,9 @@
 import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, CalendarClock, Check, Gift, MessageCircle, Plus, Quote, Route, UserCheck } from 'lucide-react';
+import { ArrowRight, CalendarClock, Check, Gift, MessageCircle, Plus, Quote, RefreshCcw, Route, Search, UserCheck, Video } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { contact, courses } from '@/content/site';
+import { contact, courses, metrics } from '@/content/site';
 import { Halo, Rosette } from '@/components/geometry/Rosette';
 import { Counter, Magnetic, Reveal, Stagger, StaggerItem, Tilt, ease } from '@/components/motion';
 import { RevealText, useScrub } from '@/components/scroll';
@@ -13,7 +13,7 @@ import { cn } from '@/lib/cn';
 
 type TD = { t: string; d: string };
 
-function Heading({ label, title, lead, center }: { label: string; title: string; lead?: string; center?: boolean }) {
+export function Heading({ label, title, lead, center }: { label: string; title: string; lead?: string; center?: boolean }) {
   return (
     <div className={cn('flex max-w-2xl flex-col gap-4', center && 'mx-auto items-center text-center')}>
       <Reveal><p className="eyebrow">{label}</p></Reveal>
@@ -42,26 +42,133 @@ export function Marquee() {
   );
 }
 
-/** Animated counters. Every figure describes the service itself; none is an invented result. */
+/** Academy introduction beside the four headline figures. A figure appears only once it is confirmed in content/site.ts. */
 export function Stats() {
   const t = useTranslations();
-  const items = t.raw('stats.items') as Array<{ n: number; s: string; l: string }>;
   return (
     <section className="section !pb-0">
       <div className="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <Heading label={t('intro.label')} title={t('intro.title')} lead={t('intro.p1')} />
-        <Stagger className="grid grid-cols-2 gap-4">
-          {items.map((it) => (
-            <StaggerItem key={it.l}>
-              <Tilt className="glass h-full rounded-3xl p-6" max={5}>
-                <p className="gold-text on-light text-[clamp(2.2rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em]">
-                  <Counter value={it.n} suffix={it.s} />
-                </p>
-                <p className="mt-3 text-[0.95rem] leading-snug text-muted">{it.l}</p>
-              </Tilt>
-            </StaggerItem>
-          ))}
+        <div className="flex flex-col gap-5">
+          <Heading label={t('intro.label')} title={t('intro.title')} lead={t('intro.p1')} />
+          <Reveal delay={0.2}>
+            <Link href="/about" className="btn btn-ghost">{t('intro.link')}<ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" /></Link>
+          </Reveal>
+        </div>
+        <div>
+          <Stagger className="grid grid-cols-2 gap-4">
+            {metrics.map((m) => (
+              <StaggerItem key={m.key}>
+                <Tilt className="glass h-full rounded-3xl p-6" max={5}>
+                  {m.value === null ? (
+                    <>
+                      <p className="gold-text text-[clamp(2.2rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em]" aria-hidden="true">—</p>
+                      <p className="mt-3 text-[0.98rem] font-semibold leading-snug">{t(`metrics.items.${m.key}`)}</p>
+                      <p className="mt-2 inline-block rounded-full border border-dashed border-gold/60 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-gold">{t('metrics.pending')}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="gold-text text-[clamp(2.2rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em]" dir="ltr">
+                        <Counter value={m.value} suffix={m.suffix} />
+                      </p>
+                      <p className="mt-3 text-[0.98rem] font-semibold leading-snug">{t(`metrics.items.${m.key}`)}</p>
+                    </>
+                  )}
+                </Tilt>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const methodIcons = [Search, Route, Video, RefreshCcw];
+
+/** Learning method: four moves, numbered, with a line of geometry between them. */
+export function Method() {
+  const t = useTranslations('method');
+  const steps = t.raw('steps') as TD[];
+  const tools = t.raw('tools') as string[];
+  return (
+    <section className="section">
+      <div className="container-page">
+        <Heading label={t('label')} title={t('title')} lead={t('lead')} center />
+        <Stagger className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4" gap={0.12}>
+          {steps.map((s, i) => {
+            const Icon = methodIcons[i];
+            return (
+              <StaggerItem key={s.t}>
+                <Tilt className="glass spot group relative h-full rounded-3xl p-7" max={5}>
+                  <span className="absolute end-6 top-5 text-[3.2rem] font-extrabold leading-none tracking-[-0.05em] text-gold/15 transition-colors duration-500 group-hover:text-gold/35" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent transition-transform duration-500 ease-elan group-hover:-translate-y-1 group-hover:rotate-6">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3 className="h-card mt-6">{s.t}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{s.d}</p>
+                </Tilt>
+              </StaggerItem>
+            );
+          })}
         </Stagger>
+        <Reveal className="mt-8">
+          <div className="glass flex flex-wrap items-center gap-x-8 gap-y-3 rounded-3xl px-7 py-5">
+            <p className="text-[0.95rem] font-semibold text-gold">{t('toolsTitle')}</p>
+            <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[0.92rem] text-muted">
+              {tools.map((x) => (
+                <li key={x} className="flex items-center gap-2"><Check size={15} className="text-accent" aria-hidden="true" />{x}</li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** A slim call-to-action band used between sections. */
+export function MidCta() {
+  const t = useTranslations('cta2');
+  return (
+    <section className="pb-4">
+      <div className="container-page">
+        <Reveal>
+          <div className="relative flex flex-wrap items-center justify-between gap-6 overflow-hidden rounded-[28px] p-px" style={{ background: 'linear-gradient(120deg, var(--gold-lo), transparent 40%, transparent 60%, var(--gold-hi))' }}>
+            <div className="glass relative flex w-full flex-wrap items-center justify-between gap-6 rounded-[27px] !bg-bg px-7 py-7 md:px-10">
+              <div>
+                <p className="h-card !text-[1.35rem]">{t('title')}</p>
+                <p className="mt-1 text-[0.96rem] text-muted">{t('body')}</p>
+              </div>
+              <Magnetic>
+                <Link href="/book" className="btn btn-gold">{t('button')}<ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" /></Link>
+              </Magnetic>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** "Not sure where to begin?" prompt. */
+export function Guide() {
+  const t = useTranslations('guide');
+  return (
+    <section className="section !pt-0">
+      <div className="container-page">
+        <Reveal>
+          <div className="on-emerald emerald-panel relative grid items-center gap-8 overflow-hidden rounded-[32px] border border-white/10 p-8 md:grid-cols-[1fr_auto] md:p-12">
+            <Halo className="pointer-events-none absolute -start-40 top-1/2 w-[520px] -translate-y-1/2 text-white/10" />
+            <div className="relative">
+              <RevealText text={t('title')} className="h-section" />
+              <p className="lead mt-3 max-w-xl">{t('body')}</p>
+            </div>
+            <div className="relative flex flex-wrap gap-3">
+              <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-gold"><MessageCircle size={18} aria-hidden="true" />{t('whatsapp')}</a>
+              <Link href="/book" className="btn btn-ghost">{t('trial')}</Link>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

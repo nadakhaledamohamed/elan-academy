@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform, type Variants } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -44,7 +44,7 @@ function Corner({ className }: { className: string }) {
 }
 
 /** One course card: pointer tilt with a moving sheen, on top of the entrance animation. */
-function Card({ slug, name, desc, cta, reduce }: { slug: CourseSlug; name: string; desc: string; cta: string; reduce: boolean }) {
+export function CourseCard({ slug, name, desc, cta, reduce, className }: { slug: CourseSlug; name: string; desc: string; cta: string; reduce: boolean; className?: string }) {
   const ref = useRef<HTMLLIElement>(null);
   const px = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
   const py = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
@@ -66,9 +66,9 @@ function Card({ slug, name, desc, cta, reduce }: { slug: CourseSlug; name: strin
     py.set(0);
   };
   return (
-    <motion.li ref={ref} variants={reduce ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } } : card} onPointerMove={onMove} onPointerLeave={reset} style={{ perspective: 1000 }}>
+    <motion.li ref={ref} className={className} variants={reduce ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } } : card} onPointerMove={onMove} onPointerLeave={reset} style={{ perspective: 1000 }}>
       <motion.div className="h-full" style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }} whileTap={{ scale: 0.985 }}>
-        <Link href="/courses" className="course-card group">
+        <Link href={`/courses/${slug}`} className="course-card group">
           {/* The frame is always visible, so a picture can never be left hidden by an animation that did not run. */}
           <div className="course-photo">
             <motion.img
@@ -107,6 +107,17 @@ function Card({ slug, name, desc, cta, reduce }: { slug: CourseSlug; name: strin
 export function CourseCards() {
   const t = useTranslations('courses');
   const reduce = !!useReducedMotion();
+  const rtl = useLocale() === 'ar';
+  const track = useRef<HTMLUListElement>(null);
+  const progress = useSpring(useMotionValue(0.2), { stiffness: 120, damping: 24 });
+  const onScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    progress.set(max > 0 ? Math.max(0.2, Math.abs(el.scrollLeft) / max) : 1);
+  };
+  // +1 = towards the next card in reading order, whichever way the language runs.
+  const move = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * (rtl ? -320 : 320), behavior: 'smooth' });
   const words = t('title').split(' ');
   // GSAP ScrollTrigger: the background figure turns slowly as the section passes.
   const halo = useScrub<HTMLDivElement>({ rotate: -20, y: -40 }, { rotate: 30, y: 60 });
@@ -141,11 +152,37 @@ export function CourseCards() {
           </motion.div>
         </motion.div>
 
-        <motion.ul className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5" variants={grid} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px', amount: 0.08 }}>
+        {/* Featured-courses carousel: a native snap scroller with buttons, arrow keys and a progress line. */}
+        <motion.ul
+          ref={track}
+          onScroll={onScroll}
+          tabIndex={0}
+          aria-label={t('label')}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') move(rtl ? -1 : 1);
+            if (e.key === 'ArrowLeft') move(rtl ? 1 : -1);
+          }}
+          className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 py-8 md:-mx-8 md:px-8"
+          variants={grid}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-60px', amount: 0.08 }}
+        >
           {courses.map((c) => (
-            <Card key={c.slug} slug={c.slug} name={t(`items.${c.slug}.name`)} desc={t(`items.${c.slug}.desc`)} cta={t('view')} reduce={reduce} />
+            <CourseCard key={c.slug} className="w-[78vw] max-w-[300px] shrink-0 snap-start" slug={c.slug} name={t(`items.${c.slug}.name`)} desc={t(`items.${c.slug}.desc`)} cta={t('view')} reduce={reduce} />
           ))}
         </motion.ul>
+        <div className="flex items-center gap-5">
+          <div className="h-px flex-1 overflow-hidden bg-[color:var(--lib-card-line)]" aria-hidden="true">
+            <motion.div className="h-full origin-left bg-[color:var(--lib-rule)] rtl:origin-right" style={{ scaleX: progress }} />
+          </div>
+          <button type="button" onClick={() => move(-1)} aria-label={t('prev')} className="flex h-12 w-12 items-center justify-center rounded-full border border-[color:var(--lib-card-line-hover)] text-[color:var(--lib-gold)] transition-transform duration-300 hover:-translate-y-0.5 active:scale-95">
+            <ArrowRight size={18} aria-hidden="true" className="-scale-x-100 rtl:scale-x-100" />
+          </button>
+          <button type="button" onClick={() => move(1)} aria-label={t('next')} className="flex h-12 w-12 items-center justify-center rounded-full border border-[color:var(--lib-card-line-hover)] text-[color:var(--lib-gold)] transition-transform duration-300 hover:-translate-y-0.5 active:scale-95">
+            <ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
+          </button>
+        </div>
 
         {/* Closing rule: the lines grow outward from the seal, which turns into place. */}
         <motion.div className="mt-12 flex items-center gap-5" aria-hidden="true" initial="hidden" whileInView="show" viewport={view} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.15 } } }}>

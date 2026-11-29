@@ -256,3 +256,31 @@
   .course-card, .course-photo::after { transition-duration: 0.01ms; }
   .course-card:hover { transform: none; }
 }
+
+/* ---------- Forms, chips and inner-page pieces ---------- */
+@layer components {
+  .field {
+    @apply w-full rounded-2xl px-4 py-3.5 text-[1rem] text-ink outline-none;
+    background: rgb(var(--card) / var(--card-a));
+    border: 1px solid rgb(var(--line) / calc(var(--line-a) + 0.1));
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .field::placeholder { color: rgb(var(--muted) / 0.7); }
+  .field:focus { border-color: rgb(var(--gold)); box-shadow: 0 0 0 4px rgb(var(--gold) / 0.16); }
+  .field[aria-invalid='true'] { border-color: #d9654f; }
+  .field-label { @apply mb-2 block text-[0.9rem] font-semibold; }
+  .field-error { @apply mt-2 text-[0.85rem] font-medium; color: #d9654f; }
+  [data-theme='dark'] .field-error, .on-emerald .field-error { color: #ff9c85; }
+  .chip {
+    @apply inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-[0.94rem] font-semibold;
+    background: rgb(var(--card) / var(--card-a));
+    border: 1px solid rgb(var(--line) / calc(var(--line-a) + 0.1));
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+  }
+  .chip:hover { transform: translateY(-2px); border-color: rgb(var(--gold) / 0.7); }
+  .chip[data-on='true'] { color: #1b1403; border-color: transparent; background: linear-gradient(135deg, var(--gold-hi), var(--gold-mid) 55%, var(--gold-lo)); }
+  .chip:has(:focus-visible) { outline: 2px solid rgb(var(--gold)); outline-offset: 3px; }
+  .check-li { @apply flex items-start gap-3; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}

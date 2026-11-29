@@ -19,7 +19,12 @@
     "themeDark": "Night",
     "switchTheme": "Switch between day and night theme",
     "switchLanguage": "Change language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "fees": "Plans & Fees",
+    "faq": "FAQ",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "breadcrumb": "Breadcrumb"
   },
   "hero": {
     "badge": "Free trial lesson · One-to-one · Live online",
@@ -64,23 +69,6 @@
       }
     ]
   },
-  "philosophy": {
-    "label": "Philosophy",
-    "items": [
-      {
-        "t": "Precision first.",
-        "d": "Every sound, letter and rule is placed correctly before anything is built on it."
-      },
-      {
-        "t": "Then fluency.",
-        "d": "Repetition with purpose turns careful work into ease."
-      },
-      {
-        "t": "Then confidence.",
-        "d": "A student who knows why they are right carries it into everything else."
-      }
-    ]
-  },
   "courses": {
     "label": "Our courses",
     "title": "Five paths, one standard.",
@@ -120,7 +108,9 @@
       }
     },
     "open": "Open {name}",
-    "lead": "Five courses, from the first letters to confident recitation, each taught one-to-one and paced to the student."
+    "lead": "Five courses, from the first letters to confident recitation, each taught one-to-one and paced to the student.",
+    "prev": "Previous course",
+    "next": "Next course"
   },
   "why": {
     "label": "Why Élan",
@@ -157,25 +147,32 @@
     "link": "Read her profile"
   },
   "method": {
-    "label": "Method",
-    "title": "Built in four moves.",
+    "label": "Learning method",
+    "title": "A method built around one student.",
     "steps": [
       {
         "t": "Assess",
-        "d": "The trial lesson finds the student's true starting point."
+        "d": "The trial lesson finds the student's true starting point: what is secure, and what needs rebuilding."
       },
       {
         "t": "Plan",
-        "d": "A written path is set: what to cover, in what order, at what pace."
+        "d": "A personal path is set: what to cover, in what order, and how much revision each week."
       },
       {
-        "t": "Practise",
-        "d": "Each lesson adds one element and secures the last."
+        "t": "Teach, live",
+        "d": "One-to-one lessons where every mistake is heard and corrected the moment it happens."
       },
       {
-        "t": "Review",
-        "d": "Regular revision and clear feedback keep the structure sound."
+        "t": "Review and support",
+        "d": "Regular revision, clear feedback and a parent who always knows how things are going."
       }
+    ],
+    "lead": "Every student follows the same four moves, at their own pace.",
+    "toolsTitle": "Technology serves the teacher",
+    "tools": [
+      "Live video and audio, one-to-one",
+      "Learn from home on a computer, tablet or phone",
+      "[Lesson platform and tools to be confirmed]"
     ]
   },
   "how": {
@@ -259,12 +256,6 @@
     "refunds": "Refunds",
     "rights": "© {year} Élan Academy. All rights reserved."
   },
-  "stub": {
-    "label": "In progress",
-    "title": "This page is next in the build.",
-    "body": "The homepage shows the approved design. This page will follow in the same style.",
-    "back": "Back to home"
-  },
   "stats": {
     "items": [
       {
@@ -339,5 +330,418 @@
     "from": "From",
     "cta": "Start with a free trial",
     "row": "{count, plural, one {# lesson} other {# lessons}}"
+  },
+  "metrics": {
+    "label": "In numbers",
+    "title": "Progress you can count.",
+    "pending": "To be confirmed",
+    "note": "These four figures will be filled in with the academy's real numbers. None is shown until it is confirmed.",
+    "items": {
+      "students": "Students taught",
+      "countries": "Countries reached",
+      "lessons": "Lessons completed",
+      "satisfaction": "Satisfaction rate"
+    }
+  },
+  "guide": {
+    "title": "Not sure where to begin?",
+    "body": "Tell us the student's age, level and goal. We will suggest the right course, and the trial lesson confirms it.",
+    "whatsapp": "Ask on WhatsApp",
+    "trial": "Book a free trial"
+  },
+  "cta2": {
+    "title": "See a lesson before you decide.",
+    "body": "The first lesson is free. No payment details are asked for.",
+    "button": "Book a free trial"
+  },
+  "coursesPage": {
+    "eyebrow": "Courses",
+    "title": "Five courses. One teacher. Your pace.",
+    "lead": "From the first letters to confident recitation and understanding. Every course is taught live and one-to-one, for children and adults.",
+    "for": "Who it is for",
+    "topics": "What is taught",
+    "outcomes": "What you will be able to do",
+    "format": "Format",
+    "formatBody": "Live, online and one-to-one. Lessons of 30, 45 or 60 minutes, one to five times a week.",
+    "book": "Book a free trial for this course",
+    "other": "Other courses",
+    "back": "All courses",
+    "details": "Course details",
+    "detail": {
+      "foundation": {
+        "for": "Complete beginners, children and adults, who cannot yet read Arabic script.",
+        "topics": [
+          "The shapes and names of the Arabic letters",
+          "The correct sound of each letter",
+          "Short and long vowels and other marks",
+          "Joining letters into words",
+          "First supported reading from the Quran"
+        ]
+      },
+      "tajweed": {
+        "for": "Children and adults who can read and want their recitation to be accurate and steady.",
+        "topics": [
+          "Where each letter is pronounced from",
+          "The qualities that distinguish similar letters",
+          "The core rules of Tajweed, one at a time",
+          "Applying each rule while reciting",
+          "Hearing and correcting your own mistakes"
+        ]
+      },
+      "hifz": {
+        "for": "Children and adults who want to memorise part or all of the Quran with a plan they can keep.",
+        "topics": [
+          "A personal memorisation schedule",
+          "New portions set to the student's capacity",
+          "Daily and weekly revision of earlier portions",
+          "Correction of recitation while memorising",
+          "Regular testing of what has been learned"
+        ]
+      },
+      "arabic": {
+        "for": "Beginners to advanced learners who want Arabic for the Quran, for study or for daily life.",
+        "topics": [
+          "Reading and writing the script",
+          "Vocabulary for the Quran and everyday use",
+          "Grammar, introduced when it is needed",
+          "Listening and comprehension",
+          "Speaking and simple conversation"
+        ]
+      },
+      "islamic-studies": {
+        "for": "Children and adults who want to understand their faith, at a level suited to their age.",
+        "topics": [
+          "Belief (Aqidah)",
+          "Worship and its rulings (Fiqh)",
+          "The prophetic biography (Seerah)",
+          "Hadith and Quran commentary (Tafsir)",
+          "Manners and character"
+        ]
+      }
+    }
+  },
+  "aboutPage": {
+    "eyebrow": "The Academy",
+    "title": "Serious learning, taught personally.",
+    "lead": "Élan Academy is a private online academy for Quran, Arabic and Islamic studies, built around one dedicated tutor.",
+    "whoLabel": "Who we are",
+    "whoTitle": "One teacher who knows every student.",
+    "who1": "Élan Academy exists to make careful, personal Islamic education reachable from any home. It is deliberately small: one tutor teaches every lesson, so she knows each student's level, habits and goals.",
+    "who2": "Élan means energy and forward momentum. That is the aim of every lesson: a student who leaves a little surer than they arrived.",
+    "points": [
+      {
+        "t": "One-to-one lessons",
+        "d": "The whole lesson belongs to one student."
+      },
+      {
+        "t": "A female tutor",
+        "d": "Comfortable for sisters and for young children."
+      },
+      {
+        "t": "Flexible scheduling",
+        "d": "Times arranged around your week and time zone."
+      },
+      {
+        "t": "Learn from home",
+        "d": "All you need is a device and a steady connection."
+      }
+    ],
+    "teachLabel": "What we teach",
+    "teachTitle": "Five connected courses.",
+    "teachLead": "Students can follow one course or combine them as they progress.",
+    "purposeLabel": "Our purpose",
+    "visionT": "Vision",
+    "vision": "Quran and Arabic learning that is personal, accurate and within reach of any family, wherever they live.",
+    "missionT": "Mission",
+    "mission": "To build a lasting connection with the Quran, the Arabic language and Islamic knowledge through patient, live, one-to-one teaching.",
+    "valuesLabel": "What we hold to",
+    "valuesTitle": "Four commitments.",
+    "values": [
+      {
+        "t": "Accuracy",
+        "d": "Nothing is built on a mistake left uncorrected."
+      },
+      {
+        "t": "Patience",
+        "d": "The pace is the student's, never the syllabus's."
+      },
+      {
+        "t": "Honesty",
+        "d": "Parents hear how things truly are going."
+      },
+      {
+        "t": "Consistency",
+        "d": "The same teacher, the same times, every week."
+      }
+    ]
+  },
+  "tutorPage": {
+    "eyebrow": "Our Tutor",
+    "lead": "Every lesson at Élan Academy is taught by one tutor. Her details will appear here once provided; nothing on this page is invented.",
+    "aboutT": "About her",
+    "approachT": "How she teaches",
+    "approach": [
+      {
+        "t": "Precision first",
+        "d": "Every sound, letter and rule is placed correctly before anything is built on it."
+      },
+      {
+        "t": "Then fluency",
+        "d": "Repetition with purpose turns careful work into ease."
+      },
+      {
+        "t": "Then confidence",
+        "d": "A student who knows why they are right carries it into everything else."
+      }
+    ],
+    "subjectsT": "What she teaches",
+    "credsT": "Qualifications and experience",
+    "langsT": "Languages",
+    "langs": "[Languages taught in]",
+    "book": "Book a free trial with her"
+  },
+  "faqPage": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered plainly.",
+    "lead": "If yours is not here, ask us on WhatsApp or by email.",
+    "groups": [
+      {
+        "t": "Getting started",
+        "items": [
+          {
+            "q": "What is Élan Academy?",
+            "a": "A private online academy offering live lessons in Quran reading, Tajweed, memorisation, Arabic and Islamic studies, taught by one dedicated tutor."
+          },
+          {
+            "q": "Who can study here?",
+            "a": "Children and adults at any level. No previous Arabic or Quran reading is needed for the Foundation course."
+          },
+          {
+            "q": "How do I start?",
+            "a": "Book a free trial lesson. You meet the tutor, she assesses the student's level, and then you choose a plan if you wish to continue."
+          },
+          {
+            "q": "Is the trial lesson really free?",
+            "a": "Yes. No payment is taken before the trial and there is no obligation to continue. [Trial length to be confirmed.]"
+          },
+          {
+            "q": "What do I need for lessons?",
+            "a": "A computer, tablet or phone with a steady internet connection, a working microphone and, ideally, a camera. A larger screen helps with reading."
+          }
+        ]
+      },
+      {
+        "t": "Courses",
+        "items": [
+          {
+            "q": "Which course should I choose?",
+            "a": "Tell us the student's age, level and goal when you book. The tutor confirms the right course in the trial lesson."
+          },
+          {
+            "q": "Can I combine courses?",
+            "a": "Yes. Many students combine recitation with memorisation or Arabic. The plan is set with the tutor."
+          },
+          {
+            "q": "How long does a course take?",
+            "a": "There is no fixed length. It depends on the starting point, the number of lessons a week and practice between lessons."
+          },
+          {
+            "q": "Are materials provided?",
+            "a": "[To be confirmed: which books or digital materials are provided.]"
+          }
+        ]
+      },
+      {
+        "t": "Lessons and tutor",
+        "items": [
+          {
+            "q": "Who teaches the lessons?",
+            "a": "Every lesson is taught by the academy's one tutor. You are never passed between teachers."
+          },
+          {
+            "q": "Are lessons live or recorded?",
+            "a": "Live, and one-to-one. [Whether recordings are available is to be confirmed.]"
+          },
+          {
+            "q": "Can a parent sit in?",
+            "a": "Yes, and it is encouraged for younger children."
+          },
+          {
+            "q": "How are lessons held?",
+            "a": "Online, by live video. [The platform will be confirmed here.]"
+          }
+        ]
+      },
+      {
+        "t": "Scheduling",
+        "items": [
+          {
+            "q": "Can I choose my lesson times?",
+            "a": "Yes, from the tutor's available times, shown in your own time zone when you book."
+          },
+          {
+            "q": "Can I change or cancel a lesson?",
+            "a": "[The notice period and limits for rescheduling will be published here before launch.]"
+          },
+          {
+            "q": "What if we travel or need a break?",
+            "a": "Tell the tutor in advance and a pause can be arranged. [Exact terms to be confirmed.]"
+          }
+        ]
+      },
+      {
+        "t": "Fees and payment",
+        "items": [
+          {
+            "q": "How much do lessons cost?",
+            "a": "Plans are monthly and depend on lessons per week and lesson length. See Plans & Fees for every price."
+          },
+          {
+            "q": "How do I pay?",
+            "a": "Securely through PayPal, in US dollars. The academy never sees or stores card details."
+          },
+          {
+            "q": "Is there a contract?",
+            "a": "No long-term contract. [Notice and refund terms will be published here before launch.]"
+          },
+          {
+            "q": "Can I change my plan?",
+            "a": "Yes. Ask before your next month begins and the plan is adjusted."
+          }
+        ]
+      }
+    ]
+  },
+  "feesPage": {
+    "eyebrow": "Plans & Fees",
+    "title": "Simple monthly plans.",
+    "lead": "Choose how often and how long. The price follows one hourly rate, and the first lesson is free.",
+    "includesT": "Every plan includes",
+    "includes": [
+      "Live one-to-one lessons with the same tutor",
+      "A personal learning plan",
+      "Fixed weekly times in your time zone",
+      "A free trial lesson before any payment"
+    ]
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Talk to us.",
+    "lead": "Questions about courses, times or fees are welcome. WhatsApp is usually quickest.",
+    "directT": "Reach us directly",
+    "formT": "Write a message",
+    "name": "Your name",
+    "email": "Your email",
+    "subject": "Subject",
+    "message": "Message",
+    "viaWhatsapp": "Send on WhatsApp",
+    "viaEmail": "Send by email",
+    "note": "This form opens WhatsApp or your email app with your message ready. It is sent only when you press send there.",
+    "reply": "[Usual reply time to be confirmed]",
+    "social": "Social links will appear here once provided."
+  },
+  "book": {
+    "eyebrow": "Free trial",
+    "title": "Book your free trial lesson.",
+    "lead": "Five short steps. No payment is taken.",
+    "steps": [
+      "Course",
+      "Student",
+      "Schedule",
+      "Contact",
+      "Review"
+    ],
+    "next": "Continue",
+    "back": "Back",
+    "stepOf": "Step {n} of {total}",
+    "courseQ": "Which course interests you?",
+    "unsure": "Not sure yet",
+    "unsureD": "The tutor will advise in the trial lesson.",
+    "studentQ": "Who is the student?",
+    "studentName": "Student's full name",
+    "age": "The student is",
+    "child": "Under 18",
+    "adult": "18 or over",
+    "guardian": "Parent or guardian's name",
+    "level": "Current level",
+    "levels": {
+      "beginner": "Complete beginner",
+      "some": "Can read a little",
+      "confident": "Reads confidently"
+    },
+    "goal": "Goal for the lessons (optional)",
+    "scheduleQ": "When would lessons suit you?",
+    "days": "Preferred days",
+    "dayNames": [
+      "Sat",
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "time": "Preferred time of day",
+    "times": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "zone": "Your time zone",
+    "zoneHint": "Detected from your device. Change it if it is wrong.",
+    "contactQ": "How can we reach you?",
+    "email": "Email address",
+    "whatsapp": "WhatsApp number, with country code",
+    "lang": "Preferred language",
+    "notes": "Anything else we should know? (optional)",
+    "reviewQ": "Check your request",
+    "reviewLead": "Nothing is sent until you choose a button below.",
+    "sendWhatsapp": "Send request on WhatsApp",
+    "sendEmail": "Send request by email",
+    "edit": "Edit",
+    "opened": "WhatsApp or your email app should now be open with your request written out. Press send there to complete it. The academy will reply to arrange your trial time.",
+    "privacy": "Your details are used only to arrange your lessons and are not shared with anyone else.",
+    "msgTitle": "Free trial request — Élan Academy",
+    "err": {
+      "required": "Please fill this in.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter the number with its country code, for example +20 10 1234 5678.",
+      "days": "Please choose at least one day.",
+      "course": "Please choose a course or “Not sure yet”."
+    },
+    "labels": {
+      "course": "Course",
+      "student": "Student",
+      "age": "Age group",
+      "guardian": "Guardian",
+      "level": "Level",
+      "goal": "Goal",
+      "days": "Days",
+      "time": "Time of day",
+      "zone": "Time zone",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "lang": "Language",
+      "notes": "Notes",
+      "plan": "Plan of interest"
+    }
+  },
+  "legal": {
+    "privacyT": "Privacy policy",
+    "termsT": "Terms of service",
+    "pending": "This page will carry the academy's full text before launch. It has not been written yet, and nothing here should be read as the final policy.",
+    "points": "It will cover",
+    "privacyPoints": [
+      "What information is collected when you book or write to us",
+      "How it is used to arrange lessons and payments",
+      "Who can see it, and that it is not sold or shared",
+      "How to ask for your information to be corrected or deleted"
+    ],
+    "termsPoints": [
+      "How the free trial and monthly plans work",
+      "Scheduling, rescheduling and cancellation",
+      "Payment through PayPal and refunds",
+      "Conduct in lessons and child safety"
+    ]
   }
 }

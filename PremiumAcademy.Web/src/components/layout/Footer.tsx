@@ -19,7 +19,9 @@ export function Footer() {
           <Link href="/courses" className="text-muted hover:text-ink">{t('nav.courses')}</Link>
           <Link href="/about" className="text-muted hover:text-ink">{t('nav.about')}</Link>
           <Link href="/tutor" className="text-muted hover:text-ink">{t('nav.tutor')}</Link>
-          <Link href="/book" className="text-muted hover:text-ink">{t('nav.book')}</Link>
+          <Link href="/fees" className="text-muted hover:text-ink">{t('nav.fees')}</Link>
+          <Link href="/faq" className="text-muted hover:text-ink">{t('nav.faq')}</Link>
+          <Link href="/book" className="text-muted hover:text-ink">{t('nav.bookTrial')}</Link>
         </nav>
         <div className="flex flex-col gap-2.5 text-[0.95rem]">
           <p className="mb-1 text-[0.76rem] font-semibold uppercase tracking-[0.16em] text-gold">{t('footer.contact')}</p>
@@ -28,9 +30,9 @@ export function Footer() {
         </div>
         <nav aria-label={t('footer.legal')} className="flex flex-col gap-2.5 text-[0.95rem]">
           <p className="mb-1 text-[0.76rem] font-semibold uppercase tracking-[0.16em] text-gold">{t('footer.legal')}</p>
-          <Link href="/contact" className="text-muted hover:text-ink">{t('footer.privacy')}</Link>
-          <Link href="/contact" className="text-muted hover:text-ink">{t('footer.terms')}</Link>
-          <Link href="/contact" className="text-muted hover:text-ink">{t('footer.refunds')}</Link>
+          <Link href="/privacy" className="text-muted hover:text-ink">{t('footer.privacy')}</Link>
+          <Link href="/terms" className="text-muted hover:text-ink">{t('footer.terms')}</Link>
+          <Link href="/contact" className="text-muted hover:text-ink">{t('nav.contact')}</Link>
         </nav>
       </div>
       <div className="container-page border-t border-white/10 py-6 text-sm text-muted">{t('footer.rights', { year })}</div>

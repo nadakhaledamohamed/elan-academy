@@ -30,18 +30,33 @@ Requires Node 20 or newer. TypeScript is pinned to 5.x because Next.js 15 does n
 
 ## Status
 
-Built: design system, both themes, English and Arabic (RTL), header and menu, footer, full homepage.
-Next: Courses, About, Our Tutor, Contact, legal pages and the booking flow. Those routes currently show a labelled holding page.
+Built: design system, both themes, English and Arabic (RTL), and every public page:
+
+| Route | Page |
+| --- | --- |
+| `/` | Home: hero, statistics, course carousel, guidance prompt, why Élan, learning method, journey, tutor, plans, testimonials, FAQ, calls to action |
+| `/courses`, `/courses/[slug]` | Course list and five course pages (who it is for, what is taught, outcomes, format) |
+| `/about` | Who we are, what we teach, method, vision, mission and commitments |
+| `/tutor` | Tutor profile (awaiting her details) |
+| `/fees` | Plan builder and what every plan includes |
+| `/faq` | Grouped questions with section navigation |
+| `/book` | Five-step free-trial request |
+| `/contact` | Direct contact and a message form |
+| `/privacy`, `/terms` | Holding pages that list what the final text will cover |
+
+The booking and contact forms have no server yet. They write the request into WhatsApp or the visitor's email app and say so on screen; nothing is reported as sent by the site. Stage 3 replaces this with the API.
 
 ## Placeholders to replace
 
+- Statistics (students, countries, lessons, satisfaction): set the real values in `metrics` in `src/content/site.ts`. They show as "To be confirmed" while `null`.
+- FAQ answers in square brackets (trial length, platform, rescheduling, refunds, materials).
+- Privacy and Terms text.
 - Course pictures in `src/assets/courses` are cropped from the owner's mock-up image at low resolution. Replace them with final, licensed images of the same proportions (about 900 × 1100 px).
 - Testimonial cards are labelled empty slots until real feedback is supplied (`testimonials.*`).
 - Tutor name, title, biography and credentials (`tutor.*` in both message files), shown in square brackets.
 - Lesson platform and cancellation policy in the FAQ, shown in square brackets.
 - Plan prices in `src/content/site.ts` are provisional and flagged on the page.
 - Course descriptions, philosophy and method copy are drafts for approval.
-- Footer legal links point to Contact until the legal pages exist.
 
 ## Deploying
 

@@ -12,6 +12,8 @@ const links = [
   { href: '/courses', key: 'courses' },
   { href: '/about', key: 'about' },
   { href: '/tutor', key: 'tutor' },
+  { href: '/fees', key: 'fees' },
+  { href: '/faq', key: 'faq' },
   { href: '/book', key: 'book' },
   { href: '/contact', key: 'contact' },
 ] as const;
@@ -73,7 +75,7 @@ export function Header() {
         >
           <Wordmark />
           <nav aria-label="Primary" className="hidden items-center gap-1 text-[0.92rem] lg:flex">
-            {links.slice(1, 4).map((l) => (
+            {links.slice(1, 5).map((l) => (
               <Link key={l.key} href={l.href} className="rounded-full px-4 py-2 text-ink/80 transition-colors hover:bg-white/10 hover:text-ink">
                 {t(l.key)}
               </Link>

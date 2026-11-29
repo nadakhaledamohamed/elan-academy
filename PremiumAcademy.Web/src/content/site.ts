@@ -31,3 +31,16 @@ export const plans: Array<{ perWeek: number; price: Record<Duration, number> }> 
 ];
 
 export const planId = (perWeek: number, duration: Duration) => `w${perWeek}-m${duration}`;
+
+/**
+ * Headline figures for the statistics section. Leave a value as null until the academy
+ * confirms the real number: the section then shows "To be confirmed" instead of a figure.
+ */
+export const metrics: Array<{ key: 'students' | 'countries' | 'lessons' | 'satisfaction'; value: number | null; suffix: string }> = [
+  { key: 'students', value: null, suffix: '+' },
+  { key: 'countries', value: null, suffix: '' },
+  { key: 'lessons', value: null, suffix: '+' },
+  { key: 'satisfaction', value: null, suffix: '%' },
+];
+
+export const courseSlugs = courses.map((c) => c.slug);
