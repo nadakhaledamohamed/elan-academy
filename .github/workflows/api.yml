@@ -1,0 +1,65 @@
+name: API
+
+on:
+  push:
+    branches: [main, 'stage-*']
+    paths: ['PremiumAcademy.API/**', 'PremiumAcademy.API.Tests/**', 'ElanAcademy.sln', '.github/workflows/api.yml']
+  pull_request:
+    paths: ['PremiumAcademy.API/**', 'PremiumAcademy.API.Tests/**', 'ElanAcademy.sln', '.github/workflows/api.yml']
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  # One-off: writes the first database migration when the folder does not exist yet.
+  migration:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Create the initial migration if it is missing
+        run: |
+          if [ -d PremiumAcademy.API/Data/Migrations ]; then echo "Migrations already exist."; exit 0; fi
+          dotnet tool install --global dotnet-ef --version '10.0.*'
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          dotnet ef migrations add InitialCreate --project PremiumAcademy.API --output-dir Data/Migrations
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PremiumAcademy.API/Data/Migrations
+          git commit -m "Add the initial database migration"
+          git push
+
+  test:
+    needs: migration
+    runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          # Throwaway password for a database that exists only during this job.
+          MSSQL_SA_PASSWORD: CiOnly_Passw0rd1
+        ports: ['1433:1433']
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P CiOnly_Passw0rd1 -Q 'select 1' -b"
+          --health-interval 10s --health-timeout 5s --health-retries 15
+    env:
+      ELAN_TEST_SQL: Server=localhost,1433;User Id=sa;Password=CiOnly_Passw0rd1;TrustServerCertificate=True
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore ElanAcademy.sln
+      - run: dotnet build ElanAcademy.sln --configuration Release --no-restore -warnaserror
+      - run: dotnet test ElanAcademy.sln --configuration Release --no-build --logger "console;verbosity=normal"
