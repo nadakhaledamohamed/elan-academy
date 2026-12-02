@@ -1,5 +1,6 @@
-// Business data. Stage 3 replaces courses and plans with API calls at build time;
-// until then this file is the single source, and prices are never typed into components.
+// Business data shown on the pages. PremiumAcademy.API holds its own copy of courses and plans
+// (GET /api/catalog) and that copy is the authority: the server never uses a price from this file.
+// Keep the two in step when a price changes; prices are never typed into components.
 
 export const contact = {
   email: 'Enaselsayedmokhtar@gmail.com',

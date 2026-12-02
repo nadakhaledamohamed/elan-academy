@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, Mail, MessageCircle, Pencil, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, CircleCheck, LoaderCircle, Mail, MessageCircle, Pencil, Send, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { contact, courses, type CourseSlug } from '@/content/site';
 import { PageHero } from '@/components/page/PageHero';
 import { ease } from '@/components/motion';
 import { cn } from '@/lib/cn';
+import { apiEnabled, postJson, type ApiFailure, type BookingReceipt, type ContactReceipt } from '@/lib/api';
 
 type Form = {
   course: CourseSlug | 'unsure' | '';
@@ -29,9 +30,23 @@ type Errors = Partial<Record<keyof Form, string>>;
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 const phoneOk = (v: string) => /^\+\d[\d\s-]{6,18}$/.test(v.trim());
 
+/** Hidden from people and filled in only by automated form fillers; the API drops any request that carries it. */
+function Trap({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0">
+      <label>
+        Website
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
+      </label>
+    </div>
+  );
+}
+
 /**
- * Free-trial booking. There is no server yet (Stage 3), so nothing is submitted silently:
- * the last step writes the request into WhatsApp or the visitor's email app, and says so.
+ * Free-trial booking. With an API address configured the request is saved on the server and the
+ * visitor is shown its reference; the wording says "received", never "confirmed", and never that
+ * an email was sent. Without one (or if saving fails) the last step writes the request into
+ * WhatsApp or the visitor's email app instead, and says so.
  */
 export function BookingPage() {
   const t = useTranslations();
@@ -44,8 +59,18 @@ export function BookingPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [opened, setOpened] = useState(false);
   const [plan, setPlan] = useState('');
+  const [planCode, setPlanCode] = useState('');
+  const [trap, setTrap] = useState('');
+  const [sending, setSending] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null);
+  const [failed, setFailed] = useState<ApiFailure | null>(null);
   const [zones, setZones] = useState<string[]>([]);
   const [f, setF] = useState<Form>({ course: '', studentName: '', age: 'child', guardian: '', level: 'beginner', goal: '', days: [], time: 'evening', zone: '', email: '', whatsapp: '', lang: locale, notes: '' });
+  const card = useRef<HTMLDivElement>(null);
+  // The receipt replaces a long review list, so bring its top (and the reference) back into view.
+  useEffect(() => {
+    if (saved) card.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [saved]);
   const set = <K extends keyof Form>(k: K, v: Form[K]) => {
     setF((p) => ({ ...p, [k]: v }));
     setErrors((e) => ({ ...e, [k]: undefined }));
@@ -68,6 +93,7 @@ export function BookingPage() {
     }));
     // A plan chosen on the fees table arrives as ?plan=w2-m45 (2 lessons a week, 45 minutes).
     const m = /^w([1-5])-m(30|45|60)$/.exec(new URLSearchParams(window.location.search).get('plan') ?? '');
+    if (m) setPlanCode(m[0]);
     if (m) setPlan(`${t('fees.perWeek', { count: Number(m[1]) })} · ${t('fees.minutes', { count: Number(m[2]) })}`);
   }, []);
 
@@ -97,6 +123,33 @@ export function BookingPage() {
     setDir(to > step ? 1 : -1);
     setStep(to);
     setOpened(false);
+    setFailed(null);
+  };
+
+  const submit = async () => {
+    if (sending) return;
+    setSending(true);
+    setFailed(null);
+    const res = await postJson<BookingReceipt>('/api/trial-bookings', {
+      course: f.course,
+      plan: planCode || null,
+      studentName: f.studentName,
+      ageGroup: f.age,
+      guardianName: f.age === 'child' ? f.guardian : null,
+      level: f.level,
+      goal: f.goal,
+      days: f.days,
+      time: f.time,
+      timeZone: f.zone,
+      email: f.email,
+      whatsapp: f.whatsapp,
+      language: f.lang,
+      notes: f.notes,
+      website: trap,
+    });
+    setSending(false);
+    if (res.ok) setSaved(res.data.reference);
+    else setFailed(res.reason);
   };
 
   const courseName = f.course === 'unsure' ? b('unsure') : f.course ? t(`courses.items.${f.course}.name`) : '';
@@ -120,7 +173,7 @@ export function BookingPage() {
       ].filter((r) => String(r[1]).trim()) as Array<[string, string, number]>,
     [f, plan, courseName, b, dayNames, locale],
   );
-  const message = `${b('msgTitle')}\n\n` + rows.map(([k, v]) => `${b(`labels.${k}`)}: ${v}`).join('\n');
+  const message = `${b('msgTitle')}\n\n` + (saved ? `${b('refLabel')}: ${saved}\n` : '') + rows.map(([k, v]) => `${b(`labels.${k}`)}: ${v}`).join('\n');
   const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
   const mail = `mailto:${contact.email}?subject=${encodeURIComponent(b('msgTitle'))}&body=${encodeURIComponent(message)}`;
 
@@ -136,7 +189,7 @@ export function BookingPage() {
           <ol className="mb-8 flex items-center gap-2" aria-label={b('stepOf', { n: step + 1, total: steps.length })}>
             {steps.map((s, i) => (
               <li key={s} className="flex flex-1 flex-col gap-2">
-                <button type="button" onClick={() => i < step && go(i)} disabled={i >= step} aria-current={i === step ? 'step' : undefined} className="group flex flex-col gap-2 text-start disabled:cursor-default">
+                <button type="button" onClick={() => i < step && !saved && go(i)} disabled={i >= step || !!saved} aria-current={i === step ? 'step' : undefined} className="group flex flex-col gap-2 text-start disabled:cursor-default">
                   <span className="relative h-1.5 w-full overflow-hidden rounded-full bg-gold/15">
                     <motion.span className="absolute inset-0 origin-left rounded-full rtl:origin-right" style={{ background: 'linear-gradient(90deg, var(--gold-lo), var(--gold-hi))' }} initial={false} animate={{ scaleX: i <= step ? 1 : 0 }} transition={{ duration: 0.6, ease }} />
                   </span>
@@ -149,7 +202,7 @@ export function BookingPage() {
             ))}
           </ol>
 
-          <div className="glass overflow-hidden rounded-[30px] p-6 md:p-10">
+          <div ref={card} className="glass scroll-mt-28 overflow-hidden rounded-[30px] p-6 md:p-10">
             <AnimatePresence mode="wait" custom={dir} initial={false}>
               <motion.div key={step} custom={dir} initial={{ opacity: 0, x: dir * (locale === 'ar' ? -40 : 40) }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * (locale === 'ar' ? 40 : -40) }} transition={{ duration: 0.45, ease }}>
                 <p className="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-gold">{b('stepOf', { n: step + 1, total: steps.length })}</p>
@@ -291,23 +344,59 @@ export function BookingPage() {
                   </div>
                 )}
 
-                {step === 4 && (
+                {step === 4 && saved && (
+                  <div role="status">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/20 text-accent"><CircleCheck size={28} aria-hidden="true" /></span>
+                    <h2 className="h-section mt-5 !text-[1.7rem]">{b('savedT')}</h2>
+                    <p className="mt-4 text-[0.88rem] font-semibold uppercase tracking-[0.14em] text-gold">{b('refLabel')}</p>
+                    <p className="mt-1 text-[1.6rem] font-bold tracking-[0.06em] rtl:text-right" dir="ltr">{saved}</p>
+                    <p className="mt-5 leading-relaxed">{b('savedBody')}</p>
+                    <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{b('savedNote')}</p>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><MessageCircle size={18} aria-hidden="true" />{b('alsoWhatsapp')}</a>
+                    </div>
+                  </div>
+                )}
+
+                {step === 4 && !saved && (
                   <div>
                     <h2 className="h-section mt-2 !text-[1.7rem]">{b('reviewQ')}</h2>
-                    <p className="mt-2 text-muted">{b('reviewLead')}</p>
+                    <p className="mt-2 text-muted">{apiEnabled ? b('reviewLeadApi') : b('reviewLead')}</p>
                     <dl className="mt-6">
                       {rows.map(([k, v, s]) => (
                         <div key={k} className="hairline flex items-baseline justify-between gap-4 border-t py-3">
                           <dt className="w-32 shrink-0 text-[0.88rem] text-muted">{b(`labels.${k}`)}</dt>
                           <dd className="flex-1 break-words font-medium" dir={k === 'email' || k === 'whatsapp' || k === 'zone' ? 'ltr' : undefined}>{v}</dd>
-                          <dd><button type="button" onClick={() => go(s)} aria-label={`${b('edit')}: ${b(`labels.${k}`)}`} className="flex h-9 w-9 items-center justify-center rounded-full text-gold hover:bg-gold/10"><Pencil size={15} aria-hidden="true" /></button></dd>
+                          <dd><button type="button" onClick={() => go(s)} disabled={sending} aria-label={`${b('edit')}: ${b(`labels.${k}`)}`} className="flex h-9 w-9 items-center justify-center rounded-full text-gold hover:bg-gold/10"><Pencil size={15} aria-hidden="true" /></button></dd>
                         </div>
                       ))}
                     </dl>
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => setOpened(true)} className="btn btn-gold"><MessageCircle size={18} aria-hidden="true" />{b('sendWhatsapp')}</a>
-                      <a href={mail} onClick={() => setOpened(true)} className="btn btn-ghost"><Mail size={18} aria-hidden="true" />{b('sendEmail')}</a>
-                    </div>
+                    <Trap value={trap} onChange={setTrap} />
+                    {apiEnabled && !failed && (
+                      <div className="mt-8">
+                        <button type="button" onClick={submit} disabled={sending} aria-busy={sending} className="btn btn-gold disabled:opacity-70">
+                          {sending ? <LoaderCircle size={18} aria-hidden="true" className="animate-spin" /> : <Send size={18} aria-hidden="true" className="rtl:-scale-x-100" />}
+                          {sending ? b('sending') : b('send')}
+                        </button>
+                        {sending && <p role="status" className="mt-3 text-[0.9rem] text-muted">{b('sendingHint')}</p>}
+                      </div>
+                    )}
+                    {failed && (
+                      <div role="alert" className="mt-8 flex items-start gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-4 text-[0.95rem] leading-relaxed">
+                        <TriangleAlert size={19} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                        <div>
+                          <p className="font-semibold">{b('failT')}</p>
+                          <p className="mt-1">{b(failed === 'rate' ? 'failRate' : failed === 'validation' ? 'failValidation' : 'failBody')}</p>
+                          {failed !== 'validation' && <button type="button" onClick={submit} className="mt-2 font-semibold text-gold underline underline-offset-4">{b('retry')}</button>}
+                        </div>
+                      </div>
+                    )}
+                    {(!apiEnabled || failed) && (
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => setOpened(true)} className="btn btn-gold"><MessageCircle size={18} aria-hidden="true" />{b('sendWhatsapp')}</a>
+                        <a href={mail} onClick={() => setOpened(true)} className="btn btn-ghost"><Mail size={18} aria-hidden="true" />{b('sendEmail')}</a>
+                      </div>
+                    )}
                     <AnimatePresence>
                       {opened && (
                         <motion.p role="status" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-6 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-[0.95rem] leading-relaxed">
@@ -321,7 +410,7 @@ export function BookingPage() {
             </AnimatePresence>
 
             <div className="mt-10 flex items-center justify-between gap-4">
-              {step > 0 ? <button type="button" onClick={() => go(step - 1)} className="btn btn-ghost">{b('back')}</button> : <span />}
+              {step > 0 && !saved ? <button type="button" onClick={() => go(step - 1)} disabled={sending} className="btn btn-ghost">{b('back')}</button> : <span />}
               {step < 4 && (
                 <button type="button" onClick={() => go(step + 1)} className="btn btn-gold">{b('next')}<ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" /></button>
               )}
@@ -342,17 +431,34 @@ export function ContactPage() {
   const [v, setV] = useState({ name: '', email: '', message: '' });
   const [err, setErr] = useState<{ name?: string; message?: string; email?: string }>({});
   const [opened, setOpened] = useState(false);
+  const [trap, setTrap] = useState('');
+  const [sending, setSending] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [failed, setFailed] = useState<ApiFailure | null>(null);
+  const locale = useLocale();
   const text = `${v.name}${v.email ? ` (${v.email})` : ''}\n\n${v.message}`;
   const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
   const mail = `mailto:${contact.email}?subject=${encodeURIComponent('Élan Academy')}&body=${encodeURIComponent(text)}`;
-  const guard = (e: React.MouseEvent) => {
+  const check = () => {
     const x: typeof err = {};
     if (!v.name.trim()) x.name = b('err.required');
     if (!v.message.trim()) x.message = b('err.required');
     if (v.email && !emailOk(v.email)) x.email = b('err.email');
     setErr(x);
-    if (Object.keys(x).length) e.preventDefault();
+    return Object.keys(x).length === 0;
+  };
+  const guard = (e: React.MouseEvent) => {
+    if (!check()) e.preventDefault();
     else setOpened(true);
+  };
+  const submit = async () => {
+    if (sending || !check()) return;
+    setSending(true);
+    setFailed(null);
+    const res = await postJson<ContactReceipt>('/api/contact-messages', { name: v.name, email: v.email, message: v.message, language: locale, website: trap });
+    setSending(false);
+    if (res.ok) setSaved(true);
+    else setFailed(res.reason);
   };
   return (
     <>
@@ -391,11 +497,37 @@ export function ContactPage() {
                 <textarea id="c-message" rows={5} className="field resize-none" value={v.message} onChange={(e) => setV({ ...v, message: e.target.value })} aria-invalid={!!err.message} />
                 {err.message && <p className="field-error" role="alert">{err.message}</p>}
               </div>
-              <div className="flex flex-wrap gap-3">
-                <a href={wa} target="_blank" rel="noopener noreferrer" onClick={guard} className="btn btn-gold"><MessageCircle size={18} aria-hidden="true" />{c('viaWhatsapp')}</a>
-                <a href={mail} onClick={guard} className="btn btn-ghost"><Mail size={18} aria-hidden="true" />{c('viaEmail')}</a>
-              </div>
-              <p className="text-[0.88rem] leading-relaxed text-muted" role={opened ? 'status' : undefined}>{c('note')}</p>
+              <Trap value={trap} onChange={setTrap} />
+              {saved ? (
+                <p role="status" className="flex items-start gap-3 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-[0.95rem] leading-relaxed">
+                  <CircleCheck size={19} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                  {c('saved')}
+                </p>
+              ) : (
+                <>
+                  {apiEnabled && !failed && (
+                    <div>
+                      <button type="button" onClick={submit} disabled={sending} aria-busy={sending} className="btn btn-gold disabled:opacity-70">
+                        {sending ? <LoaderCircle size={18} aria-hidden="true" className="animate-spin" /> : <Send size={18} aria-hidden="true" className="rtl:-scale-x-100" />}
+                        {sending ? b('sending') : c('send')}
+                      </button>
+                    </div>
+                  )}
+                  {failed && (
+                    <p role="alert" className="flex items-start gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-4 text-[0.95rem] leading-relaxed">
+                      <TriangleAlert size={19} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                      {c(failed === 'rate' ? 'failRate' : 'fail')}
+                    </p>
+                  )}
+                  {(!apiEnabled || failed) && (
+                    <div className="flex flex-wrap gap-3">
+                      <a href={wa} target="_blank" rel="noopener noreferrer" onClick={guard} className="btn btn-gold"><MessageCircle size={18} aria-hidden="true" />{c('viaWhatsapp')}</a>
+                      <a href={mail} onClick={guard} className="btn btn-ghost"><Mail size={18} aria-hidden="true" />{c('viaEmail')}</a>
+                    </div>
+                  )}
+                  <p className="text-[0.88rem] leading-relaxed text-muted" role={opened ? 'status' : undefined}>{apiEnabled && !failed ? c('noteApi') : c('note')}</p>
+                </>
+              )}
             </div>
           </motion.div>
         </div>

@@ -18,7 +18,7 @@ Requires Node 20 or newer. TypeScript is pinned to 5.x because Next.js 15 does n
 | Path | Purpose |
 | --- | --- |
 | `messages/en.json`, `messages/ar.json` | Every visible string, one file per language |
-| `src/content/site.ts` | Contact details, courses, plans and prices (replaced by API data in Stage 3) |
+| `src/content/site.ts` | Contact details, courses, plans and prices as displayed. The API keeps the authoritative copy |
 | `src/app/globals.css` | Design tokens for both themes, fonts, base type styles |
 | `src/lib/geometry.ts` | Generates all rosette, star and scale artwork as SVG paths |
 | `src/components/geometry` | `Rosette`, `Halo` and `CourseEmblem` (one cover artwork per course) |
@@ -46,7 +46,7 @@ Built: design system, both themes, English and Arabic (RTL), and every public pa
 | `/contact` | Direct contact and a message form |
 | `/privacy`, `/terms` | Holding pages that list what the final text will cover |
 
-The booking and contact forms have no server yet. They write the request into WhatsApp or the visitor's email app and say so on screen; nothing is reported as sent by the site. Stage 3 replaces this with the API.
+With `NEXT_PUBLIC_API_URL` set (in `.env.local`), the booking and contact forms save to `PremiumAcademy.API` and show the visitor a reference. The wording says the request was received, not confirmed, and says no confirmation email is sent, because email is not connected yet. If the variable is empty, or the server cannot be reached, the forms write the request into WhatsApp or the visitor's email app instead and say so on screen.
 
 ## The advisor and AI
 

@@ -638,7 +638,12 @@
     "viaEmail": "Send by email",
     "note": "This form opens WhatsApp or your email app with your message ready. It is sent only when you press send there.",
     "reply": "[Usual reply time to be confirmed]",
-    "social": "Social links will appear here once provided."
+    "social": "Social links will appear here once provided.",
+    "send": "Send message",
+    "saved": "Your message has been received. The academy will reply by email or WhatsApp. No confirmation email is sent.",
+    "fail": "Your message could not be saved, and nothing was sent. You can send it directly instead:",
+    "failRate": "Too many messages were sent from this connection, and nothing was sent this time. Wait a few minutes, or send it directly:",
+    "noteApi": "Your message is saved for the academy when you press “Send message”."
   },
   "book": {
     "eyebrow": "Free trial",
@@ -724,7 +729,21 @@
       "lang": "Language",
       "notes": "Notes",
       "plan": "Plan of interest"
-    }
+    },
+    "reviewLeadApi": "Nothing is sent until you press “Send request”.",
+    "send": "Send request",
+    "sending": "Sending…",
+    "sendingHint": "This can take up to a minute. Please keep this page open.",
+    "savedT": "Your request has been received.",
+    "refLabel": "Reference",
+    "savedBody": "The academy will contact you on WhatsApp or by email to agree a time for the trial lesson. Your lesson is not booked until a time has been agreed with you.",
+    "savedNote": "No confirmation email is sent, so please keep this reference. If you would like a quicker reply, you can also send the request on WhatsApp.",
+    "alsoWhatsapp": "Also send on WhatsApp",
+    "failT": "Your request could not be saved.",
+    "failBody": "The academy’s server did not respond. Nothing was sent. Try again, or send the request directly:",
+    "failRate": "Too many requests were sent from this connection. Nothing was sent this time. Wait a few minutes, or send the request directly:",
+    "failValidation": "Some details were not accepted. Nothing was sent. Go back and check them, or send the request directly:",
+    "retry": "Try again"
   },
   "legal": {
     "privacyT": "Privacy policy",
