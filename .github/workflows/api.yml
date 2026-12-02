@@ -21,8 +21,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
       - name: Create the initial migration if it is missing
@@ -30,6 +30,7 @@ jobs:
           if [ -d PremiumAcademy.API/Data/Migrations ]; then echo "Migrations already exist."; exit 0; fi
           dotnet tool install --global dotnet-ef --version '10.0.*'
           export PATH="$PATH:$HOME/.dotnet/tools"
+          dotnet restore PremiumAcademy.API
           dotnet ef migrations add InitialCreate --project PremiumAcademy.API --output-dir Data/Migrations
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,10 +55,10 @@ jobs:
     env:
       ELAN_TEST_SQL: Server=localhost,1433;User Id=sa;Password=CiOnly_Passw0rd1;TrustServerCertificate=True
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.head_ref || github.ref_name }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
       - run: dotnet restore ElanAcademy.sln
