@@ -284,3 +284,29 @@ public sealed class NoAdminKeyTests(NoAdminKeyFactory factory) : IClassFixture<N
         Assert.Equal(HttpStatusCode.ServiceUnavailable, (await client.GetAsync("/api/admin/plans")).StatusCode);
     }
 }
+
+public sealed class PostgresUrlTests
+{
+    [Fact]
+    public void A_host_supplied_address_becomes_a_driver_connection_string()
+    {
+        var result = new Npgsql.NpgsqlConnectionStringBuilder(Infrastructure.PostgresUrl.ToConnectionString(
+            "postgresql://elan_owner:p%40ss%3Bw%3Dord@ep-cool-name-123.eu-central-1.aws.neon.tech/elan%5Fdb?sslmode=require&channel_binding=require"));
+
+        Assert.Equal("ep-cool-name-123.eu-central-1.aws.neon.tech", result.Host);
+        Assert.Equal("elan_owner", result.Username);
+        Assert.Equal("p@ss;w=ord", result.Password);
+        Assert.Equal("elan_db", result.Database);
+        Assert.Equal(Npgsql.SslMode.Require, result.SslMode);
+        Assert.Equal(5432, result.Port);
+    }
+
+    [Fact]
+    public void A_port_is_kept_and_an_ordinary_connection_string_is_left_alone()
+    {
+        Assert.Equal(6543, new Npgsql.NpgsqlConnectionStringBuilder(Infrastructure.PostgresUrl.ToConnectionString("postgres://u:p@db.example:6543/x")).Port);
+        const string plain = "Host=localhost;Database=elan;Username=postgres;Password=secret";
+        Assert.Equal(plain, Infrastructure.PostgresUrl.ToConnectionString(plain));
+        Assert.Throws<FormatException>(() => Infrastructure.PostgresUrl.ToConnectionString("postgresql://"));
+    }
+}

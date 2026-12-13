@@ -1,25 +1,26 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 using Microsoft.Extensions.DependencyInjection;
 using PremiumAcademy.API.Data;
 
 namespace PremiumAcademy.API.Tests;
 
 /// <summary>
-/// Starts the real API against a real SQL Server, in a database created for this run and dropped after it.
-/// The server comes from ELAN_TEST_SQL, or LocalDB (installed with Visual Studio) when that is not set.
+/// Starts the real API against a real PostgreSQL server, in a database created for this run and dropped after it.
+/// The server comes from ELAN_TEST_DB, or a PostgreSQL on this machine (user and password "postgres") when that is not set.
 /// </summary>
 public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const string AdminKey = "test-only-admin-key-0123456789-abcdefghij";
 
-    private readonly string _connection = new SqlConnectionStringBuilder(
-        Environment.GetEnvironmentVariable("ELAN_TEST_SQL") is { Length: > 0 } cs
-            ? cs
-            : "Server=(localdb)\\MSSQLLocalDB;Trusted_Connection=True;TrustServerCertificate=True")
+    private readonly string _connection = new NpgsqlConnectionStringBuilder(
+        Infrastructure.PostgresUrl.ToConnectionString(
+            Environment.GetEnvironmentVariable("ELAN_TEST_DB") is { Length: > 0 } cs
+                ? cs
+                : "Host=localhost;Username=postgres;Password=postgres"))
     {
-        InitialCatalog = "ElanTests_" + Guid.NewGuid().ToString("N"),
+        Database = "elan_tests_" + Guid.NewGuid().ToString("N"),
     }.ConnectionString;
 
     protected virtual string? AdminApiKey => AdminKey;

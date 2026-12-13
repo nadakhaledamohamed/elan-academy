@@ -1,13 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using PremiumAcademy.API.Domain;
+using PremiumAcademy.API.Infrastructure;
 using PremiumAcademy.API.Services;
 
 namespace PremiumAcademy.API.Data;
 
 public static class DataSetup
 {
-    internal const string LocalDb = "Server=(localdb)\\MSSQLLocalDB;Database=ElanAcademy;Trusted_Connection=True;TrustServerCertificate=True";
+    /// <summary>Only used by "dotnet ef" to work out the table layout; it is never connected to.</summary>
+    internal const string DesignTimeConnection = "Host=localhost;Database=elan_academy;Username=postgres";
 
     public static IServiceCollection AddAcademyData(this IServiceCollection services)
     {
@@ -15,9 +17,9 @@ public static class DataSetup
         {
             var connection = provider.GetRequiredService<IConfiguration>().GetConnectionString("Default");
             if (string.IsNullOrWhiteSpace(connection))
-                throw new InvalidOperationException("No database is configured. Set ConnectionStrings__Default to a SQL Server connection string.");
+                throw new InvalidOperationException("No database is configured. Set ConnectionStrings__Default to a PostgreSQL connection string or postgresql:// address.");
             // Retries cover a free-tier database that is waking from its paused state.
-            options.UseSqlServer(connection, sql => sql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null));
+            options.UseNpgsql(PostgresUrl.ToConnectionString(connection), pg => pg.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null));
         });
         services.AddScoped<IAcademyStore, EfAcademyStore>();
         return services;
@@ -43,6 +45,6 @@ public sealed class DesignTimeFactory : IDesignTimeDbContextFactory<AcademyDbCon
 {
     public AcademyDbContext CreateDbContext(string[] args) =>
         new(new DbContextOptionsBuilder<AcademyDbContext>()
-            .UseSqlServer(Environment.GetEnvironmentVariable("ConnectionStrings__Default") is { Length: > 0 } cs ? cs : DataSetup.LocalDb)
+            .UseNpgsql(Environment.GetEnvironmentVariable("ConnectionStrings__Default") is { Length: > 0 } cs ? PostgresUrl.ToConnectionString(cs) : DataSetup.DesignTimeConnection)
             .Options);
 }

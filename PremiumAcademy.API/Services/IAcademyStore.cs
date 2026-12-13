@@ -2,7 +2,7 @@ using PremiumAcademy.API.Domain;
 
 namespace PremiumAcademy.API.Services;
 
-/// <summary>Everything the endpoints need from storage. The SQL Server implementation is in Data/.</summary>
+/// <summary>Everything the endpoints need from storage. The PostgreSQL implementation is in Data/.</summary>
 public interface IAcademyStore
 {
     Task<bool> CanConnectAsync(CancellationToken ct);
