@@ -3,20 +3,21 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShoppingBag } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { durations, plans, planId, type Duration } from '@/content/site';
 import { Reveal, SpringNumber, Stagger, StaggerItem, Tilt } from '@/components/motion';
 import { RevealText } from '@/components/scroll';
 import { cn } from '@/lib/cn';
+import { money } from '@/lib/money';
+import { useCart } from '@/lib/cart';
 
-// US-dollar amounts read the same in both languages: $17, never 17 US$.
-const money = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: n % 1 > 0.01 ? 2 : 0, maximumFractionDigits: n % 1 > 0.01 ? 2 : 0 }).format(n);
 
 /** Plan builder. Prices come from content/site.ts and are flagged as provisional. */
 export function Pricing() {
   const t = useTranslations();
   const [duration, setDuration] = useState<Duration>(30);
+  const { openPicker } = useCart();
   return (
     <section className="section" id="fees">
       <div className="container-page">
@@ -43,18 +44,22 @@ export function Pricing() {
           {plans.map((p) => (
             <StaggerItem key={p.perWeek}>
               <Tilt className="glass group h-full rounded-3xl" max={5}>
-                <Link href={{ pathname: '/book', query: { plan: planId(p.perWeek, duration) } }} aria-label={t('fees.choose', { price: money(p.price[duration]), perWeek: p.perWeek, minutes: duration })} className="flex h-full flex-col gap-1 p-6">
+                <div className="flex h-full flex-col gap-1 p-6">
                   <span className="text-[0.9rem] font-semibold text-gold">{t('fees.perWeek', { count: p.perWeek })}</span>
                   <span className="mt-3 text-[2.4rem] font-extrabold leading-none tracking-[-0.04em]">
                     <SpringNumber value={p.price[duration]} format={money} />
                   </span>
                   <span className="text-[0.85rem] text-muted">{t('feesx.perMonth')}</span>
                   <span className="hairline mt-5 border-t pt-4 text-[0.88rem] text-muted">{t('fees.perMonth', { count: p.perWeek * 4 })}</span>
-                  <span className="mt-4 flex items-center gap-2 text-[0.9rem] font-semibold transition-colors group-hover:text-gold">
+                  <button type="button" onClick={() => openPicker({ perWeek: p.perWeek, duration })} aria-label={t('fees.choose', { price: money(p.price[duration]), perWeek: p.perWeek, minutes: duration })} className="btn btn-gold mt-5 !min-h-[44px] w-full !px-4 !text-[0.88rem]">
+                    <ShoppingBag size={16} aria-hidden="true" />
+                    {t('cart.add')}
+                  </button>
+                  <Link href={{ pathname: '/book', query: { plan: planId(p.perWeek, duration) } }} className="mt-3 flex items-center justify-center gap-1.5 text-[0.85rem] font-semibold text-muted transition-colors hover:text-gold">
                     {t('feesx.cta')}
-                    <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
-                  </span>
-                </Link>
+                    <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
+                  </Link>
+                </div>
               </Tilt>
             </StaggerItem>
           ))}

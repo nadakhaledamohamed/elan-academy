@@ -2,7 +2,7 @@ name: API
 
 on:
   push:
-    branches: [main, 'stage-*', checkout]
+    branches: [main, 'stage-*']
     paths: ['PremiumAcademy.API/**', 'PremiumAcademy.API.Tests/**', 'ElanAcademy.sln', '.github/workflows/api.yml']
   pull_request:
     paths: ['PremiumAcademy.API/**', 'PremiumAcademy.API.Tests/**', 'ElanAcademy.sln', '.github/workflows/api.yml']
@@ -15,30 +15,7 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
-  migration:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '10.0.x'
-      - name: Add the orders migration if it is missing
-        run: |
-          if ls PremiumAcademy.API/Data/Migrations/*_AddOrders.cs >/dev/null 2>&1; then echo "Already there."; exit 0; fi
-          dotnet tool install --global dotnet-ef --version '10.0.*'
-          export PATH="$PATH:$HOME/.dotnet/tools"
-          dotnet restore PremiumAcademy.API
-          dotnet ef migrations add AddOrders --project PremiumAcademy.API --output-dir Data/Migrations
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add PremiumAcademy.API/Data/Migrations
-          git commit -m "Add the orders migration"
-          git push
-
   test:
-    needs: migration
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -54,8 +31,6 @@ jobs:
       ELAN_TEST_DB: Host=localhost;Username=postgres;Password=ci_only_password
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'

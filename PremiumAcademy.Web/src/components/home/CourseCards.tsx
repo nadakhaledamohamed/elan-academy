@@ -11,6 +11,7 @@ import { circle, star } from '@/lib/geometry';
 import { Halo } from '@/components/geometry/Rosette';
 import { ease } from '@/components/motion';
 import { useScrub } from '@/components/scroll';
+import { AddToCartButton } from '@/components/cart/Cart';
 
 const view = { once: true, margin: '-90px' } as const;
 
@@ -45,6 +46,7 @@ function Corner({ className }: { className: string }) {
 
 /** One course card: pointer tilt with a moving sheen, on top of the entrance animation. */
 export function CourseCard({ slug, name, desc, cta, reduce, className }: { slug: CourseSlug; name: string; desc: string; cta: string; reduce: boolean; className?: string }) {
+  const tc = useTranslations('cart');
   const ref = useRef<HTMLLIElement>(null);
   const px = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
   const py = useSpring(useMotionValue(0), { stiffness: 160, damping: 18 });
@@ -67,7 +69,8 @@ export function CourseCard({ slug, name, desc, cta, reduce, className }: { slug:
   };
   return (
     <motion.li ref={ref} className={className} variants={reduce ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } } : card} onPointerMove={onMove} onPointerLeave={reset} style={{ perspective: 1000 }}>
-      <motion.div className="h-full" style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }} whileTap={{ scale: 0.985 }}>
+      <motion.div className="relative h-full" style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }} whileTap={{ scale: 0.985 }}>
+        <AddToCartButton compact preset={{ course: slug }} label={tc('addNamed', { name })} className="absolute end-7 top-7 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#1b1403] shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-110 [background:linear-gradient(135deg,var(--gold-hi),var(--gold-mid)_55%,var(--gold-lo))]" />
         <Link href={`/courses/${slug}`} className="course-card group">
           {/* The frame is always visible, so a picture can never be left hidden by an animation that did not run. */}
           <div className="course-photo">

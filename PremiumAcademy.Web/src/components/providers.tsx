@@ -4,6 +4,7 @@ import { ThemeProvider } from 'next-themes';
 import { MotionConfig } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { ScrollProgress, SmoothScroll } from './scroll';
+import { CartProvider } from '@/lib/cart';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -11,7 +12,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion="never">
         <SmoothScroll>
           <ScrollProgress />
-          {children}
+          <CartProvider>{children}</CartProvider>
         </SmoothScroll>
       </MotionConfig>
     </ThemeProvider>

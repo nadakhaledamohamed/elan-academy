@@ -8,6 +8,7 @@ import { Providers } from '@/components/providers';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ChatWidget } from '@/components/chat/ChatWidget';
+import { CartDrawer, PlanPicker } from '@/components/cart/Cart';
 import '../globals.css';
 
 type Params = Promise<{ locale: string }>;
@@ -41,6 +42,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <main id="main">{children}</main>
             <Footer />
             <ChatWidget />
+            <CartDrawer />
+            <PlanPicker />
           </Providers>
         </NextIntlClientProvider>
       </body>

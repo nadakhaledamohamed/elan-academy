@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitch, ThemeToggle } from './Controls';
+import { CartButton } from '@/components/cart/Cart';
 
 const links = [
   { href: '/', key: 'home' },
@@ -37,7 +38,7 @@ export function Wordmark() {
         <path d="M20 5.2l1.9 1.9-1.9 1.9-1.9-1.9z" fill="url(#lm-au)" />
       </svg>
       <span lang="en" className="text-[1.15rem] font-bold tracking-[-0.02em]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-        Élan <span className="font-medium opacity-70">Academy</span>
+        Élan <span className="hidden font-medium opacity-70 min-[440px]:inline">Academy</span>
       </span>
     </Link>
   );
@@ -84,6 +85,7 @@ export function Header() {
           <div className="flex items-center gap-1">
             <LocaleSwitch />
             <ThemeToggle />
+            <CartButton />
             <Link href="/book" className="btn btn-gold ms-1 hidden !min-h-[44px] !px-5 !text-[0.88rem] sm:inline-flex">
               {t('bookTrial')}
             </Link>

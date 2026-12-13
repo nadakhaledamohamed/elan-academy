@@ -119,6 +119,14 @@
     box-shadow: var(--shadow);
   }
   .hairline { border-color: rgb(var(--line) / var(--line-a)); }
+  /* Solid surface for overlays (cart, plan chooser): readable over any section in both themes. */
+  .sheet {
+    color: rgb(var(--ink));
+    background: linear-gradient(180deg, #fffdf6 0%, #f6efdd 100%);
+    border: 1px solid rgb(var(--gold) / 0.28);
+    box-shadow: 0 40px 120px -30px rgb(0 0 0 / 0.75);
+  }
+  [data-theme='dark'] .sheet { background: linear-gradient(180deg, #0d2a21 0%, #051711 100%); }
   .emerald-panel {
     background:
       radial-gradient(900px 500px at 85% -10%, rgb(20 150 115 / 0.45), transparent 60%),

@@ -35,3 +35,39 @@ export async function postJson<T>(path: string, body: unknown): Promise<ApiResul
     clearTimeout(timer);
   }
 }
+
+export type OrderLine = { course: string; plan: string; lessonsPerWeek: number; durationMinutes: number; priceUsd: number };
+export type OrderReceipt = {
+  reference: string;
+  status: string;
+  currency: string;
+  totalUsd: number;
+  items: OrderLine[];
+  /** Needed to pay for this order. Kept in memory only, never stored. */
+  paymentToken: string;
+  payment: { paypal: { enabled: boolean; clientId: string | null; environment: string } };
+};
+export type OrderPaymentResult = { reference: string; status: 'paid' | 'payment_review' | string };
+
+/** Like postJson, but hands back the HTTP status so the caller can tell a refusal from an outage. */
+export async function postApi<T>(path: string, body: unknown): Promise<{ status: number; data: T | null }> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(`${API_URL}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctl.signal,
+    });
+    let data: T | null = null;
+    try {
+      data = (await res.json()) as T;
+    } catch {}
+    return { status: res.status, data: res.ok ? data : null };
+  } catch {
+    return { status: 0, data: null };
+  } finally {
+    clearTimeout(timer);
+  }
+}

@@ -46,6 +46,18 @@ Built: design system, both themes, English and Arabic (RTL), and every public pa
 | `/contact` | Direct contact and a message form |
 | `/privacy`, `/terms` | Holding pages that list what the final text will cover |
 
+## Cart and checkout
+
+A visitor adds a course with a plan (lessons a week × lesson length) to the cart, from a course page, a course card or a plan card. The cart is kept in the visitor's browser. `/checkout` collects the student's details and then:
+
+- with the API running and PayPal keys set on it, saves the order and shows PayPal's buttons. "Payment received" appears only after the server has confirmed it with PayPal;
+- with the API running but no PayPal keys, saves the order and says online payment is not connected and nothing was charged;
+- with no API address, or the server unreachable, writes the order into WhatsApp or email and says so.
+
+Prices shown in the cart come from `src/content/site.ts`. The amount actually charged is the one the server returns from its own catalogue, so keep the two in step.
+
+## Forms
+
 With `NEXT_PUBLIC_API_URL` set (in `.env.local`), the booking and contact forms save to `PremiumAcademy.API` and show the visitor a reference. The wording says the request was received, not confirmed, and says no confirmation email is sent, because email is not connected yet. If the variable is empty, or the server cannot be reached, the forms write the request into WhatsApp or the visitor's email app instead and say so on screen.
 
 ## The advisor and AI

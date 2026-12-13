@@ -27,7 +27,7 @@ export function LocaleSwitch() {
       className="flex h-11 items-center gap-2 rounded-full px-3 text-[0.88rem] font-medium hover:bg-white/10"
     >
       <Languages size={17} aria-hidden="true" />
-      <span>{next === 'ar' ? t('toArabic') : t('toEnglish')}</span>
+      <span className="hidden min-[420px]:inline">{next === 'ar' ? t('toArabic') : t('toEnglish')}</span>
     </button>
   );
 }

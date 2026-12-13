@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, Check, Clock, GraduationCap, Heart, Home, Languag
 import { Link } from '@/i18n/navigation';
 import { contact, courses, type CourseSlug } from '@/content/site';
 import { coursePhotos } from '@/assets/courses';
+import { AddToCartButton } from '@/components/cart/Cart';
 import { PageHero } from '@/components/page/PageHero';
 import { Accordion } from '@/components/ui/Accordion';
 import { Heading, Cta, Method, MidCta, Testimonials } from '@/components/home/Sections';
@@ -59,7 +60,8 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
   return (
     <>
       <PageHero eyebrow={`${t('courses.items.' + slug + '.level')} · ${t('courses.items.' + slug + '.audience')}`} title={name} lead={t(`courses.items.${slug}.desc`)} crumbs={[{ href: '/courses', label: t('nav.courses') }, { href: `/courses/${slug}`, label: name }]}>
-        <Magnetic><Link href="/book" className="btn btn-gold">{t('coursesPage.book')}<Arrow /></Link></Magnetic>
+        <Magnetic><AddToCartButton preset={{ course: slug }} label={t('cart.enrol')} /></Magnetic>
+        <Link href="/book" className="btn btn-ghost">{t('coursesPage.book')}<Arrow /></Link>
       </PageHero>
 
       <section className="section">
@@ -109,7 +111,10 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
                 <div>
                   <p className="h-card">{t('coursesPage.format')}</p>
                   <p className="mt-1 text-[0.96rem] leading-relaxed text-muted">{t('coursesPage.formatBody')}</p>
-                  <Link href="/fees" className="mt-3 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-gold hover:underline">{t('nav.fees')}<Arrow /></Link>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <AddToCartButton preset={{ course: slug }} label={t('cart.enrol')} className="!min-h-[46px] !px-6" />
+                    <Link href="/fees" className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-gold hover:underline">{t('nav.fees')}<Arrow /></Link>
+                  </div>
                 </div>
               </div>
             </Reveal>
