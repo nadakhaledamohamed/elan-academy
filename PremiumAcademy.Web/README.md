@@ -43,6 +43,7 @@ Built: design system, both themes, English and Arabic (RTL), and every public pa
 | `/fees` | Plan builder and what every plan includes |
 | `/faq` | Grouped questions with section navigation |
 | `/book` | Five-step free-trial request |
+| `/checkout` | Enrolment checkout: details, then payment |
 | `/contact` | Direct contact and a message form |
 | `/privacy`, `/terms` | Holding pages that list what the final text will cover |
 
