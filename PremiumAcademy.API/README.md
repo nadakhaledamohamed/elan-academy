@@ -1,22 +1,30 @@
 # PremiumAcademy.API
 
-The server for Élan Academy: ASP.NET Core 10, Entity Framework Core and SQL Server.
+The server for Élan Academy: ASP.NET Core 10, Entity Framework Core and PostgreSQL.
 
 It stores trial-lesson requests and contact messages, and holds the course and price catalogue. It does **not** take payments, send email or send WhatsApp messages yet; those are Stage 4. Every receipt it returns says so (`"notifications": { "email": "not_sent", "whatsapp": "not_sent" }`), and the website words its messages accordingly.
 
 ## Run it
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and SQL Server. Visual Studio installs both (SQL Server as LocalDB).
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and a PostgreSQL database. The simplest database is a free one at [neon.com](https://neon.com): create a project, then copy its connection string (it starts with `postgresql://`). PostgreSQL installed on your own computer works too.
+
+Give the API the database address once, on your own machine (PowerShell, from the repository folder):
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:Default" "postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require" --project PremiumAcademy.API
+```
+
+This is stored outside the repository, so the password is never committed. Then:
 
 **Visual Studio:** open `ElanAcademy.sln`, set `PremiumAcademy.API` as the startup project, press F5.
 
-**Command line (PowerShell):**
+**Command line:**
 
 ```powershell
 dotnet run --project PremiumAcademy.API
 ```
 
-It listens on `http://localhost:5080`. On first start it creates the `ElanAcademy` database in LocalDB, creates the tables and fills the catalogue. Open `http://localhost:5080/api/catalog` to check.
+It listens on `http://localhost:5080`. On first start it creates the tables and fills the catalogue. Open `http://localhost:5080/api/catalog` to check.
 
 To have the website use it, create `PremiumAcademy.Web/.env.local` containing `NEXT_PUBLIC_API_URL=http://localhost:5080` and restart `npm.cmd run dev`.
 
@@ -26,7 +34,7 @@ Set these as environment variables on the host (a double underscore separates th
 
 | Setting | Purpose | Default |
 | --- | --- | --- |
-| `ConnectionStrings__Default` | SQL Server connection string | LocalDB in Development; **required** elsewhere |
+| `ConnectionStrings__Default` | PostgreSQL connection string, either `Host=...;Username=...` or a `postgresql://` address | none; **required** |
 | `Cors__AllowedOrigins__0`, `__1`, … | Website addresses allowed to call the API from a browser | `http://localhost:3000` in Development; none elsewhere |
 | `Admin__ApiKey` | Secret for the tutor-only endpoints, at least 32 characters | empty: those endpoints answer 503 |
 | `RateLimit__FormsPerWindow` / `RateLimit__WindowSeconds` | Form submissions allowed per visitor address | 10 per 600 seconds |
@@ -91,13 +99,13 @@ Not yet in place, planned with Stage 4: a CAPTCHA (Cloudflare Turnstile) on the 
 
 ## Tests
 
-`PremiumAcademy.API.Tests` starts the real API against a real SQL Server, in a database created for the run and dropped afterwards.
+`PremiumAcademy.API.Tests` starts the real API against a real PostgreSQL server, in a database created for the run and dropped afterwards.
 
 ```powershell
 dotnet test
 ```
 
-It uses LocalDB by default, or the server in the `ELAN_TEST_SQL` environment variable. GitHub runs the same tests on every push (`.github/workflows/api.yml`).
+Set the `ELAN_TEST_DB` environment variable to a server where the tests may create and drop databases. Without it they look for PostgreSQL on this machine with user and password `postgres`. A free hosted database usually does not allow creating databases, so on a machine without PostgreSQL rely on the GitHub run. GitHub runs the same tests on every push (`.github/workflows/api.yml`).
 
 ## Changing the database
 
