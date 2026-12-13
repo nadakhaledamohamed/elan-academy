@@ -19,6 +19,9 @@ builder.Services.Configure<AdminSettings>(builder.Configuration.GetSection("Admi
 builder.Services.Configure<RateLimitSettings>(builder.Configuration.GetSection("RateLimit"));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<ReferenceGenerator>();
+builder.Services.Configure<PayPalSettings>(builder.Configuration.GetSection("PayPal"));
+builder.Services.AddSingleton<PayPalTokenCache>();
+builder.Services.AddHttpClient<PayPalClient>(client => client.Timeout = TimeSpan.FromSeconds(25));
 builder.Services.AddSiteCors();
 builder.Services.AddAcademyRateLimiting();
 builder.Services.AddAcademyData();
@@ -52,6 +55,7 @@ app.UseCors(WebSetup.SiteCors);
 app.UseRateLimiter();
 
 app.MapPublicEndpoints();
+app.MapOrderEndpoints();
 app.MapAdminEndpoints();
 
 await app.InitialiseAcademyDataAsync();

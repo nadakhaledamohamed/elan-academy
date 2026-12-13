@@ -61,6 +61,34 @@ public sealed class EfAcademyStore(AcademyDbContext db) : IAcademyStore
         return booking;
     }
 
+    public Task<bool> OrderReferenceExistsAsync(string reference, CancellationToken ct) =>
+        db.Orders.AnyAsync(o => o.Reference == reference, ct);
+
+    public async Task AddOrderAsync(Order order, CancellationToken ct)
+    {
+        db.Orders.Add(order);
+        await db.SaveChangesAsync(ct);
+    }
+
+    public Task<Order?> FindOrderAsync(string reference, CancellationToken ct) =>
+        db.Orders.Include(o => o.Items).ThenInclude(i => i.Course)
+            .Include(o => o.Items).ThenInclude(i => i.Plan)
+            .FirstOrDefaultAsync(o => o.Reference == reference, ct);
+
+    public Task SaveOrderAsync(Order order, CancellationToken ct) => db.SaveChangesAsync(ct);
+
+    public async Task<(IReadOnlyList<Order> Items, int Total)> ListOrdersAsync(OrderStatus? status, int page, int pageSize, CancellationToken ct)
+    {
+        var query = db.Orders.AsNoTracking();
+        if (status is { } s) query = query.Where(o => o.Status == s);
+        var total = await query.CountAsync(ct);
+        var items = await query.Include(o => o.Items).ThenInclude(i => i.Course)
+            .Include(o => o.Items).ThenInclude(i => i.Plan)
+            .OrderByDescending(o => o.CreatedAtUtc).ThenBy(o => o.Id)
+            .Skip((page - 1) * pageSize).Take(pageSize).AsSplitQuery().ToListAsync(ct);
+        return (items, total);
+    }
+
     public async Task AddContactMessageAsync(ContactMessage message, CancellationToken ct)
     {
         db.ContactMessages.Add(message);

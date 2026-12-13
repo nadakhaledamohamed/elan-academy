@@ -56,3 +56,31 @@ public sealed record UpdateContactRequest(string? Status);
 
 public sealed record PlanAdminView(string Code, int LessonsPerWeek, int DurationMinutes, decimal MonthlyPriceUsd, bool IsActive);
 public sealed record UpdatePlanRequest(decimal? MonthlyPriceUsd, bool? IsActive);
+
+// ---- Public: orders and payment ----
+public sealed record OrderItemRequest(string? Course, string? Plan);
+
+/// <summary>There is deliberately no price or total here: the server works both out from its own catalogue.</summary>
+public sealed record OrderRequest(
+    OrderItemRequest[]? Items, string? StudentName, string? AgeGroup, string? GuardianName,
+    string? Email, string? Whatsapp, string? TimeZone, string? Language, string? Notes, string? Website);
+
+public sealed record OrderLine(string Course, string Plan, int LessonsPerWeek, int DurationMinutes, decimal PriceUsd);
+public sealed record PayPalInfo(bool Enabled, string? ClientId, string Environment);
+public sealed record PaymentInfo(PayPalInfo Paypal);
+
+/// <summary>PaymentToken is shown once, to the browser that placed the order, and is required to pay for it.</summary>
+public sealed record OrderReceipt(
+    string Reference, string Status, string Currency, decimal TotalUsd, IReadOnlyList<OrderLine> Items,
+    string PaymentToken, PaymentInfo Payment, NotificationState Notifications);
+
+public sealed record PayPalCreateRequest(string? Token);
+public sealed record PayPalCreateResponse(string PaypalOrderId);
+public sealed record PayPalCaptureRequest(string? Token, string? PaypalOrderId);
+public sealed record OrderPaymentResult(string Reference, string Status, NotificationState Notifications);
+
+public sealed record OrderAdminView(
+    string Reference, string Status, DateTimeOffset CreatedAtUtc, DateTimeOffset? PaidAtUtc, decimal TotalUsd,
+    IReadOnlyList<OrderLine> Items, string StudentName, string AgeGroup, string? GuardianName,
+    string Email, string Whatsapp, string TimeZone, string Language, string? Notes,
+    string? PaypalOrderId, string? PaypalCaptureId);

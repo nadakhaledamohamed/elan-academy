@@ -16,3 +16,17 @@ public sealed class RateLimitSettings
     /// <summary>All requests allowed per visitor address per minute.</summary>
     public int RequestsPerMinute { get; set; } = 240;
 }
+
+public sealed class PayPalSettings
+{
+    public string? ClientId { get; set; }
+    /// <summary>Set it in the environment or with user-secrets. It never leaves the server.</summary>
+    public string? ClientSecret { get; set; }
+    /// <summary>"sandbox" (test money) or "live".</summary>
+    public string Environment { get; set; } = "sandbox";
+    /// <summary>Replaces PayPal's address in tests. Ignored outside the Development environment.</summary>
+    public string? ApiBaseUrl { get; set; }
+
+    public bool IsLive => string.Equals(Environment?.Trim(), "live", StringComparison.OrdinalIgnoreCase);
+    public bool IsConfigured => !string.IsNullOrWhiteSpace(ClientId) && !string.IsNullOrWhiteSpace(ClientSecret);
+}

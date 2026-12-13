@@ -21,6 +21,7 @@ public static class AdminEndpoints
         admin.MapPatch("/trial-bookings/{reference}", UpdateBooking);
         admin.MapGet("/contact-messages", ListMessages);
         admin.MapPatch("/contact-messages/{id:guid}", UpdateMessage);
+        admin.MapGet("/orders", ListOrders);
         admin.MapGet("/plans", ListPlans);
         admin.MapPut("/plans/{code}", UpdatePlan);
     }
@@ -74,6 +75,24 @@ public static class AdminEndpoints
         return updated is null ? TypedResults.NotFound() : TypedResults.Ok(View(updated));
     }
 
+    private static async Task<IResult> ListOrders(IAcademyStore store, CancellationToken ct, string? status = null, int page = 1, int pageSize = 25)
+    {
+        OrderStatus? filter = status?.Trim().ToLowerInvariant() switch
+        {
+            null or "" => null,
+            "pending_payment" => OrderStatus.PendingPayment,
+            "payment_review" => OrderStatus.PaymentReview,
+            "paid" => OrderStatus.Paid,
+            "cancelled" => OrderStatus.Cancelled,
+            _ => (OrderStatus)(-1),
+        };
+        if (filter is { } f && !Enum.IsDefined(f))
+            return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["status"] = ["Choose one of: pending_payment, payment_review, paid, cancelled."] });
+        (page, pageSize) = Clamp(page, pageSize);
+        var (items, total) = await store.ListOrdersAsync(filter, page, pageSize, ct);
+        return TypedResults.Ok(new Page<OrderAdminView>(items.Select(View).ToList(), page, pageSize, total));
+    }
+
     private static async Task<IResult> ListPlans(IAcademyStore store, CancellationToken ct) =>
         TypedResults.Ok((await store.GetPlansAsync(includeInactive: true, ct)).Select(View).ToList());
 
@@ -111,6 +130,12 @@ public static class AdminEndpoints
         b.PreferredDays.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray(),
         b.PreferredTime.ToString().ToLowerInvariant(), b.TimeZone,
         b.Email, b.WhatsApp, b.Language, b.Notes, b.AdminNote);
+
+    private static OrderAdminView View(Order o) => new(
+        o.Reference, OrderEndpoints.StatusName(o.Status), o.CreatedAtUtc, o.PaidAtUtc, o.TotalUsd,
+        o.Items.Select(i => new OrderLine(i.Course?.Slug ?? "", i.Plan?.Code ?? "", i.Plan?.LessonsPerWeek ?? 0, i.Plan?.DurationMinutes ?? 0, i.PriceUsd)).ToList(),
+        o.StudentName, o.AgeGroup.ToString().ToLowerInvariant(), o.GuardianName,
+        o.Email, o.WhatsApp, o.TimeZone, o.Language, o.Notes, o.PayPalOrderId, o.PayPalCaptureId);
 
     private static ContactAdminView View(ContactMessage m) => new(m.Id, m.Status.ToString().ToLowerInvariant(), m.CreatedAtUtc, m.Name, m.Email, m.Message, m.Language);
 

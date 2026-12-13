@@ -25,6 +25,10 @@ public sealed record BookingInput(
 
 public sealed record ContactInput(string Name, string? Email, string Message, string Language);
 
+public sealed record OrderInput(
+    (string CourseSlug, string PlanCode)[] Items, string StudentName, AgeGroup AgeGroup, string? GuardianName,
+    string Email, string WhatsApp, string TimeZone, string Language, string? Notes);
+
 public static partial class Validators
 {
     public const string UnsureCourse = "unsure";
@@ -92,6 +96,47 @@ public static partial class Validators
         var message = Text(e, "message", r.Message, 2000, required: true, multiline: true);
         if (e.Any) return (null, e);
         return (new ContactInput(name!, email, message!, Language(r.Language)), e);
+    }
+
+    public const int MaxOrderItems = 5;
+
+    public static (OrderInput? Value, Errors Errors) Validate(OrderRequest r)
+    {
+        var e = new Errors();
+
+        var items = new List<(string, string)>();
+        var requested = r.Items ?? [];
+        if (requested.Length == 0) e.Add("items", "The cart is empty.");
+        else if (requested.Length > MaxOrderItems) e.Add("items", $"An order can hold up to {MaxOrderItems} courses.");
+        else
+        {
+            foreach (var item in requested)
+            {
+                var course = (item?.Course ?? "").Trim().ToLowerInvariant();
+                var plan = (item?.Plan ?? "").Trim().ToLowerInvariant();
+                if (!SlugPattern().IsMatch(course) || course == UnsureCourse) { e.Add("items", "Unknown course."); break; }
+                if (!PlanCodePattern().IsMatch(plan)) { e.Add("items", "Unknown plan."); break; }
+                if (items.Any(i => i.Item1 == course)) { e.Add("items", "Each course can be in the cart once."); break; }
+                items.Add((course, plan));
+            }
+        }
+
+        var student = Text(e, "studentName", r.StudentName, 80, required: true);
+        var age = Choice<AgeGroup>(e, "ageGroup", r.AgeGroup, ("child", AgeGroup.Child), ("adult", AgeGroup.Adult));
+        var guardian = Text(e, "guardianName", r.GuardianName, 80, required: age == AgeGroup.Child,
+            requiredMessage: "A parent or guardian's name is required for a child.");
+        if (age == AgeGroup.Adult) guardian = null;
+
+        var zone = (r.TimeZone ?? "").Trim();
+        if (zone.Length == 0) e.Add("timeZone", "A time zone is required.");
+        else if (!TimeZonePattern().IsMatch(zone)) e.Add("timeZone", "Use a time zone name such as Africa/Cairo.");
+
+        var email = Email(e, "email", r.Email, required: true);
+        var phone = Phone(e, "whatsapp", r.Whatsapp);
+        var notes = Text(e, "notes", r.Notes, 1000, required: false, multiline: true);
+
+        if (e.Any) return (null, e);
+        return (new OrderInput(items.ToArray(), student!, age!.Value, guardian, email!, phone!, zone, Language(r.Language), notes), e);
     }
 
     public static string Language(string? value) => string.Equals(value?.Trim(), "ar", StringComparison.OrdinalIgnoreCase) ? "ar" : "en";

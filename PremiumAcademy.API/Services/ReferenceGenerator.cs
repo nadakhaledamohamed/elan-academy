@@ -7,5 +7,5 @@ public sealed class ReferenceGenerator
 {
     private const string Alphabet = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-    public string Next() => "EL-" + new string(RandomNumberGenerator.GetItems<char>(Alphabet, 8));
+    public string Next(string prefix = "EL") => prefix + "-" + new string(RandomNumberGenerator.GetItems<char>(Alphabet, 8));
 }

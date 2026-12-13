@@ -11,6 +11,7 @@ public static class WebSetup
     public const string SiteCors = "site";
     public const string FormsLimit = "forms";
     public const string AdminLimit = "admin";
+    public const string PaymentsLimit = "payments";
 
     /// <summary>Only the website's own addresses (Cors:AllowedOrigins) may call the API from a browser.</summary>
     public static IServiceCollection AddSiteCors(this IServiceCollection services)
@@ -51,6 +52,15 @@ public static class WebSetup
                 RateLimitPartition.GetFixedWindowLimiter(ClientKey(http), _ => new FixedWindowRateLimiterOptions
                 {
                     PermitLimit = Math.Max(1, Settings(http).FormsPerWindow),
+                    Window = TimeSpan.FromSeconds(Math.Max(1, Settings(http).WindowSeconds)),
+                    QueueLimit = 0,
+                }));
+
+            // Starting and completing a payment: a few calls per checkout, with room for retries.
+            options.AddPolicy(PaymentsLimit, http =>
+                RateLimitPartition.GetFixedWindowLimiter(ClientKey(http), _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = Math.Max(1, Settings(http).FormsPerWindow) * 4,
                     Window = TimeSpan.FromSeconds(Math.Max(1, Settings(http).WindowSeconds)),
                     QueueLimit = 0,
                 }));
