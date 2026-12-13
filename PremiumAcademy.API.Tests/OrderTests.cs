@@ -37,7 +37,7 @@ public sealed class FakePayPal : HttpMessageHandler
         {
             string id;
             lock (Orders) { id = "PP" + (Orders.Count + 1); Orders[id] = JsonDocument.Parse(body).RootElement.Clone(); }
-            return Json(HttpStatusCode.Created, $$"""{"id":"{{id}}","status":"CREATED"}""");
+            return Json(HttpStatusCode.Created, JsonSerializer.Serialize(new { id, status = "CREATED" }));
         }
 
         var parts = path.Trim('/').Split('/');
@@ -62,7 +62,19 @@ public sealed class FakePayPal : HttpMessageHandler
         var unit = Orders[orderId].GetProperty("purchase_units")[0];
         value ??= unit.GetProperty("amount").GetProperty("value").GetString();
         var custom = unit.GetProperty("custom_id").GetString();
-        return $$"""{"id":"{{orderId}}","status":"COMPLETED","purchase_units":[{"reference_id":"{{custom}}","payments":{"captures":[{"id":"CAP-{{orderId}}","status":"{{status}}","amount":{"currency_code":"USD","value":"{{value}}"},"custom_id":"{{custom}}"}]}}]}""";
+        return JsonSerializer.Serialize(new
+        {
+            id = orderId,
+            status = "COMPLETED",
+            purchase_units = new[]
+            {
+                new
+                {
+                    reference_id = custom,
+                    payments = new { captures = new[] { new { id = "CAP-" + orderId, status, amount = new { currency_code = "USD", value }, custom_id = custom } } },
+                },
+            },
+        });
     }
 
     private static HttpResponseMessage Json(HttpStatusCode status, string body) =>
