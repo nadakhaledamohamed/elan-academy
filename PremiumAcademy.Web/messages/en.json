@@ -397,6 +397,129 @@
             "A certificate after every juz’",
             "An ijazah with a connected sanad at the end"
           ]
+        },
+        "more": {
+          "audiences": {
+            "label": "Who it is for",
+            "title": "A plan for every stage of life.",
+            "items": [
+              {
+                "t": "Children",
+                "d": "Short lessons and small goals, with parents kept informed of progress."
+              },
+              {
+                "t": "Teenagers",
+                "d": "A plan that fits around school, with weekly targets and a certificate for every juz’."
+              },
+              {
+                "t": "Adults",
+                "d": "A few lines a day, at times that fit around work, ready to recite in prayer."
+              },
+              {
+                "t": "New Muslims",
+                "d": "Begin with Al-Fatihah and the short surahs, at a gentle pace."
+              }
+            ],
+            "note": "Not reading fluently yet? Start with the Foundation course, then Recitation & Tajweed. Short surahs can be memorised alongside.",
+            "noteFoundation": "Foundation course",
+            "noteTajweed": "Recitation & Tajweed course"
+          },
+          "lesson": {
+            "label": "Inside every lesson",
+            "title": "Three parts, every time.",
+            "lead": "Every recitation is checked for Tajweed as well as memory, and each lesson ends with the next portion and a plan for the days in between.",
+            "items": [
+              {
+                "t": "New portion",
+                "d": "Today’s lines, repeated until they are accurate from memory."
+              },
+              {
+                "t": "Recent revision",
+                "d": "The pages memorised over the past week."
+              },
+              {
+                "t": "Older revision",
+                "d": "A fixed rotation through everything memorised before."
+              }
+            ]
+          },
+          "journey": {
+            "label": "The journey",
+            "title": "From the first letters to the ijazah.",
+            "items": [
+              {
+                "t": "Foundation",
+                "d": "Letters, vowel marks and fluent reading."
+              },
+              {
+                "t": "Recitation & Tajweed",
+                "d": "Correct pronunciation and the rules of recitation."
+              },
+              {
+                "t": "Thirty levels",
+                "d": "One juz’ in each level, with a certificate after every one."
+              },
+              {
+                "t": "Ijazah",
+                "d": "Recite the whole Quran from memory and receive an ijazah with a connected sanad."
+              }
+            ]
+          },
+          "plans": {
+            "label": "Choosing a plan",
+            "title": "Three ways to pace it.",
+            "lead": "Any plan can be used for memorisation. These are three starting points; your tutor will advise in the trial lesson.",
+            "items": [
+              {
+                "name": "Gentle",
+                "perWeek": 3,
+                "duration": 30,
+                "d": "Suits young children and the short surahs."
+              },
+              {
+                "name": "Steady",
+                "perWeek": 3,
+                "duration": 45,
+                "d": "Room for the new portion and full revision in every lesson."
+              },
+              {
+                "name": "Intensive",
+                "perWeek": 5,
+                "duration": 60,
+                "d": "The fastest pace towards the ijazah."
+              }
+            ]
+          },
+          "faq": {
+            "label": "Questions",
+            "title": "Memorisation, answered.",
+            "items": [
+              {
+                "q": "Can the Quran really be memorised online?",
+                "a": "Yes. Lessons are live, one-to-one video calls: your tutor listens to every recitation and corrects it as you go."
+              },
+              {
+                "q": "Do I need to read Arabic first?",
+                "a": "You should be able to read from the mushaf fluently with basic Tajweed. If not, begin with the Foundation course and then Recitation & Tajweed."
+              },
+              {
+                "q": "How long does the whole Quran take?",
+                "a": "The Madinah mushaf has 604 pages. At one page a day, five days a week, that is about two and a half to three years once revision weeks are included. At half a page a day it takes about twice as long. Your tutor sets a pace that suits the student."
+              },
+              {
+                "q": "How many lessons a week do I need?",
+                "a": "Three or more are recommended for steady memorisation. Plans run from one to five lessons a week."
+              },
+              {
+                "q": "Are there certificates and an ijazah?",
+                "a": "Yes. There is a certificate after every juz’, and an ijazah with a connected sanad at the end."
+              },
+              {
+                "q": "Is there a free trial?",
+                "a": "Yes. In the trial lesson your tutor checks the student’s level and suggests a starting point and a weekly plan. There is no obligation to continue."
+              }
+            ]
+          }
         }
       },
       "arabic": {

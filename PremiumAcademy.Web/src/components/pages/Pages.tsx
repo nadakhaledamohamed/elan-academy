@@ -4,9 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRight, Award, BookOpen, Route, ScrollText, Check, Clock, GraduationCap, Heart, Home, MessageCircle, ShieldCheck, Sparkles, Target, Users, CalendarClock, Eye } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { contact, courses, type CourseSlug } from '@/content/site';
+import { contact, courses, type CourseSlug, type Duration } from '@/content/site';
 import { coursePhotos } from '@/assets/courses';
-import { AddToCartButton } from '@/components/cart/Cart';
+import { AddToCartButton, PlanLine } from '@/components/cart/Cart';
+import { priceOf } from '@/lib/cart';
+import { money } from '@/lib/money';
 import { PageHero } from '@/components/page/PageHero';
 import { Accordion } from '@/components/ui/Accordion';
 import { Heading, Cta, Method, MidCta, Testimonials } from '@/components/home/Sections';
@@ -52,6 +54,111 @@ export function CoursesPage() {
 
 const pathIcons = [Route, Award, ScrollText];
 
+type CourseMore = {
+  audiences: { label: string; title: string; items: TD[]; note: string; noteFoundation: string; noteTajweed: string };
+  lesson: { label: string; title: string; lead: string; items: TD[] };
+  journey: { label: string; title: string; items: TD[] };
+  plans: { label: string; title: string; lead: string; items: Array<{ name: string; perWeek: number; duration: Duration; d: string }> };
+  faq: { label: string; title: string; items: Array<{ q: string; a: string }> };
+};
+
+/** Extra sections a course can add below its summary: who it suits, how a lesson runs, the journey, suggested plans, questions. */
+function CourseMoreSections({ slug, more }: { slug: CourseSlug; more: CourseMore }) {
+  const t = useTranslations();
+  return (
+    <>
+      <section className="section bg-bg2">
+        <div className="container-page">
+          <Heading label={more.audiences.label} title={more.audiences.title} center />
+          <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" gap={0.1}>
+            {more.audiences.items.map((a) => (
+              <StaggerItem key={a.t}>
+                <Tilt className="glass h-full rounded-3xl p-7" max={5}>
+                  <h3 className="h-card">{a.t}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{a.d}</p>
+                </Tilt>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <Reveal className="mx-auto mt-8 max-w-3xl">
+            <div className="hairline flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-5 text-center">
+              <p className="leading-relaxed">{more.audiences.note}</p>
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.95rem] font-semibold text-gold">
+                <Link href="/courses/foundation" className="inline-flex items-center gap-2 hover:underline">{more.audiences.noteFoundation}<Arrow /></Link>
+                <Link href="/courses/tajweed" className="inline-flex items-center gap-2 hover:underline">{more.audiences.noteTajweed}<Arrow /></Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-page">
+          <Heading label={more.lesson.label} title={more.lesson.title} lead={more.lesson.lead} center />
+          <Stagger className="mt-12 grid gap-5 md:grid-cols-3" gap={0.12}>
+            {more.lesson.items.map((a, i) => (
+              <StaggerItem key={a.t}>
+                <Tilt className="glass h-full rounded-3xl p-8" max={5}>
+                  <span className="gold-text text-[2.6rem] font-extrabold leading-none tracking-[-0.04em]">{i + 1}</span>
+                  <h3 className="h-card mt-4 !text-[1.3rem]">{a.t}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{a.d}</p>
+                </Tilt>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="section !pt-0">
+        <div className="container-page">
+          <div className="on-emerald emerald-panel rounded-[32px] border border-white/10 p-8 md:p-12">
+            <Heading label={more.journey.label} title={more.journey.title} />
+            <Stagger className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" gap={0.12}>
+              {more.journey.items.map((a, i) => (
+                <StaggerItem key={a.t}>
+                  <div className="border-t border-gold/40 pt-5">
+                    <span className="text-[0.8rem] font-bold tracking-[0.14em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="h-card mt-2 !text-[1.2rem]">{a.t}</h3>
+                    <p className="mt-2 text-[0.96rem] leading-relaxed text-muted">{a.d}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-bg2">
+        <div className="container-page">
+          <Heading label={more.plans.label} title={more.plans.title} lead={more.plans.lead} center />
+          <Stagger className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3" gap={0.12}>
+            {more.plans.items.map((p) => (
+              <StaggerItem key={p.name}>
+                <Tilt className="glass flex h-full flex-col rounded-3xl p-7" max={5}>
+                  <span className="text-[0.9rem] font-semibold text-gold">{p.name}</span>
+                  <span className="mt-3 text-[2.3rem] font-extrabold leading-none tracking-[-0.04em]" dir="ltr">{money(priceOf(p))}</span>
+                  <span className="text-[0.85rem] text-muted">{t('feesx.perMonth')}</span>
+                  <PlanLine item={p} className="hairline mt-5 border-t pt-4 text-[0.92rem] font-medium" />
+                  <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted">{p.d}</p>
+                  <AddToCartButton preset={{ course: slug, perWeek: p.perWeek, duration: p.duration }} className="mt-5 !min-h-[44px] w-full !px-4 !text-[0.9rem]" />
+                </Tilt>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <p className="mt-6 text-center text-[0.85rem] text-muted">{t('fees.draft')}</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-page max-w-3xl">
+          <Heading label={more.faq.label} title={more.faq.title} center />
+          <Reveal className="mt-10"><Accordion items={more.faq.items} defaultOpen={0} /></Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
   const t = useTranslations();
   const reduce = !!useReducedMotion();
@@ -65,6 +172,7 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
   const path = t.has(`coursesPage.detail.${slug}.path.title`)
     ? { title: t(`coursesPage.detail.${slug}.path.title`), lead: t(`coursesPage.detail.${slug}.path.lead`), items: t.raw(`coursesPage.detail.${slug}.path.items`) as string[] }
     : null;
+  const more = t.has(`coursesPage.detail.${slug}.more.faq.title`) ? (t.raw(`coursesPage.detail.${slug}.more`) as CourseMore) : null;
   const others = courses.filter((c) => c.slug !== slug);
   return (
     <>
@@ -154,6 +262,8 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
           </div>
         </div>
       </section>
+
+      {more && <CourseMoreSections slug={slug} more={more} />}
 
       <MidCta />
       <section className="library section mt-16">
