@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useReducedMotion } from 'framer-motion';
-import { ArrowRight, BookOpen, Check, Clock, GraduationCap, Heart, Home, MessageCircle, ShieldCheck, Sparkles, Target, Users, CalendarClock, Eye } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Route, ScrollText, Check, Clock, GraduationCap, Heart, Home, MessageCircle, ShieldCheck, Sparkles, Target, Users, CalendarClock, Eye } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { contact, courses, type CourseSlug } from '@/content/site';
 import { coursePhotos } from '@/assets/courses';
@@ -50,6 +50,8 @@ export function CoursesPage() {
   );
 }
 
+const pathIcons = [Route, Award, ScrollText];
+
 export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
   const t = useTranslations();
   const reduce = !!useReducedMotion();
@@ -59,6 +61,10 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
   // Optional per course: a fuller description for this page, and a paragraph above the outcomes list.
   const lead = t.has(`courses.items.${slug}.long`) ? t(`courses.items.${slug}.long`) : t(`courses.items.${slug}.desc`);
   const outcomesIntro = t.has(`coursesPage.detail.${slug}.outcomesIntro`) ? t(`coursesPage.detail.${slug}.outcomesIntro`) : null;
+  // Optional per course: a highlighted path (for example levels, certificates and the ijazah at the end).
+  const path = t.has(`coursesPage.detail.${slug}.path.title`)
+    ? { title: t(`coursesPage.detail.${slug}.path.title`), lead: t(`coursesPage.detail.${slug}.path.lead`), items: t.raw(`coursesPage.detail.${slug}.path.items`) as string[] }
+    : null;
   const others = courses.filter((c) => c.slug !== slug);
   return (
     <>
@@ -83,6 +89,29 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
                 <p className="mt-3 text-[1.08rem] leading-relaxed">{t(`coursesPage.detail.${slug}.for`)}</p>
               </div>
             </Reveal>
+            {path && (
+              <Reveal>
+                <div className="rounded-3xl p-px" style={{ background: 'linear-gradient(135deg, var(--gold-hi), var(--gold-lo))' }}>
+                  <div className="rounded-[23px] bg-bg p-7">
+                    <p className="eyebrow">{path.title}</p>
+                    <p className="mt-3 text-[1.08rem] font-medium leading-relaxed">{path.lead}</p>
+                    <Stagger className="mt-6 grid gap-3 sm:grid-cols-3" gap={0.1}>
+                      {path.items.map((item, i) => {
+                        const Icon = pathIcons[i % pathIcons.length];
+                        return (
+                          <StaggerItem key={item}>
+                            <div className="glass flex h-full flex-col gap-3 rounded-2xl p-5">
+                              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold"><Icon size={21} aria-hidden="true" /></span>
+                              <span className="text-[0.98rem] font-semibold leading-snug">{item}</span>
+                            </div>
+                          </StaggerItem>
+                        );
+                      })}
+                    </Stagger>
+                  </div>
+                </div>
+              </Reveal>
+            )}
             <Reveal>
               <div className="glass rounded-3xl p-7">
                 <p className="eyebrow">{t('coursesPage.topics')}</p>

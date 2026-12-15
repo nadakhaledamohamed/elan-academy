@@ -16,7 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!courseSlugs.includes(slug as CourseSlug)) return {};
   const t = await getTranslations({ locale, namespace: 'courses' });
-  return { title: `${t(`items.${slug}.name`)} · Taliah Academy`, description: t(`items.${slug}.desc`) };
+  // The fuller description, where a course has one, is what search engines show.
+  const description = t.has(`items.${slug}.long`) ? t(`items.${slug}.long`) : t(`items.${slug}.desc`);
+  return { title: `${t(`items.${slug}.name`)} · Taliah Academy`, description };
 }
 
 export default async function Page({ params }: Props) {

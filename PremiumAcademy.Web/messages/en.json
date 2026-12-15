@@ -87,7 +87,8 @@
         "name": "Quran Recitation & Tajweed",
         "audience": "Children & Adults",
         "level": "All Levels",
-        "desc": "Improve your Quranic recitation through learning and applying the rules of Tajweed. Develop accurate pronunciation, beautiful recitation, and confidence while following the Prophetic tradition."
+        "desc": "Improve your Quranic recitation through learning and applying the rules of Tajweed. Develop accurate pronunciation, beautiful recitation, and confidence while following the Prophetic tradition.",
+        "long": "Improve your Quranic recitation through learning and applying the rules of Tajweed. Develop accurate pronunciation, beautiful recitation, and confidence while following the Prophetic tradition. Work towards beautifying your recitation in accordance with the Sunnah of Prophet Muhammad ﷺ."
       },
       "hifz": {
         "name": "Quran Memorisation",
@@ -280,7 +281,7 @@
       "Pronounce letters correctly",
       "Apply Tajweed rules while reciting",
       "Recite with fluency, rhythm, and confidence",
-      "Beautify your recitation in accordance with the Sunnah"
+      "Beautify your recitation in accordance with the Sunnah of Prophet Muhammad ﷺ"
     ],
     "hifz": [
       "Follow a personal memorisation schedule",
@@ -387,7 +388,16 @@
           "Daily and weekly revision of earlier portions",
           "Correction of recitation while memorising",
           "Regular testing of what has been learned"
-        ]
+        ],
+        "path": {
+          "title": "Your memorisation path",
+          "lead": "A clear 30-level plan, a certificate after every juz’, and an ijazah with a connected sanad at the end.",
+          "items": [
+            "A clear 30-level plan",
+            "A certificate after every juz’",
+            "An ijazah with a connected sanad at the end"
+          ]
+        }
       },
       "arabic": {
         "for": "Beginners to advanced learners who want Arabic for the Quran, for study or for daily life.",
