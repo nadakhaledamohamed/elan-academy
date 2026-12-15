@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Mail, MessageCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { contact } from '@/content/site';
-import { Wordmark } from './Header';
+import { BrandImage } from './Logo';
 
 export function Footer() {
   const t = useTranslations();
@@ -11,7 +11,9 @@ export function Footer() {
     <footer className="on-emerald bg-bg">
       <div className="container-page grid gap-10 border-t border-white/10 py-14 md:grid-cols-[1.5fr_1fr_1.3fr_1fr]">
         <div className="flex flex-col gap-4">
-          <Wordmark />
+          <Link href="/" aria-label="Taliah Academy" className="inline-flex self-start">
+            <BrandImage part="compact" className="h-[150px]" />
+          </Link>
           <p className="max-w-xs text-[0.95rem] leading-relaxed text-muted">{t('footer.tagline')}</p>
         </div>
         <nav aria-label={t('footer.explore')} className="flex flex-col gap-2.5 text-[0.95rem]">

@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitch, ThemeToggle } from './Controls';
 import { CartButton } from '@/components/cart/Cart';
+import { BrandImage } from './Logo';
 
 const links = [
   { href: '/', key: 'home' },
@@ -19,27 +20,12 @@ const links = [
   { href: '/contact', key: 'contact' },
 ] as const;
 
+/** Navbar logo: the mark beside the wordmark. The name is on the link, so the images are decorative. */
 export function Wordmark() {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Élan Academy">
-      <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
-        <defs>
-          <linearGradient id="lm-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#15805F" /><stop offset="1" stopColor="#052A20" /></linearGradient>
-          <linearGradient id="lm-au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F6DE9E" /><stop offset="1" stopColor="#C8962E" /></linearGradient>
-        </defs>
-        <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lm-bg)" stroke="url(#lm-au)" strokeWidth="1.2" />
-        {/* Mushaf: an open book on its stand */}
-        <g fill="none" stroke="url(#lm-au)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M20 14.5c-3.2-2.6-8-2.9-11.5-1.3v13.6c3.5-1.6 8.3-1.3 11.5 1.3 3.2-2.6 8-2.9 11.5-1.3V13.2c-3.5-1.6-8.3-1.3-11.5 1.3z" fill="rgb(246 222 158 / 0.14)" />
-          <path d="M20 14.5v13.6" />
-          <path d="M12 17.2c1.8-.5 3.6-.4 5.2.2M12 21c1.8-.5 3.6-.4 5.2.2M22.8 17.4c1.6-.6 3.4-.7 5.2-.2M22.8 21.2c1.6-.6 3.4-.7 5.2-.2" strokeWidth="1.3" />
-          <path d="M12.5 33l7.5-4.9 7.5 4.9" />
-        </g>
-        <path d="M20 5.2l1.9 1.9-1.9 1.9-1.9-1.9z" fill="url(#lm-au)" />
-      </svg>
-      <span lang="en" className="text-[1.15rem] font-bold tracking-[-0.02em]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-        Élan <span className="hidden font-medium opacity-70 min-[440px]:inline">Academy</span>
-      </span>
+    <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Taliah Academy">
+      <BrandImage part="mark" className="h-[42px]" />
+      <BrandImage part="wordmark" className="brand-wide h-[27px]" />
     </Link>
   );
 }
@@ -72,7 +58,7 @@ export function Header() {
       >
         <div
           className="mx-auto flex h-[60px] max-w-page items-center justify-between rounded-full border border-white/10 ps-5 pe-2 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.7)]"
-          style={{ background: 'rgb(5 26 20 / 0.86)', WebkitBackdropFilter: 'blur(18px) saturate(150%)', backdropFilter: 'blur(18px) saturate(150%)' }}
+          style={{ background: 'rgb(8 28 19 / 0.88)', WebkitBackdropFilter: 'blur(18px) saturate(150%)', backdropFilter: 'blur(18px) saturate(150%)' }}
         >
           <Wordmark />
           <nav aria-label="Primary" className="hidden items-center gap-1 text-[0.92rem] lg:flex">

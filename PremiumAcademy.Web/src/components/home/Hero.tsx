@@ -48,7 +48,7 @@ export function Hero() {
   const rotateX = useTransform(my, (v) => v * -16);
   const lx = useTransform(mx, (v) => 50 + v * 70);
   const ly = useTransform(my, (v) => 50 + v * 70);
-  const light = useMotionTemplate`radial-gradient(260px circle at ${lx}% ${ly}%, rgb(246 222 158 / 0.5), transparent 70%)`;
+  const light = useMotionTemplate`radial-gradient(260px circle at ${lx}% ${ly}%, rgb(239 217 164 / 0.5), transparent 70%)`;
   const onMove = (e: React.PointerEvent) => {
     if (reduce || e.pointerType !== 'mouse') return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -63,7 +63,7 @@ export function Hero() {
   return (
     <section ref={ref} onPointerMove={onMove} onPointerLeave={onLeave} className="hero-panel relative overflow-hidden">
       <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="glow pointer-events-none absolute -top-40 end-[-10%] h-[620px] w-[620px] rounded-full" style={{ background: 'radial-gradient(circle, rgb(30 190 140 / 0.3), transparent 65%)' }} aria-hidden="true" />
+      <div className="glow pointer-events-none absolute -top-40 end-[-10%] h-[620px] w-[620px] rounded-full" style={{ background: 'radial-gradient(circle, rgb(86 170 118 / 0.3), transparent 65%)' }} aria-hidden="true" />
 
       <div className="container-page relative grid min-h-[100svh] items-center gap-12 pb-28 pt-32 lg:grid-cols-[1.05fr_0.95fr]">
         <motion.div variants={container} initial="hidden" animate="show" style={{ y: copyY, opacity: fade }} className="flex flex-col items-start gap-6">
@@ -104,14 +104,14 @@ export function Hero() {
         <div ref={art} className="relative mx-auto aspect-square w-full max-w-[520px]">
           <motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 0.7, rotate: -30 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.8, ease, delay: 0.2 }}>
             {/* breathing glow and expanding rings */}
-            <div className="glow absolute inset-[4%] rounded-full" style={{ background: 'radial-gradient(circle, rgb(217 169 63 / 0.5), rgb(16 120 92 / 0.28) 45%, transparent 70%)', filter: 'blur(34px)' }} aria-hidden="true" />
+            <div className="glow absolute inset-[4%] rounded-full" style={{ background: 'radial-gradient(circle, rgb(200 162 84 / 0.5), rgb(36 110 70 / 0.28) 45%, transparent 70%)', filter: 'blur(34px)' }} aria-hidden="true" />
             <div className="pulse-ring absolute inset-[6%] rounded-full border border-gold/50" aria-hidden="true" />
             <div className="pulse-ring absolute inset-[6%] rounded-full border border-gold/40" style={{ animationDelay: '2.2s' }} aria-hidden="true" />
 
             {/* back layer: sparkles */}
             <motion.div className="absolute inset-[-6%]" style={back} aria-hidden="true">
               {sparks.map(([x, y, d], i) => (
-                <span key={i} className="twinkle absolute h-1.5 w-1.5 rounded-full" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s`, background: 'var(--gt1)', boxShadow: '0 0 10px 2px rgb(246 222 158 / 0.7)' }} />
+                <span key={i} className="twinkle absolute h-1.5 w-1.5 rounded-full" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s`, background: 'var(--gt1)', boxShadow: '0 0 10px 2px rgb(239 217 164 / 0.7)' }} />
               ))}
             </motion.div>
 
@@ -122,10 +122,10 @@ export function Hero() {
               <Rosette className="absolute inset-0 h-full w-full" />
               {/* satellites orbiting the figure */}
               <div className="orbit absolute inset-[1%]" aria-hidden="true">
-                <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'var(--gold-hi)', boxShadow: '0 0 18px 4px rgb(246 222 158 / 0.8)' }} />
+                <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'var(--gold-hi)', boxShadow: '0 0 18px 4px rgb(239 217 164 / 0.8)' }} />
               </div>
               <div className="orbit-rev absolute inset-[13%]" aria-hidden="true">
-                <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent" style={{ boxShadow: '0 0 14px 3px rgb(70 208 162 / 0.8)' }} />
+                <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent" style={{ boxShadow: '0 0 14px 3px rgb(120 196 146 / 0.8)' }} />
               </div>
             </motion.div>
 

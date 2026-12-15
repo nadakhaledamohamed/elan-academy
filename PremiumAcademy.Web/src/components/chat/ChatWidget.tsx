@@ -268,7 +268,7 @@ export function ChatWidget() {
       <div className="fixed bottom-5 end-5 z-[55] flex items-end gap-3">
         <AnimatePresence>
           {nudge && !open && (
-            <motion.button type="button" onClick={() => setOpen(true)} initial={{ opacity: 0, x: rtl ? -16 : 16, scale: 0.9 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.5, ease }} className="on-emerald hidden max-w-[230px] rounded-2xl rounded-ee-sm border border-white/10 px-4 py-3 text-start text-[0.86rem] leading-snug shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)] sm:block" style={{ background: 'rgb(6 32 25 / 0.94)' }}>
+            <motion.button type="button" onClick={() => setOpen(true)} initial={{ opacity: 0, x: rtl ? -16 : 16, scale: 0.9 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.5, ease }} className="on-emerald hidden max-w-[230px] rounded-2xl rounded-ee-sm border border-white/10 px-4 py-3 text-start text-[0.86rem] leading-snug shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)] sm:block" style={{ background: 'rgb(10 32 21 / 0.94)' }}>
               {c('quick.path')}?
             </motion.button>
           )}
@@ -280,7 +280,7 @@ export function ChatWidget() {
           aria-controls="advisor-panel"
           onClick={() => setOpen((v) => !v)}
           className="relative flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full text-[#1b1403]"
-          style={{ background: 'linear-gradient(135deg, var(--gold-hi), var(--gold-mid) 55%, var(--gold-lo))', boxShadow: '0 16px 36px -12px rgb(217 169 63 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.55)' }}
+          style={{ background: 'linear-gradient(135deg, var(--gold-hi), var(--gold-mid) 55%, var(--gold-lo))', boxShadow: '0 16px 36px -12px rgb(200 162 84 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.55)' }}
           initial={{ scale: 0, rotate: -90 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 1.2 }}
@@ -305,7 +305,7 @@ export function ChatWidget() {
             aria-label={c('title')}
             data-lenis-prevent
             className="on-emerald fixed inset-x-3 bottom-[92px] z-[55] flex max-h-[min(640px,calc(100svh-120px))] flex-col overflow-hidden rounded-[26px] border border-white/10 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)] sm:inset-x-auto sm:end-5 sm:w-[400px]"
-            style={{ background: 'linear-gradient(180deg, rgb(8 44 34 / 0.97), rgb(4 18 14 / 0.98))', WebkitBackdropFilter: 'blur(20px)', backdropFilter: 'blur(20px)', transformOrigin: rtl ? 'bottom left' : 'bottom right' }}
+            style={{ background: 'linear-gradient(180deg, rgb(13 44 29 / 0.97), rgb(6 18 12 / 0.98))', WebkitBackdropFilter: 'blur(20px)', backdropFilter: 'blur(20px)', transformOrigin: rtl ? 'bottom left' : 'bottom right' }}
             initial={{ opacity: 0, y: 28, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}

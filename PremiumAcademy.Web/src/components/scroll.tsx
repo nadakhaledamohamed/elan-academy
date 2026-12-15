@@ -36,7 +36,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left rtl:origin-right"
-      style={{ scaleX, background: 'linear-gradient(90deg, var(--gold-lo), var(--gold-hi), var(--gold-mid))', boxShadow: '0 0 14px rgb(217 169 63 / 0.7)' }}
+      style={{ scaleX, background: 'linear-gradient(90deg, var(--gold-lo), var(--gold-hi), var(--gold-mid))', boxShadow: '0 0 14px rgb(200 162 84 / 0.7)' }}
     />
   );
 }

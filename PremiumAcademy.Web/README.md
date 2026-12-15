@@ -1,4 +1,4 @@
-# PremiumAcademy.Web — Élan Academy frontend
+# PremiumAcademy.Web — Taliah Academy frontend
 
 Next.js (App Router, static export) · TypeScript · Tailwind CSS · Framer Motion · GSAP ScrollTrigger · Lenis · next-intl · next-themes.
 
@@ -24,7 +24,7 @@ Requires Node 20 or newer. TypeScript is pinned to 5.x because Next.js 15 does n
 | `src/components/geometry` | `Rosette`, `Halo` and `CourseEmblem` (one cover artwork per course) |
 | `src/components/scroll.tsx` | Lenis smooth scrolling, scroll progress bar, GSAP ScrollTrigger scrub and parallax, word-by-word text reveal |
 | `src/components/motion.tsx` | Shared Framer Motion pieces: reveal, stagger, counter, tilt, magnetic |
-| `src/components/chat/ChatWidget.tsx` | The Élan Advisor: floating chat on every page, quick actions, course advisor, booking hand-off, saved history |
+| `src/components/chat/ChatWidget.tsx` | The Taliah Advisor: floating chat on every page, quick actions, course advisor, booking hand-off, saved history |
 | `src/lib/advisor.ts` | The advisor's built-in engine: English and Arabic topic matching and the learning-path rule |
 | `src/components/home` | Homepage sections; `CourseCards.tsx` is the parchment course section |
 | `src/components/layout` | Header, full-screen menu, language and theme switches, footer |
@@ -36,7 +36,7 @@ Built: design system, both themes, English and Arabic (RTL), and every public pa
 
 | Route | Page |
 | --- | --- |
-| `/` | Home: hero, statistics, course carousel, guidance prompt, why Élan, learning method, journey, tutor, plans, testimonials, FAQ, calls to action |
+| `/` | Home: hero, statistics, course carousel, guidance prompt, why Taliah, learning method, journey, tutor, plans, testimonials, FAQ, calls to action |
 | `/courses`, `/courses/[slug]` | Course list and five course pages (who it is for, what is taught, outcomes, format) |
 | `/about` | Who we are, what we teach, method, vision, mission and commitments |
 | `/tutor` | Tutor profile (awaiting her details) |
@@ -46,6 +46,12 @@ Built: design system, both themes, English and Arabic (RTL), and every public pa
 | `/checkout` | Enrolment checkout: details, then payment |
 | `/contact` | Direct contact and a message form |
 | `/privacy`, `/terms` | Holding pages that list what the final text will cover |
+
+## Brand
+
+The logo files are in `src/assets/brand`, cut from the official Taliah Academy artwork with transparent backgrounds. Each comes in two colourings: `light` (the original forest green and gold, for ivory surfaces) and `dark` (ivory and gold, for deep-green surfaces). `src/components/layout/Logo.tsx` puts both in the page and CSS shows the right one for the theme and for always-dark panels such as the header and footer. Browser icons are `src/app/favicon.ico`, `icon.png` and `apple-icon.png`. The palette in `src/app/globals.css` is taken from the logo.
+
+Left unchanged on purpose, because renaming them would break saved data or existing references: the browser storage keys (`elan-cart-v1`, `elan-theme`, …), the `ElanAcademy.sln` file name and the repository name.
 
 ## Cart and checkout
 

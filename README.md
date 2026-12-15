@@ -1,4 +1,4 @@
-# Élan Academy
+# Taliah Academy
 
 Premium online tutoring academy.
 

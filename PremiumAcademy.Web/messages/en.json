@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Élan Academy · Private online tuition in Quran, Arabic and Islamic studies",
+    "title": "Taliah Academy · Private online tuition in Quran, Arabic and Islamic studies",
     "description": "One-to-one online lessons in Quran reading, Tajweed, memorisation, Arabic and Islamic studies with a single dedicated tutor. Book a free trial lesson."
   },
   "nav": {
@@ -28,7 +28,7 @@
   },
   "hero": {
     "badge": "Free trial lesson · One-to-one · Live online",
-    "title": "Quran and Arabic, taught with <em>precision and élan.</em>",
+    "title": "Quran and Arabic, taught with <em>precision and care.</em>",
     "body": "Private online lessons with one dedicated tutor. A plan built around each student, from the first letter to confident recitation.",
     "primary": "Book a free trial",
     "secondary": "Explore courses",
@@ -47,7 +47,7 @@
   "intro": {
     "label": "The Academy",
     "title": "A small academy, by design.",
-    "p1": "Élan Academy is one tutor and her students. There is no rotating staff and no crowded classroom: the person who meets you in the trial lesson is the person who teaches every lesson after it.",
+    "p1": "Taliah Academy is one tutor and her students. There is no rotating staff and no crowded classroom: the person who meets you in the trial lesson is the person who teaches every lesson after it.",
     "p2": "That scale is the point. It means a plan drawn for one student, progress that is noticed week by week, and a parent who always knows who to ask.",
     "link": "About the academy",
     "stats": [
@@ -113,7 +113,7 @@
     "next": "Next course"
   },
   "why": {
-    "label": "Why Élan",
+    "label": "Why Taliah",
     "title": "What a single tutor makes possible.",
     "items": [
       {
@@ -228,7 +228,7 @@
       },
       {
         "q": "How do I pay?",
-        "a": "Securely through PayPal, in US dollars. Élan Academy never sees or stores your card details."
+        "a": "Securely through PayPal, in US dollars. Taliah Academy never sees or stores your card details."
       },
       {
         "q": "What if we are in a different time zone?",
@@ -254,7 +254,7 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "refunds": "Refunds",
-    "rights": "© {year} Élan Academy. All rights reserved."
+    "rights": "© {year} Taliah Academy. All rights reserved."
   },
   "stats": {
     "items": [
@@ -423,11 +423,11 @@
   "aboutPage": {
     "eyebrow": "The Academy",
     "title": "Serious learning, taught personally.",
-    "lead": "Élan Academy is a private online academy for Quran, Arabic and Islamic studies, built around one dedicated tutor.",
+    "lead": "Taliah Academy is a private online academy for Quran, Arabic and Islamic studies, built around one dedicated tutor.",
     "whoLabel": "Who we are",
     "whoTitle": "One teacher who knows every student.",
-    "who1": "Élan Academy exists to make careful, personal Islamic education reachable from any home. It is deliberately small: one tutor teaches every lesson, so she knows each student's level, habits and goals.",
-    "who2": "Élan means energy and forward momentum. That is the aim of every lesson: a student who leaves a little surer than they arrived.",
+    "who1": "Taliah Academy exists to make careful, personal Islamic education reachable from any home. It is deliberately small: one tutor teaches every lesson, so she knows each student's level, habits and goals.",
+    "who2": "Taliah (تالية) is Arabic for one who recites. That is the aim of every lesson: a student who recites, and understands, a little more surely than before.",
     "points": [
       {
         "t": "One-to-one lessons",
@@ -477,7 +477,7 @@
   },
   "tutorPage": {
     "eyebrow": "Our Tutor",
-    "lead": "Every lesson at Élan Academy is taught by one tutor. Her details will appear here once provided; nothing on this page is invented.",
+    "lead": "Every lesson at Taliah Academy is taught by one tutor. Her details will appear here once provided; nothing on this page is invented.",
     "aboutT": "About her",
     "approachT": "How she teaches",
     "approach": [
@@ -509,7 +509,7 @@
         "t": "Getting started",
         "items": [
           {
-            "q": "What is Élan Academy?",
+            "q": "What is Taliah Academy?",
             "a": "A private online academy offering live lessons in Quran reading, Tajweed, memorisation, Arabic and Islamic studies, taught by one dedicated tutor."
           },
           {
@@ -706,7 +706,7 @@
     "edit": "Edit",
     "opened": "WhatsApp or your email app should now be open with your request written out. Press send there to complete it. The academy will reply to arrange your trial time.",
     "privacy": "Your details are used only to arrange your lessons and are not shared with anyone else.",
-    "msgTitle": "Free trial request — Élan Academy",
+    "msgTitle": "Free trial request — Taliah Academy",
     "err": {
       "required": "Please fill this in.",
       "email": "Please enter a valid email address.",
@@ -764,7 +764,7 @@
     ]
   },
   "chat": {
-    "title": "Élan Advisor",
+    "title": "Taliah Advisor",
     "subtitle": "Academy guide · answers instantly",
     "open": "Open the academy advisor",
     "close": "Close the advisor",
@@ -773,7 +773,7 @@
     "clear": "Clear conversation",
     "typing": "The advisor is writing",
     "note": "Answers come from the academy's published information. Your conversation is saved only in this browser.",
-    "welcome": "Assalamu alaikum, and welcome to Élan Academy. I can help you choose a course, explain plans and fees, or walk you through booking a free trial. What would you like to know?",
+    "welcome": "Assalamu alaikum, and welcome to Taliah Academy. I can help you choose a course, explain plans and fees, or walk you through booking a free trial. What would you like to know?",
     "welcomeBack": "Welcome back. Your earlier conversation is above. How can I help today?",
     "quick": {
       "courses": "Explore courses",
@@ -907,7 +907,7 @@
     "handoffT": "Send your order to the academy",
     "handoffBody": "Online payment is not available on this site yet, and nothing has been sent or charged. Send your order directly, and the academy will reply with how to pay:",
     "editDetails": "Edit details",
-    "msgTitle": "Enrolment order · Élan Academy",
+    "msgTitle": "Enrolment order · Taliah Academy",
     "errValidation": "Some details were not accepted, and nothing was saved. Check them and try again, or send your order directly:",
     "errRate": "Too many requests came from this connection. Wait a few minutes and try again.",
     "errServer": "The academy’s server did not respond, and nothing was saved or charged. Try again, or send your order directly:",

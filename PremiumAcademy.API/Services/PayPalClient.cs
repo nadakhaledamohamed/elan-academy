@@ -62,7 +62,7 @@ public sealed class PayPalClient(HttpClient http, IOptions<PayPalSettings> optio
                 {
                     reference_id = order.Reference,
                     custom_id = order.Reference,
-                    description = "Elan Academy lessons, one month",
+                    description = "Taliah Academy lessons, one month",
                     amount = new
                     {
                         currency_code = "USD",
@@ -78,7 +78,7 @@ public sealed class PayPalClient(HttpClient http, IOptions<PayPalSettings> optio
                     }).ToArray(),
                 },
             },
-            application_context = new { brand_name = "Elan Academy", shipping_preference = "NO_SHIPPING", user_action = "PAY_NOW" },
+            application_context = new { brand_name = "Taliah Academy", shipping_preference = "NO_SHIPPING", user_action = "PAY_NOW" },
         };
 
         using var response = await SendAsync(HttpMethod.Post, "/v2/checkout/orders", body, requestId: null, ct);

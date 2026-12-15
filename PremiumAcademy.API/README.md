@@ -1,6 +1,6 @@
 # PremiumAcademy.API
 
-The server for Élan Academy: ASP.NET Core 10, Entity Framework Core and PostgreSQL.
+The server for Taliah Academy: ASP.NET Core 10, Entity Framework Core and PostgreSQL.
 
 It stores trial-lesson requests, contact messages and enrolment orders, holds the course and price catalogue, and takes payment for orders through PayPal once PayPal keys are set. It does **not** send email or WhatsApp messages yet. Every receipt it returns says so (`"notifications": { "email": "not_sent", "whatsapp": "not_sent" }`), and the website words its messages accordingly.
 

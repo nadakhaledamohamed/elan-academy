@@ -12,7 +12,7 @@ export default function RootPage() {
   return (
     <html lang="en">
       <head>
-        <title>Élan Academy</title>
+        <title>Taliah Academy</title>
         <noscript>
           <meta httpEquiv="refresh" content={`0; url=/${routing.defaultLocale}/`} />
         </noscript>

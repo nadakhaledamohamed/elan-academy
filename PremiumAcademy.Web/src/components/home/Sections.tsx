@@ -176,7 +176,7 @@ export function Guide() {
 
 const whyIcons = [UserCheck, Route, Gift, CalendarClock];
 
-/** Why Élan: spotlight glass cards. */
+/** Why Taliah: spotlight glass cards. */
 export function Why() {
   const t = useTranslations();
   const items = t.raw('why.items') as TD[];
@@ -230,7 +230,7 @@ export function Journey() {
               <motion.span className="absolute bottom-3 start-[17px] top-3 w-px origin-top" style={{ scaleY: fill, background: 'linear-gradient(var(--gold-hi), var(--gold-lo))' }} aria-hidden="true" />
               {steps.map((s, i) => (
                 <motion.li key={s.t} className="relative" initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-90px' }} transition={{ duration: 0.8, ease }}>
-                  <span className="absolute -start-12 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-gold/60 bg-[#062019] text-[0.85rem] font-bold text-gold">{i + 1}</span>
+                  <span className="absolute -start-12 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-gold/60 bg-[#0a2016] text-[0.85rem] font-bold text-gold">{i + 1}</span>
                   <div className="glass rounded-3xl p-6">
                     <h3 className="h-card">{s.t}</h3>
                     <p className="mt-2 text-[0.96rem] leading-relaxed text-muted">{s.d}</p>
@@ -268,7 +268,7 @@ export function Tutor() {
                 <Link href="/tutor" className="btn btn-ghost self-start">{t('link')}<ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" /></Link>
               </div>
               <div className="relative mx-auto h-56 w-56 md:h-72 md:w-72">
-                <div className="glow absolute inset-4 rounded-full" style={{ background: 'radial-gradient(circle, rgb(217 169 63 / 0.35), transparent 70%)', filter: 'blur(24px)' }} aria-hidden="true" />
+                <div className="glow absolute inset-4 rounded-full" style={{ background: 'radial-gradient(circle, rgb(200 162 84 / 0.35), transparent 70%)', filter: 'blur(24px)' }} aria-hidden="true" />
                 <Rosette id="gold-tutor" fold={12} step={5} className="relative h-full w-full" />
               </div>
             </div>
@@ -353,7 +353,7 @@ export function Cta() {
         <Reveal>
           <div className="on-emerald emerald-panel relative overflow-hidden rounded-[36px] border border-white/10 px-6 py-20 text-center md:py-28">
             <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="glow pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'radial-gradient(circle, rgb(217 169 63 / 0.28), transparent 65%)' }} aria-hidden="true" />
+            <div className="glow pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'radial-gradient(circle, rgb(200 162 84 / 0.28), transparent 65%)' }} aria-hidden="true" />
             <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-6">
               <h2 className="h-hero !text-[clamp(2.1rem,4.4vw,3.6rem)]"><span className="gold-text">{t('title')}</span></h2>
               <p className="lead">{t('body')}</p>

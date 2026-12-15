@@ -15,69 +15,70 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
-   Design tokens. Emerald, gold, ivory and charcoal.
-   Light = ivory page with deep-emerald feature panels.
-   Dark  = emerald-black page with glass surfaces.
+   Design tokens, taken from the Taliah Academy logo:
+   forest green, antique gold and warm ivory.
+   Light = ivory page, forest-green text, deep-green feature panels.
+   Dark  = deep forest page with glass surfaces, gold accents, warm off-white text.
 ------------------------------------------------------------------- */
 :root {
   /* Light: warm ivory, never plain white, with gold hairlines and soft warm shadows. */
-  --bg: 251 246 234;
-  --bg2: 245 236 214;
-  --card: 255 252 244;
+  --bg: 250 245 234;
+  --bg2: 242 233 214;
+  --card: 255 252 245;
   --card-a: 0.82;
-  --ink: 14 34 27;
-  --muted: 86 96 84;
-  --line: 168 124 36;
-  --line-a: 0.24;
-  --emerald: 8 74 58;
-  --accent: 9 116 89;
-  --gold: 150 104 14;
-  --gold-hi: #f6de9e;
-  --gold-mid: #d9a93f;
-  --gold-lo: #b8862b;
+  --ink: 24 44 30;
+  --muted: 84 96 82;
+  --line: 160 128 62;
+  --line-a: 0.26;
+  --emerald: 28 66 42;
+  --accent: 40 104 64;
+  --gold: 134 100 30;
+  --gold-hi: #efd9a4;
+  --gold-mid: #cfa955;
+  --gold-lo: #a88642;
   /* gradient used for gold text and artwork; darker on ivory so it keeps contrast */
-  --gt1: #c2922f;
-  --gt2: #9a6c12;
-  --gt3: #b8862b;
+  --gt1: #b8923f;
+  --gt2: #8f6b1e;
+  --gt3: #a88642;
   --shadow: 0 22px 50px -26px rgb(120 86 20 / 0.35), 0 2px 6px -2px rgb(120 86 20 / 0.12);
   --page:
-    radial-gradient(1100px 620px at 88% -8%, rgb(232 196 110 / 0.34), transparent 62%),
-    radial-gradient(900px 560px at -8% 32%, rgb(12 110 84 / 0.1), transparent 60%),
-    linear-gradient(180deg, #fdf9ee 0%, #f8f0dc 100%);
+    radial-gradient(1100px 620px at 88% -8%, rgb(222 190 122 / 0.34), transparent 62%),
+    radial-gradient(900px 560px at -8% 32%, rgb(46 107 68 / 0.1), transparent 60%),
+    linear-gradient(180deg, #fcf8ee 0%, #f5ecd9 100%);
   --hero:
-    radial-gradient(900px 560px at 82% 18%, rgb(232 196 110 / 0.55), transparent 62%),
-    radial-gradient(700px 520px at 6% 96%, rgb(12 110 84 / 0.16), transparent 62%),
-    linear-gradient(165deg, #fffaf0 0%, #f6ecd4 55%, #efe1c0 100%);
+    radial-gradient(900px 560px at 82% 18%, rgb(222 190 122 / 0.55), transparent 62%),
+    radial-gradient(700px 520px at 6% 96%, rgb(46 107 68 / 0.16), transparent 62%),
+    linear-gradient(165deg, #fffaf0 0%, #f4ead6 55%, #ecdfc4 100%);
   --orb: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.85), rgb(255 248 228 / 0.35) 60%);
-  --grid: 14 34 27;
+  --grid: 24 44 30;
   --font-display: 'Plus Jakarta Sans', 'Alexandria', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 [data-theme='dark'], .on-emerald {
-  --bg: 4 14 11;
-  --bg2: 7 24 19;
+  --bg: 6 18 12;
+  --bg2: 10 28 19;
   --card: 255 255 255;
   --card-a: 0.045;
-  --ink: 246 242 231;
-  --muted: 163 180 172;
+  --ink: 246 240 226;
+  --muted: 166 180 166;
   --line: 255 255 255;
   --line-a: 0.1;
-  --emerald: 12 92 72;
-  --accent: 70 208 162;
-  --gold: 232 190 98;
-  --gt1: #f6de9e;
-  --gt2: #d9a93f;
-  --gt3: #b8862b;
+  --emerald: 22 78 50;
+  --accent: 120 196 146;
+  --gold: 222 190 122;
+  --gt1: #efd9a4;
+  --gt2: #cfa955;
+  --gt3: #a88642;
   --shadow: 0 30px 70px -30px rgb(0 0 0 / 0.7);
   --grid: 255 255 255;
   --orb: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 60%);
 }
 [data-theme='dark'] {
-  --page: radial-gradient(1100px 620px at 88% -8%, rgb(16 120 92 / 0.22), transparent 62%), linear-gradient(180deg, #040e0b, #040e0b);
+  --page: radial-gradient(1100px 620px at 88% -8%, rgb(36 110 70 / 0.22), transparent 62%), linear-gradient(180deg, #06120c, #06120c);
   --hero:
-    radial-gradient(900px 500px at 85% -10%, rgb(20 150 115 / 0.45), transparent 60%),
-    radial-gradient(700px 500px at 0% 110%, rgb(217 169 63 / 0.16), transparent 60%),
-    linear-gradient(160deg, #0a3a2e 0%, #062019 45%, #040e0b 100%);
+    radial-gradient(900px 500px at 85% -10%, rgb(46 132 84 / 0.45), transparent 60%),
+    radial-gradient(700px 500px at 0% 110%, rgb(200 162 84 / 0.16), transparent 60%),
+    linear-gradient(160deg, #123524 0%, #0a2016 45%, #06120c 100%);
 }
 [lang='ar'] {
   --font-display: 'Alexandria', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -119,19 +120,25 @@
     box-shadow: var(--shadow);
   }
   .hairline { border-color: rgb(var(--line) / var(--line-a)); }
+  /* Logo: the green-and-gold original on ivory; the ivory-and-gold version on dark themes and always-dark panels. */
+  .brand-light { display: block; }
+  .brand-dark { display: none; }
+  [data-theme='dark'] .brand-light, .on-emerald .brand-light { display: none; }
+  [data-theme='dark'] .brand-dark, .on-emerald .brand-dark { display: block; }
+  @media (max-width: 359px) { .brand-wide { display: none !important; } }
   /* Solid surface for overlays (cart, plan chooser): readable over any section in both themes. */
   .sheet {
     color: rgb(var(--ink));
-    background: linear-gradient(180deg, #fffdf6 0%, #f6efdd 100%);
+    background: linear-gradient(180deg, #fffdf6 0%, #f4ecda 100%);
     border: 1px solid rgb(var(--gold) / 0.28);
     box-shadow: 0 40px 120px -30px rgb(0 0 0 / 0.75);
   }
-  [data-theme='dark'] .sheet { background: linear-gradient(180deg, #0d2a21 0%, #051711 100%); }
+  [data-theme='dark'] .sheet { background: linear-gradient(180deg, #102a1c 0%, #07170f 100%); }
   .emerald-panel {
     background:
-      radial-gradient(900px 500px at 85% -10%, rgb(20 150 115 / 0.45), transparent 60%),
-      radial-gradient(700px 500px at 0% 110%, rgb(217 169 63 / 0.16), transparent 60%),
-      linear-gradient(160deg, #0a3a2e 0%, #062019 45%, #040e0b 100%);
+      radial-gradient(900px 500px at 85% -10%, rgb(46 132 84 / 0.45), transparent 60%),
+      radial-gradient(700px 500px at 0% 110%, rgb(200 162 84 / 0.16), transparent 60%),
+      linear-gradient(160deg, #123524 0%, #0a2016 45%, #06120c 100%);
   }
   .grid-lines {
     background-image: linear-gradient(rgb(var(--grid) / 0.055) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--grid) / 0.055) 1px, transparent 1px);
@@ -143,8 +150,8 @@
   /* Buttons */
   .btn { @apply relative inline-flex min-h-[50px] items-center justify-center gap-2 overflow-hidden rounded-full px-7 text-[0.95rem] font-semibold; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease; }
   .btn:active { transform: scale(0.97); }
-  .btn-gold { color: #1b1403; background: linear-gradient(135deg, var(--gold-hi), var(--gold-mid) 55%, var(--gold-lo)); box-shadow: 0 10px 30px -10px rgb(217 169 63 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.5); }
-  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgb(217 169 63 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+  .btn-gold { color: #1b1403; background: linear-gradient(135deg, var(--gold-hi), var(--gold-mid) 55%, var(--gold-lo)); box-shadow: 0 10px 30px -10px rgb(200 162 84 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgb(200 162 84 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.5); }
   .btn-gold::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform 0.8s ease; }
   .btn-gold:hover::after { transform: translateX(120%); }
   .btn-ghost { @apply glass text-ink; box-shadow: none; }
@@ -199,13 +206,13 @@
 ------------------------------------------------------------------- */
 /* Light theme: a parchment reading room. */
 .library {
-  --lib-title: #12382c;
+  --lib-title: #1f3d2a;
   --lib-text: #3a4338;
-  --lib-gold: #8a6114;
-  --lib-rule: #b8862b;
-  --lib-card: linear-gradient(180deg, #fdf9ee, #f8f0dd);
-  --lib-card-line: rgb(150 108 30 / 0.38);
-  --lib-card-line-hover: rgb(150 108 30 / 0.85);
+  --lib-gold: #856420;
+  --lib-rule: #a88642;
+  --lib-card: linear-gradient(180deg, #fcf8ee, #f5ecd9);
+  --lib-card-line: rgb(150 118 52 / 0.38);
+  --lib-card-line-hover: rgb(150 118 52 / 0.85);
   --lib-card-shadow: 0 1px 0 #fff inset, 0 18px 40px -24px rgb(90 62 14 / 0.5);
   --lib-card-shadow-hover: 0 1px 0 #fff inset, 0 34px 60px -28px rgb(90 62 14 / 0.6);
   --lib-photo: #e8dcc0;
@@ -214,26 +221,26 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(1000px 520px at 50% 0%, rgb(255 250 232 / 0.95), transparent 70%),
     radial-gradient(900px 600px at 50% 110%, rgb(120 86 30 / 0.22), transparent 65%),
-    linear-gradient(180deg, #f4ead2 0%, #ead9b6 100%);
-  border-block: 1px solid rgb(134 94 16 / 0.28);
+    linear-gradient(180deg, #f2e8d3 0%, #e8dabb 100%);
+  border-block: 1px solid rgb(140 108 44 / 0.28);
 }
 /* Dark theme: the same room at night, so the page keeps one mood from top to bottom. */
 [data-theme='dark'] .library {
   --lib-title: #f4ecd6;
   --lib-text: #a9b8af;
-  --lib-gold: #e6bd66;
-  --lib-rule: #c9a04a;
+  --lib-gold: #dcbc78;
+  --lib-rule: #bf9c52;
   --lib-card: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.025));
-  --lib-card-line: rgb(230 189 102 / 0.26);
-  --lib-card-line-hover: rgb(230 189 102 / 0.8);
+  --lib-card-line: rgb(222 190 122 / 0.26);
+  --lib-card-line-hover: rgb(222 190 122 / 0.8);
   --lib-card-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 24px 50px -26px rgb(0 0 0 / 0.8);
-  --lib-card-shadow-hover: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 40px 70px -28px rgb(0 0 0 / 0.9), 0 0 40px -12px rgb(230 189 102 / 0.35);
-  --lib-photo: #0c241c;
+  --lib-card-shadow-hover: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 40px 70px -28px rgb(0 0 0 / 0.9), 0 0 40px -12px rgb(222 190 122 / 0.35);
+  --lib-photo: #0f2519;
   background:
-    radial-gradient(1000px 520px at 50% 0%, rgb(18 110 84 / 0.28), transparent 70%),
-    radial-gradient(800px 520px at 100% 100%, rgb(217 169 63 / 0.1), transparent 65%),
-    linear-gradient(180deg, #06140f 0%, #071c15 100%);
-  border-block: 1px solid rgb(230 189 102 / 0.16);
+    radial-gradient(1000px 520px at 50% 0%, rgb(36 104 66 / 0.28), transparent 70%),
+    radial-gradient(800px 520px at 100% 100%, rgb(200 162 84 / 0.1), transparent 65%),
+    linear-gradient(180deg, #07150e 0%, #0a1d14 100%);
+  border-block: 1px solid rgb(222 190 122 / 0.16);
 }
 .library { position: relative; overflow: hidden; }
 .library .serif { font-family: 'EB Garamond', 'Alexandria', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }

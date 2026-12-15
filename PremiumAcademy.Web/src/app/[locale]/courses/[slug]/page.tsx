@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!courseSlugs.includes(slug as CourseSlug)) return {};
   const t = await getTranslations({ locale, namespace: 'courses' });
-  return { title: `${t(`items.${slug}.name`)} · Élan Academy`, description: t(`items.${slug}.desc`) };
+  return { title: `${t(`items.${slug}.name`)} · Taliah Academy`, description: t(`items.${slug}.desc`) };
 }
 
 export default async function Page({ params }: Props) {

@@ -1,4 +1,4 @@
-# chat-proxy — optional AI replies for the Élan Advisor
+# chat-proxy — optional AI replies for the Taliah Advisor
 
 The advisor on the website works on its own, answering from the academy's published content.
 This small server is only needed if you want open questions answered by an AI model.

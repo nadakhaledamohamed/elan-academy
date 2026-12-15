@@ -438,7 +438,7 @@ export function ContactPage() {
   const locale = useLocale();
   const text = `${v.name}${v.email ? ` (${v.email})` : ''}\n\n${v.message}`;
   const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
-  const mail = `mailto:${contact.email}?subject=${encodeURIComponent('Élan Academy')}&body=${encodeURIComponent(text)}`;
+  const mail = `mailto:${contact.email}?subject=${encodeURIComponent('Taliah Academy')}&body=${encodeURIComponent(text)}`;
   const check = () => {
     const x: typeof err = {};
     if (!v.name.trim()) x.name = b('err.required');

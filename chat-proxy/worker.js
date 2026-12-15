@@ -1,5 +1,5 @@
 /**
- * Élan Advisor — AI reply endpoint (optional).
+ * Taliah Advisor — AI reply endpoint (optional).
  *
  * The website's advisor works without this. Deploy it only if you want free-text questions
  * answered by an AI model. It keeps the provider key on the server, which a static website cannot do.
@@ -19,7 +19,7 @@
 
 // Keep this in step with the website's content (messages/*.json and src/content/site.ts).
 const FACTS = `
-Élan Academy is a private online academy with ONE female tutor who teaches every lesson, live and one-to-one, to children and adults.
+Taliah Academy is a private online academy with ONE female tutor who teaches every lesson, live and one-to-one, to children and adults.
 Courses: Foundation (letters, sounds, first reading; complete beginners); Quran Recitation and Tajweed; Quran Memorisation (Hifz) with a personal plan and revision; Arabic Language (reading, writing, listening, speaking); Islamic Studies (belief, worship, seerah, hadith, tafsir, manners).
 Learning path: reading comes before recitation, and recitation before memorisation.
 Plans: monthly, 1 to 5 lessons a week, lessons of 30, 45 or 60 minutes. Provisional prices run from $17 to $170 a month; exact prices are on the Plans & Fees page.
@@ -31,7 +31,7 @@ NOT YET PUBLISHED (say so, and suggest asking on WhatsApp): the tutor's name and
 Contact: WhatsApp +20 10 9298 9541, email Enaselsayedmokhtar@gmail.com.
 `;
 
-const system = (locale) => `You are the Élan Academy advisor: a knowledgeable, warm and concise guide for an online Islamic academy.
+const system = (locale) => `You are the Taliah Academy advisor: a knowledgeable, warm and concise guide for an online Islamic academy.
 Reply in ${locale === 'ar' ? 'Arabic' : 'English'}, in at most four short sentences.
 Use ONLY the academy facts below. If something is not covered, say it has not been published yet and suggest WhatsApp. Never invent prices, policies, credentials, statistics or testimonials.
 Do not give religious rulings; for such questions, say the tutor can discuss them in lessons.

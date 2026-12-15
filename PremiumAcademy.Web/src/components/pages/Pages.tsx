@@ -253,7 +253,7 @@ export function TutorPage() {
           <Reveal>
             <div className="on-emerald emerald-panel relative flex h-full flex-col items-center gap-6 overflow-hidden rounded-[32px] border border-white/10 p-10 text-center">
               <div className="relative h-56 w-56">
-                <div className="glow absolute inset-4 rounded-full" style={{ background: 'radial-gradient(circle, rgb(217 169 63 / 0.4), transparent 70%)', filter: 'blur(24px)' }} aria-hidden="true" />
+                <div className="glow absolute inset-4 rounded-full" style={{ background: 'radial-gradient(circle, rgb(200 162 84 / 0.4), transparent 70%)', filter: 'blur(24px)' }} aria-hidden="true" />
                 <Rosette id="gold-tp" fold={12} step={5} className="relative h-full w-full" />
               </div>
               <div>

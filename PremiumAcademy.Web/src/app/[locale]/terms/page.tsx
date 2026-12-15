@@ -7,7 +7,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'legal' });
-  return { title: `${t('termsT')} · Élan Academy`, robots: { index: false } };
+  return { title: `${t('termsT')} · Taliah Academy`, robots: { index: false } };
 }
 
 export default async function Page({ params }: Props) {
