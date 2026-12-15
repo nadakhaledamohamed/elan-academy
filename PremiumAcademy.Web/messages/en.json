@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Taliah Academy · Private online tuition in Quran, Arabic and Islamic studies",
-    "description": "One-to-one online lessons in Quran reading, Tajweed, memorisation, Arabic and Islamic studies with a single dedicated tutor. Book a free trial lesson."
+    "description": "One-to-one online lessons in Quran reading, Tajweed, memorisation, Arabic and Islamic studies with qualified tutors. Book a free trial lesson."
   },
   "nav": {
     "home": "Home",
     "courses": "Courses",
     "about": "The Academy",
-    "tutor": "Our Tutor",
+    "tutor": "Our Tutors",
     "book": "Book",
     "contact": "Contact",
     "menu": "Menu",
@@ -29,7 +29,7 @@
   "hero": {
     "badge": "Free trial lesson · One-to-one · Live online",
     "title": "Quran and Arabic, taught with <em>precision and care.</em>",
-    "body": "Private online lessons with one dedicated tutor. A plan built around each student, from the first letter to confident recitation.",
+    "body": "Private online lessons with qualified, dedicated tutors. A plan built around each student, from the first letter to confident recitation.",
     "primary": "Book a free trial",
     "secondary": "Explore courses",
     "facts": [
@@ -46,14 +46,14 @@
   },
   "intro": {
     "label": "The Academy",
-    "title": "A small academy, by design.",
-    "p1": "Taliah Academy is one tutor and her students. There is no rotating staff and no crowded classroom: the person who meets you in the trial lesson is the person who teaches every lesson after it.",
-    "p2": "That scale is the point. It means a plan drawn for one student, progress that is noticed week by week, and a parent who always knows who to ask.",
+    "title": "Personal teaching, from a qualified team.",
+    "p1": "Taliah Academy brings together knowledgeable, dedicated tutors, among them Al-Azhar graduates and Ijazah holders. Lessons are one-to-one, so there is no crowded classroom: the whole lesson belongs to one student.",
+    "p2": "It means a plan drawn for one student, progress that is noticed week by week, and a parent who always knows how things are going.",
     "link": "About the academy",
     "stats": [
       {
-        "n": "1",
-        "l": "dedicated tutor"
+        "n": "1:1",
+        "l": "live lessons"
       },
       {
         "n": "5",
@@ -114,15 +114,15 @@
   },
   "why": {
     "label": "Why Taliah",
-    "title": "What a single tutor makes possible.",
+    "title": "What one-to-one teaching makes possible.",
     "items": [
       {
-        "t": "One teacher throughout",
-        "d": "The same tutor from the trial lesson onward. Nothing is lost between lessons."
+        "t": "Qualified tutors",
+        "d": "Al-Azhar graduates and Ijazah holders are among the team, with expertise in Quranic studies, Arabic and Tajweed."
       },
       {
         "t": "A plan drawn for one",
-        "d": "Pace, material and revision are set for the student in front of her, not for a class."
+        "d": "Pace, material and revision are set for the student, not for a class."
       },
       {
         "t": "Try before you commit",
@@ -133,18 +133,6 @@
         "d": "One to five lessons a week, in sessions of 30, 45 or 60 minutes."
       }
     ]
-  },
-  "tutor": {
-    "label": "Our Tutor",
-    "name": "[Tutor name]",
-    "role": "[Professional title]",
-    "body": "[A short biography will appear here once provided: background, approach and what students can expect.]",
-    "creds": [
-      "[Qualification]",
-      "[Years of teaching]",
-      "[Languages taught in]"
-    ],
-    "link": "Read her profile"
   },
   "method": {
     "label": "Learning method",
@@ -220,7 +208,7 @@
       },
       {
         "q": "Who teaches the lessons?",
-        "a": "Every lesson is taught by the academy's one tutor. You will not be passed between teachers."
+        "a": "Lessons are taught by the academy's team of qualified tutors, which includes Al-Azhar graduates and Ijazah holders. The academy assigns a tutor to each student."
       },
       {
         "q": "How are lessons held?",
@@ -232,7 +220,7 @@
       },
       {
         "q": "What if we are in a different time zone?",
-        "a": "The booking calendar shows available times in your own time zone, alongside the tutor's."
+        "a": "The booking calendar shows available times in your own time zone, alongside your tutor's."
       },
       {
         "q": "Can I cancel or reschedule?",
@@ -320,7 +308,7 @@
     "items": [
       "Secure PayPal checkout",
       "Free trial before any payment",
-      "One tutor, every lesson",
+      "Qualified, dedicated tutors",
       "Reply by email or WhatsApp"
     ]
   },
@@ -356,7 +344,7 @@
   },
   "coursesPage": {
     "eyebrow": "Courses",
-    "title": "Five courses. One teacher. Your pace.",
+    "title": "Five courses. Qualified tutors. Your pace.",
     "lead": "From the first letters to confident recitation and understanding. Every course is taught live and one-to-one, for children and adults.",
     "for": "Who it is for",
     "topics": "What is taught",
@@ -423,10 +411,10 @@
   "aboutPage": {
     "eyebrow": "The Academy",
     "title": "Serious learning, taught personally.",
-    "lead": "Taliah Academy is a private online academy for Quran, Arabic and Islamic studies, built around one dedicated tutor.",
+    "lead": "Taliah Academy is a private online academy for Quran, Arabic and Islamic studies, taught by a team of qualified, dedicated tutors.",
     "whoLabel": "Who we are",
-    "whoTitle": "One teacher who knows every student.",
-    "who1": "Taliah Academy exists to make careful, personal Islamic education reachable from any home. It is deliberately small: one tutor teaches every lesson, so she knows each student's level, habits and goals.",
+    "whoTitle": "Teaching shaped around each student.",
+    "who1": "Taliah Academy exists to make careful, personal Islamic education reachable from any home. Lessons are one-to-one, so each tutor works from the student's own level and goals.",
     "who2": "Taliah (تالية) is Arabic for one who recites. That is the aim of every lesson: a student who recites, and understands, a little more surely than before.",
     "points": [
       {
@@ -434,8 +422,8 @@
         "d": "The whole lesson belongs to one student."
       },
       {
-        "t": "A female tutor",
-        "d": "Comfortable for sisters and for young children."
+        "t": "Qualified tutors",
+        "d": "Al-Azhar graduates and Ijazah holders are among the team."
       },
       {
         "t": "Flexible scheduling",
@@ -471,15 +459,15 @@
       },
       {
         "t": "Consistency",
-        "d": "The same teacher, the same times, every week."
+        "d": "Fixed lesson times, every week."
       }
     ]
   },
   "tutorPage": {
-    "eyebrow": "Our Tutor",
-    "lead": "Every lesson at Taliah Academy is taught by one tutor. Her details will appear here once provided; nothing on this page is invented.",
-    "aboutT": "About her",
-    "approachT": "How she teaches",
+    "eyebrow": "Our Tutors",
+    "lead": "The academy's teaching team is introduced below. Individual tutor profiles will be added as they are provided.",
+    "aboutT": "About the team",
+    "approachT": "How our tutors teach",
     "approach": [
       {
         "t": "Precision first",
@@ -494,11 +482,9 @@
         "d": "A student who knows why they are right carries it into everything else."
       }
     ],
-    "subjectsT": "What she teaches",
-    "credsT": "Qualifications and experience",
-    "langsT": "Languages",
-    "langs": "[Languages taught in]",
-    "book": "Book a free trial with her"
+    "subjectsT": "What our tutors teach",
+    "credsT": "Qualifications and expertise",
+    "book": "Book a free trial"
   },
   "faqPage": {
     "eyebrow": "FAQ",
@@ -510,7 +496,7 @@
         "items": [
           {
             "q": "What is Taliah Academy?",
-            "a": "A private online academy offering live lessons in Quran reading, Tajweed, memorisation, Arabic and Islamic studies, taught by one dedicated tutor."
+            "a": "A private online academy offering live lessons in Quran reading, Tajweed, memorisation, Arabic and Islamic studies, taught by a team of qualified tutors."
           },
           {
             "q": "Who can study here?",
@@ -518,7 +504,7 @@
           },
           {
             "q": "How do I start?",
-            "a": "Book a free trial lesson. You meet the tutor, she assesses the student's level, and then you choose a plan if you wish to continue."
+            "a": "Book a free trial lesson. You meet your tutor, who assesses the student's level, and then you choose a plan if you wish to continue."
           },
           {
             "q": "Is the trial lesson really free?",
@@ -535,11 +521,11 @@
         "items": [
           {
             "q": "Which course should I choose?",
-            "a": "Tell us the student's age, level and goal when you book. The tutor confirms the right course in the trial lesson."
+            "a": "Tell us the student's age, level and goal when you book. Your tutor confirms the right course in the trial lesson."
           },
           {
             "q": "Can I combine courses?",
-            "a": "Yes. Many students combine recitation with memorisation or Arabic. The plan is set with the tutor."
+            "a": "Yes. Many students combine recitation with memorisation or Arabic. The plan is set with your tutor."
           },
           {
             "q": "How long does a course take?",
@@ -552,11 +538,11 @@
         ]
       },
       {
-        "t": "Lessons and tutor",
+        "t": "Lessons and tutors",
         "items": [
           {
             "q": "Who teaches the lessons?",
-            "a": "Every lesson is taught by the academy's one tutor. You are never passed between teachers."
+            "a": "Lessons are taught by the academy's team of qualified tutors, which includes Al-Azhar graduates and Ijazah holders. The academy assigns a tutor to each student."
           },
           {
             "q": "Are lessons live or recorded?",
@@ -577,7 +563,7 @@
         "items": [
           {
             "q": "Can I choose my lesson times?",
-            "a": "Yes, from the tutor's available times, shown in your own time zone when you book."
+            "a": "Yes, from your tutor's available times, shown in your own time zone when you book."
           },
           {
             "q": "Can I change or cancel a lesson?",
@@ -585,7 +571,7 @@
           },
           {
             "q": "What if we travel or need a break?",
-            "a": "Tell the tutor in advance and a pause can be arranged. [Exact terms to be confirmed.]"
+            "a": "Tell your tutor in advance and a pause can be arranged. [Exact terms to be confirmed.]"
           }
         ]
       },
@@ -618,7 +604,7 @@
     "lead": "Choose how often and how long. The price follows one hourly rate, and the first lesson is free.",
     "includesT": "Every plan includes",
     "includes": [
-      "Live one-to-one lessons with the same tutor",
+      "Live one-to-one lessons with a qualified tutor",
       "A personal learning plan",
       "Fixed weekly times in your time zone",
       "A free trial lesson before any payment"
@@ -661,7 +647,7 @@
     "stepOf": "Step {n} of {total}",
     "courseQ": "Which course interests you?",
     "unsure": "Not sure yet",
-    "unsureD": "The tutor will advise in the trial lesson.",
+    "unsureD": "Your tutor will advise in the trial lesson.",
     "studentQ": "Who is the student?",
     "studentName": "Student's full name",
     "age": "The student is",
@@ -789,7 +775,7 @@
       "whatsapp": "Message on WhatsApp",
       "email": "Send an email",
       "faq": "Read the FAQ",
-      "tutor": "Our Tutor page",
+      "tutor": "Our Tutors page",
       "about": "About the academy",
       "advisor": "Recommend a path for me",
       "prefill": "Prepare my booking",
@@ -800,11 +786,11 @@
       "thanks": "You are most welcome. If anything else comes to mind, just ask.",
       "courses": "We teach five courses, all live and one-to-one, for children and adults. Choose one to see what it covers, or let me recommend a path.",
       "pricing": "Plans are monthly and depend on two choices: lessons per week (1 to 5) and lesson length (30, 45 or 60 minutes). Prices run from {min} to {max} a month, and the trial lesson is free. These prices are provisional until launch.",
-      "schedule": "You choose your lesson times from the tutor's available times, shown in your own time zone. Lessons run on fixed days each week, from one to five lessons a week.",
+      "schedule": "You choose your lesson times from your tutor's available times, shown in your own time zone. Lessons run on fixed days each week, from one to five lessons a week.",
       "enroll": "Booking a free trial takes five short steps:\n1. Choose a course (or “Not sure yet”).\n2. Tell us about the student.\n3. Pick your preferred days and time.\n4. Leave your email and WhatsApp number.\n5. Review and send.\nNo payment is taken. I can prepare the form with your details if you like.",
-      "trial": "The first lesson is free and comes before any payment. You meet the tutor, she assesses the student's level, and you decide afterwards whether to continue.",
+      "trial": "The first lesson is free and comes before any payment. You meet your tutor, who assesses the student's level, and you decide afterwards whether to continue.",
       "method": "Every student follows four moves: an assessment in the trial lesson, a personal plan, live one-to-one teaching where mistakes are corrected as they happen, and regular review with clear feedback.",
-      "tutor": "Every lesson is taught by the academy's one tutor, so the student is never passed between teachers. Her full profile will be published on the Our Tutor page.",
+      "tutor": "Lessons are taught by the academy's team of qualified tutors, with expertise in Quranic studies, Arabic and Tajweed. The team includes Al-Azhar graduates and Ijazah holders. Individual tutor profiles are not published yet.",
       "contact": "You can reach the academy directly on WhatsApp or by email. WhatsApp is usually quickest.",
       "payment": "Payment is made securely through PayPal, in US dollars. The academy never sees or stores card details.",
       "policy": "The academy's rescheduling, cancellation and refund terms are being finalised and will be published before launch. For now, please ask the academy directly.",
@@ -832,7 +818,7 @@
       "understand": "Understand Islam better",
       "one": "I would suggest {first}.",
       "two": "I would suggest starting with {first}, then moving on to {second}.",
-      "childNote": "For children, shorter lessons a few times a week often work well; the tutor will advise after the trial.",
+      "childNote": "For children, shorter lessons a few times a week often work well; your tutor will advise after the trial.",
       "confirm": "The trial lesson confirms the right starting point before any payment."
     },
     "lead": {

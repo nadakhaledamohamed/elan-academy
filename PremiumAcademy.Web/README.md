@@ -39,7 +39,7 @@ Built: design system, both themes, English and Arabic (RTL), and every public pa
 | `/` | Home: hero, statistics, course carousel, guidance prompt, why Taliah, learning method, journey, tutor, plans, testimonials, FAQ, calls to action |
 | `/courses`, `/courses/[slug]` | Course list and five course pages (who it is for, what is taught, outcomes, format) |
 | `/about` | Who we are, what we teach, method, vision, mission and commitments |
-| `/tutor` | Tutor profile (awaiting her details) |
+| `/tutor` | The teaching team (individual tutor profiles not yet provided) |
 | `/fees` | Plan builder and what every plan includes |
 | `/faq` | Grouped questions with section navigation |
 | `/book` | Five-step free-trial request |
@@ -78,7 +78,7 @@ The advisor answers from the academy's published content and needs no server. To
 - Privacy and Terms text.
 - Course pictures in `src/assets/courses` are cropped from the owner's mock-up image at low resolution. Replace them with final, licensed images of the same proportions (about 900 × 1100 px).
 - Testimonial cards are labelled empty slots until real feedback is supplied (`testimonials.*`).
-- Tutor name, title, biography and credentials (`tutor.*` in both message files), shown in square brackets.
+- Individual tutor profiles. The site describes the teaching team from the owner's text (`team.*` in both message files) and names no one.
 - Lesson platform and cancellation policy in the FAQ, shown in square brackets.
 - Plan prices in `src/content/site.ts` are provisional and flagged on the page.
 - Course descriptions, philosophy and method copy are drafts for approval.

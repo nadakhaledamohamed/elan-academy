@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useReducedMotion } from 'framer-motion';
-import { ArrowRight, BookOpen, Check, Clock, GraduationCap, Heart, Home, Languages, MessageCircle, ShieldCheck, Sparkles, Target, Users, CalendarClock, Eye } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Clock, GraduationCap, Heart, Home, MessageCircle, ShieldCheck, Sparkles, Target, Users, CalendarClock, Eye } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { contact, courses, type CourseSlug } from '@/content/site';
 import { coursePhotos } from '@/assets/courses';
@@ -241,28 +241,24 @@ export function AboutPage() {
 /* ------------------------------ Tutor ------------------------------ */
 export function TutorPage() {
   const t = useTranslations();
-  const creds = t.raw('tutor.creds') as string[];
+  const creds = t.raw('team.creds') as string[];
   const approach = t.raw('tutorPage.approach') as TD[];
   return (
     <>
-      <PageHero eyebrow={t('tutorPage.eyebrow')} title={t('tutor.name')} lead={t('tutorPage.lead')} crumbs={[{ href: '/tutor', label: t('nav.tutor') }]}>
+      <PageHero eyebrow={t('tutorPage.eyebrow')} title={t('team.title')} lead={t('tutorPage.lead')} crumbs={[{ href: '/tutor', label: t('nav.tutor') }]}>
         <Magnetic><Link href="/book" className="btn btn-gold">{t('tutorPage.book')}<Arrow /></Link></Magnetic>
       </PageHero>
       <section className="section">
         <div className="container-page grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <div className="on-emerald emerald-panel relative flex h-full flex-col items-center gap-6 overflow-hidden rounded-[32px] border border-white/10 p-10 text-center">
+            <div className="on-emerald emerald-panel relative flex h-full flex-col items-center justify-center gap-6 overflow-hidden rounded-[32px] border border-white/10 p-10 text-center">
               <div className="relative h-56 w-56">
                 <div className="glow absolute inset-4 rounded-full" style={{ background: 'radial-gradient(circle, rgb(200 162 84 / 0.4), transparent 70%)', filter: 'blur(24px)' }} aria-hidden="true" />
                 <Rosette id="gold-tp" fold={12} step={5} className="relative h-full w-full" />
               </div>
               <div>
-                <p className="text-[1.6rem] font-bold tracking-[-0.02em]">{t('tutor.name')}</p>
-                <p className="mt-1 font-semibold text-accent">{t('tutor.role')}</p>
-              </div>
-              <div className="w-full border-t border-white/10 pt-5 text-start">
-                <p className="eyebrow"><Languages size={14} aria-hidden="true" />{t('tutorPage.langsT')}</p>
-                <p className="mt-2 text-muted">{t('tutorPage.langs')}</p>
+                <p className="text-[1.6rem] font-bold tracking-[-0.02em]">{t('team.title')}</p>
+                <p className="mt-1 font-semibold text-accent">{t('trust.items.2')}</p>
               </div>
             </div>
           </Reveal>
@@ -270,7 +266,7 @@ export function TutorPage() {
             <Reveal>
               <div className="glass rounded-3xl p-7">
                 <p className="eyebrow">{t('tutorPage.aboutT')}</p>
-                <p className="lead mt-3">{t('tutor.body')}</p>
+                <p className="mt-3 text-[1.02rem] leading-[1.85] text-muted">{t('team.body')}</p>
               </div>
             </Reveal>
             <Reveal>
