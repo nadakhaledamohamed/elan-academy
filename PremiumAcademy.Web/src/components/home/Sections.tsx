@@ -245,9 +245,9 @@ export function Journey() {
   );
 }
 
-/** Tutor: typography and geometry only. Bracketed items are placeholders. */
+/** Tutors: the team description, with typography and geometry only (no photographs). */
 export function Tutor() {
-  const t = useTranslations('tutor');
+  const t = useTranslations('team');
   const creds = t.raw('creds') as string[];
   return (
     <section className="section !pt-0">
@@ -257,9 +257,8 @@ export function Tutor() {
             <div className="glass relative grid items-center gap-10 overflow-hidden rounded-[35px] !bg-bg p-8 md:grid-cols-[1fr_auto] md:p-14">
               <div className="flex flex-col gap-5">
                 <p className="eyebrow">{t('label')}</p>
-                <RevealText text={t('name')} className="h-section" />
-                <p className="text-lg font-semibold text-accent">{t('role')}</p>
-                <p className="lead max-w-xl">{t('body')}</p>
+                <RevealText text={t('title')} className="h-section" />
+                <p className="max-w-2xl text-[1.02rem] leading-[1.85] text-muted">{t('body')}</p>
                 <ul className="flex flex-wrap gap-2.5">
                   {creds.map((c) => (
                     <li key={c} className="hairline rounded-full border px-4 py-2 text-[0.9rem] text-muted">{c}</li>

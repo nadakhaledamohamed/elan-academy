@@ -917,5 +917,16 @@
     "errUnconfirmed": "The payment could not be confirmed. If PayPal shows a charge, do not pay again: contact the academy with reference {ref}.",
     "errPaypalLoad": "PayPal could not be loaded. Check your connection, or switch off any content blocker for this page.",
     "retry": "Try again"
+  },
+  "team": {
+    "label": "Our Tutors",
+    "title": "Our team of tutors",
+    "body": "At Taliah Academy, we take pride in our team of knowledgeable, dedicated, and professionally qualified tutors with diverse academic backgrounds and expertise in Quranic studies, Arabic language, and Tajweed. Our team includes Al-Azhar graduates and Ijazah holders, bringing valuable scholarly knowledge and teaching experience to our academy. With a commitment to excellence and a supportive, student-centred approach, our tutors provide engaging and personalized learning experiences tailored to each student's level and goals, helping them develop confidence and build a meaningful connection with the Quran.",
+    "creds": [
+      "Al-Azhar graduates",
+      "Ijazah holders",
+      "Quranic studies · Arabic · Tajweed"
+    ],
+    "link": "About our tutors"
   }
 }
