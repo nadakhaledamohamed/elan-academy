@@ -80,19 +80,20 @@
         "name": "Foundation",
         "audience": "Children and adults",
         "level": "Beginner",
-        "desc": "Arabic letters, their sounds and first steps in reading the Quran, for students starting from the beginning."
+        "desc": "Specially designed for beginners who want to learn how to read the Quran from scratch.",
+        "long": "The Foundation Course at Taliah Academy is specially designed for beginners who want to learn how to read the Quran from scratch. Through step-by-step lessons, students learn the Arabic alphabet, correct pronunciation, Harakaat, joining letters, and essential reading skills to confidently read the Quran."
       },
       "tajweed": {
-        "name": "Quran Recitation and Tajweed",
-        "audience": "Children and adults",
-        "level": "All levels",
-        "desc": "The rules of recitation: points of articulation, the qualities of each letter and how to apply them when reading."
+        "name": "Quran Recitation & Tajweed",
+        "audience": "Children & Adults",
+        "level": "All Levels",
+        "desc": "Improve your Quranic recitation through learning and applying the rules of Tajweed. Develop accurate pronunciation, beautiful recitation, and confidence while following the Prophetic tradition."
       },
       "hifz": {
         "name": "Quran Memorisation",
         "audience": "Children and adults",
         "level": "Tailored to the student",
-        "desc": "A personal memorisation plan with regular revision, so what is learned stays learned."
+        "desc": "A personalized Quran memorization plan with structured revision and regular practice to help you retain what you learn and build lasting memorization."
       },
       "arabic": {
         "name": "Arabic Language",
@@ -276,9 +277,10 @@
       "Begin reading short passages of the Quran"
     ],
     "tajweed": [
-      "Pronounce each letter from its correct point",
-      "Apply the main rules of recitation as you read",
-      "Recite with steady rhythm and confidence"
+      "Pronounce letters correctly",
+      "Apply Tajweed rules while reciting",
+      "Recite with fluency, rhythm, and confidence",
+      "Beautify your recitation in accordance with the Sunnah"
     ],
     "hifz": [
       "Follow a personal memorisation schedule",
@@ -367,14 +369,15 @@
         ]
       },
       "tajweed": {
-        "for": "Children and adults who can read and want their recitation to be accurate and steady.",
+        "for": "Children and adults who can read Arabic and want to improve their Quranic recitation.",
         "topics": [
-          "Where each letter is pronounced from",
-          "The qualities that distinguish similar letters",
-          "The core rules of Tajweed, one at a time",
-          "Applying each rule while reciting",
-          "Hearing and correcting your own mistakes"
-        ]
+          "Correct points of articulation (Makharij Al-Huruf)",
+          "Characteristics of Arabic letters (Sifat Al-Huruf)",
+          "Essential rules of Tajweed",
+          "Practical application during Quran recitation",
+          "Recognizing and correcting pronunciation mistakes"
+        ],
+        "outcomesIntro": "Develop a beautiful, accurate, and confident Quranic recitation through the study and practical application of Tajweed. Learn to pronounce every letter correctly, understand its characteristics, and apply the rules of recitation with care and precision. Along the way, work towards beautifying your recitation in accordance with the Sunnah of Prophet Muhammad ﷺ."
       },
       "hifz": {
         "for": "Children and adults who want to memorise part or all of the Quran with a plan they can keep.",

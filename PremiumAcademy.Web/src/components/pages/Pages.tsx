@@ -56,10 +56,13 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
   const name = t(`courses.items.${slug}.name`);
   const topics = t.raw(`coursesPage.detail.${slug}.topics`) as string[];
   const outcomes = t.raw(`outcomes.${slug}`) as string[];
+  // Optional per course: a fuller description for this page, and a paragraph above the outcomes list.
+  const lead = t.has(`courses.items.${slug}.long`) ? t(`courses.items.${slug}.long`) : t(`courses.items.${slug}.desc`);
+  const outcomesIntro = t.has(`coursesPage.detail.${slug}.outcomesIntro`) ? t(`coursesPage.detail.${slug}.outcomesIntro`) : null;
   const others = courses.filter((c) => c.slug !== slug);
   return (
     <>
-      <PageHero eyebrow={`${t('courses.items.' + slug + '.level')} · ${t('courses.items.' + slug + '.audience')}`} title={name} lead={t(`courses.items.${slug}.desc`)} crumbs={[{ href: '/courses', label: t('nav.courses') }, { href: `/courses/${slug}`, label: name }]}>
+      <PageHero eyebrow={`${t('courses.items.' + slug + '.level')} · ${t('courses.items.' + slug + '.audience')}`} title={name} lead={lead} crumbs={[{ href: '/courses', label: t('nav.courses') }, { href: `/courses/${slug}`, label: name }]}>
         <Magnetic><AddToCartButton preset={{ course: slug }} label={t('cart.enrol')} /></Magnetic>
         <Link href="/book" className="btn btn-ghost">{t('coursesPage.book')}<Arrow /></Link>
       </PageHero>
@@ -98,6 +101,7 @@ export function CourseDetailPage({ slug }: { slug: CourseSlug }) {
             <Reveal>
               <div className="on-emerald emerald-panel rounded-3xl border border-white/10 p-7">
                 <p className="eyebrow">{t('coursesPage.outcomes')}</p>
+                {outcomesIntro && <p className="mt-4 leading-[1.8] text-ink/85">{outcomesIntro}</p>}
                 <ul className="mt-5 flex flex-col gap-3 text-[1rem]">
                   {outcomes.map((o) => (
                     <li key={o} className="check-li"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/20 text-gold"><Check size={14} aria-hidden="true" /></span>{o}</li>
