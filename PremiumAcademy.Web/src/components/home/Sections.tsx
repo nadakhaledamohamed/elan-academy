@@ -264,7 +264,6 @@ export function Tutor() {
                     <li key={c} className="hairline rounded-full border px-4 py-2 text-[0.9rem] text-muted">{c}</li>
                   ))}
                 </ul>
-                <Link href="/tutor" className="btn btn-ghost self-start">{t('link')}<ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" /></Link>
               </div>
               <div className="relative mx-auto h-56 w-56 md:h-72 md:w-72">
                 <div className="glow absolute inset-4 rounded-full" style={{ background: 'radial-gradient(circle, rgb(200 162 84 / 0.35), transparent 70%)', filter: 'blur(24px)' }} aria-hidden="true" />
