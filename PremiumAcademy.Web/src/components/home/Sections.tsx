@@ -5,9 +5,9 @@ import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, CalendarClock, Check, Gift, MessageCircle, Plus, Quote, RefreshCcw, Route, Search, UserCheck, Video } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { contact, courses, metrics } from '@/content/site';
+import { contact, courses } from '@/content/site';
 import { Halo, Rosette } from '@/components/geometry/Rosette';
-import { Counter, Magnetic, Reveal, Stagger, StaggerItem, Tilt, ease } from '@/components/motion';
+import { Magnetic, Reveal, Stagger, StaggerItem, Tilt, ease } from '@/components/motion';
 import { RevealText, useScrub } from '@/components/scroll';
 import { cn } from '@/lib/cn';
 
@@ -42,42 +42,16 @@ export function Marquee() {
   );
 }
 
-/** Academy introduction beside the four headline figures. A figure appears only once it is confirmed in content/site.ts. */
+/** Academy introduction. The headline figures were removed at the owner's request; the data slots remain in content/site.ts. */
 export function Stats() {
   const t = useTranslations();
   return (
     <section className="section !pb-0">
-      <div className="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div className="flex flex-col gap-5">
-          <Heading label={t('intro.label')} title={t('intro.title')} lead={t('intro.p1')} />
-          <Reveal delay={0.2}>
-            <Link href="/about" className="btn btn-ghost">{t('intro.link')}<ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" /></Link>
-          </Reveal>
-        </div>
-        <div>
-          <Stagger className="grid grid-cols-2 gap-4">
-            {metrics.map((m) => (
-              <StaggerItem key={m.key}>
-                <Tilt className="glass h-full rounded-3xl p-6" max={5}>
-                  {m.value === null ? (
-                    <>
-                      <p className="gold-text text-[clamp(2.2rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em]" aria-hidden="true">—</p>
-                      <p className="mt-3 text-[0.98rem] font-semibold leading-snug">{t(`metrics.items.${m.key}`)}</p>
-                      <p className="mt-2 inline-block rounded-full border border-dashed border-gold/60 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-gold">{t('metrics.pending')}</p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="gold-text text-[clamp(2.2rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em]" dir="ltr">
-                        <Counter value={m.value} suffix={m.suffix} />
-                      </p>
-                      <p className="mt-3 text-[0.98rem] font-semibold leading-snug">{t(`metrics.items.${m.key}`)}</p>
-                    </>
-                  )}
-                </Tilt>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+      <div className="container-page flex flex-col items-center gap-7 text-center">
+        <Heading label={t('intro.label')} title={t('intro.title')} lead={t('intro.p1')} center />
+        <Reveal delay={0.2}>
+          <Link href="/about" className="btn btn-ghost">{t('intro.link')}<ArrowRight size={17} aria-hidden="true" className="rtl:-scale-x-100" /></Link>
+        </Reveal>
       </div>
     </section>
   );
