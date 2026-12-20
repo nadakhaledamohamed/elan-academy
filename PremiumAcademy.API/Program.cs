@@ -52,6 +52,12 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 app.UseSecurityHeaders();
+// Nothing under /api/admin may be kept by a browser or a proxy, including refusals.
+app.Use((context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/api/admin")) context.Response.Headers.CacheControl = "no-store";
+    return next();
+});
 app.UseCors(WebSetup.SiteCors);
 app.UseRateLimiter();
 app.UseAuthentication();

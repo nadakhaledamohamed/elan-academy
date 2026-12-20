@@ -19,6 +19,8 @@ public sealed class AuditTrail(IAdminStore store, IHttpContextAccessor http, Tim
         var context = http.HttpContext;
         var user = context?.User;
         var changed = (changes ?? []).Where(c => !Equals(c.Before, c.After)).ToDictionary(c => c.Field, c => new[] { c.Before, c.After });
+        // An update that changed nothing is not an event: saving a form twice does not fill the log.
+        if (changes is not null && changed.Count == 0) return;
         store.StageAudit(new AuditLog
         {
             AtUtc = clock.GetUtcNow(),
