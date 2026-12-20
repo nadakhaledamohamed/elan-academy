@@ -63,6 +63,18 @@ A visitor adds a course with a plan (lessons a week × lesson length) to the car
 
 Prices shown in the cart come from `src/content/site.ts`. The amount actually charged is the one the server returns from its own catalogue, so keep the two in step.
 
+## Admin panel
+
+`/en/admin` and `/ar/admin` are static pages like the rest of the site (`src/app/[locale]/admin`, `src/components/admin`, `src/lib/admin/client.ts`). They contain no data: after sign-in everything is fetched from the API with a bearer token, and the API alone decides what each account may see or do. Hiding a menu item is a convenience, not a protection.
+
+- Tokens are kept in memory and `sessionStorage` (one tab, gone when it closes); never in `localStorage` or cookies. A failed refresh signs the admin out.
+- The panel needs `NEXT_PUBLIC_API_URL`; without it the sign-in page says so.
+- Its text lives in `src/components/admin/text.ts`, not in `messages/*.json`, so public pages do not carry it.
+- The public header, footer, chat and cart are left out on admin routes (`PublicOnly`).
+- `public/_headers` marks admin pages as not indexable and not frameable on Cloudflare Pages.
+
+Built so far: sign-in and first-account setup, overview counts, trial requests, messages, orders (read), plans and prices, admin accounts, activity log, my account (password, two-step sign-in).
+
 ## Forms
 
 With `NEXT_PUBLIC_API_URL` set (in `.env.local`), the booking and contact forms save to `PremiumAcademy.API` and show the visitor a reference. The wording says the request was received, not confirmed, and says no confirmation email is sent, because email is not connected yet. If the variable is empty, or the server cannot be reached, the forms write the request into WhatsApp or the visitor's email app instead and say so on screen.
