@@ -2,7 +2,8 @@ using Microsoft.AspNetCore.Identity;
 
 namespace PremiumAcademy.API.Domain;
 
-public enum AdminRole { Owner, Admin, Finance, Tutor, ContentEditor }
+// Staff roles only. Students and tutors are records the staff manage; they never sign in.
+public enum AdminRole { Owner, Admin, Finance, ContentEditor }
 
 /// <summary>A person who may sign in to the admin panel. Students never have one of these.</summary>
 public sealed class AdminUser : IdentityUser<Guid>

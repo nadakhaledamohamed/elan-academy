@@ -22,7 +22,7 @@ public static class WebSetup
         {
             var origins = (config.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
                 .Select(o => o.Trim().TrimEnd('/')).Where(o => o.Length > 0).ToArray();
-            options.AddPolicy(SiteCors, policy => policy.WithOrigins(origins).WithMethods("GET", "POST", "PUT", "PATCH", "DELETE").WithHeaders("Content-Type", "Authorization"));
+            options.AddPolicy(SiteCors, policy => policy.WithOrigins(origins).WithMethods("GET", "POST", "PUT", "PATCH", "DELETE").WithHeaders("Content-Type", "Authorization", "X-Admin-Key"));
         });
         return services;
     }

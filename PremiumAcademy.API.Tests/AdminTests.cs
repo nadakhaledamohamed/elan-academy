@@ -71,7 +71,7 @@ public sealed class AdminTests(PayPalFactory factory) : IClassFixture<PayPalFact
     [MemberData(nameof(ReadRules))]
     public async Task Each_role_reaches_only_what_it_is_allowed_to(string method, string path, string[] allowed)
     {
-        foreach (var role in new[] { "owner", "admin", "finance", "tutor", "content_editor" })
+        foreach (var role in new[] { "owner", "admin", "finance", "content_editor" })
         {
             var client = role == "owner" ? factory.AdminClient() : await factory.ClientForAsync(role);
             // An empty body: an allowed caller gets past the permission check and is then told the request is incomplete or the record is missing.
@@ -236,6 +236,9 @@ public sealed class AdminTests(PayPalFactory factory) : IClassFixture<PayPalFact
         var (id, email) = await factory.CreateUserAsync("finance");
         Assert.Equal(HttpStatusCode.BadRequest, (await owner.PostAsJsonAsync("/api/admin/users", new { email, name = "Twice", role = "admin", password = Password })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await owner.PostAsJsonAsync("/api/admin/users", new { email = "x@taliah.test", name = "X", role = "superuser", password = Password })).StatusCode);
+        // Tutors and students are records, never accounts: there is no such role to give.
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.PostAsJsonAsync("/api/admin/users", new { email = "t@taliah.test", name = "T", role = "tutor", password = Password })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await owner.PostAsJsonAsync("/api/admin/users", new { email = "s@taliah.test", name = "S", role = "student", password = Password })).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await owner.PostAsJsonAsync("/api/admin/users", new { email = "y@taliah.test", name = "Y", role = "admin", password = "weak" })).StatusCode);
 
         // A change of role takes effect at once: the old session, with the old permissions, is ended.

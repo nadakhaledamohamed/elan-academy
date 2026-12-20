@@ -23,7 +23,7 @@ public static class Perm
         [BookingsRead, BookingsWrite, MessagesRead, MessagesWrite, OrdersRead, CatalogRead, CatalogWrite, AuditRead, UsersManage, SettingsManage];
 
     /// <summary>
-    /// Tutor and Content editor can sign in and manage their own account, but hold no data permissions yet:
+    /// Content editor can sign in and manage their own account, but holds no data permissions yet:
     /// a tutor's "own students and lessons" and the editable website content do not exist until later stages,
     /// and until then giving either role anything would be giving it everyone's data.
     /// </summary>
@@ -32,7 +32,6 @@ public static class Perm
         [AdminRole.Owner] = All,
         [AdminRole.Admin] = [BookingsRead, BookingsWrite, MessagesRead, MessagesWrite, OrdersRead, CatalogRead, CatalogWrite, AuditRead],
         [AdminRole.Finance] = [OrdersRead, CatalogRead],
-        [AdminRole.Tutor] = [],
         [AdminRole.ContentEditor] = [],
     };
 
@@ -44,7 +43,6 @@ public static class Perm
         AdminRole.Owner => "owner",
         AdminRole.Admin => "admin",
         AdminRole.Finance => "finance",
-        AdminRole.Tutor => "tutor",
         _ => "content_editor",
     };
 
