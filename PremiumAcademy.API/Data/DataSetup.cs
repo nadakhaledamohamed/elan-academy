@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using PremiumAcademy.API.Domain;
@@ -22,6 +23,11 @@ public static class DataSetup
             options.UseNpgsql(PostgresUrl.ToConnectionString(connection), pg => pg.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null));
         });
         services.AddScoped<IAcademyStore, EfAcademyStore>();
+        services.AddScoped<IAdminStore, EfAdminStore>();
+        // Admin accounts: ASP.NET Core Identity keeps the users, password hashes, lockout counters and authenticator keys.
+        services.AddIdentityCore<AdminUser>(AdminAuthSetup.ConfigureIdentity)
+            .AddEntityFrameworkStores<AcademyDbContext>()
+            .AddTokenProvider<AuthenticatorTokenProvider<AdminUser>>(TokenOptions.DefaultAuthenticatorProvider);
         return services;
     }
 

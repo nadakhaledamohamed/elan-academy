@@ -24,6 +24,7 @@ builder.Services.AddSingleton<PayPalTokenCache>();
 builder.Services.AddHttpClient<PayPalClient>(client => client.Timeout = TimeSpan.FromSeconds(25));
 builder.Services.AddSiteCors();
 builder.Services.AddAcademyRateLimiting();
+builder.Services.AddAdminAuth();
 builder.Services.AddAcademyData();
 
 // Behind a hosting proxy (Render, Azure) the visitor's address and https arrive in forwarded
@@ -53,9 +54,13 @@ if (!app.Environment.IsDevelopment())
 app.UseSecurityHeaders();
 app.UseCors(WebSetup.SiteCors);
 app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapPublicEndpoints();
 app.MapOrderEndpoints();
+app.MapAdminAuthEndpoints();
+app.MapAdminUserEndpoints();
 app.MapAdminEndpoints();
 
 await app.InitialiseAcademyDataAsync();

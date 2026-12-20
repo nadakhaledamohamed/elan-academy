@@ -113,7 +113,7 @@ public static class OrderEndpoints
 
     private static async Task<IResult> CapturePayPalOrder(
         string reference, PayPalCaptureRequest request, IAcademyStore store, PayPalClient paypal,
-        TimeProvider clock, ILoggerFactory logs, CancellationToken ct)
+        TimeProvider clock, ILoggerFactory logs, AuditTrail audit, CancellationToken ct)
     {
         if (!paypal.IsConfigured) return NotConnected();
         var order = await Authorised(store, reference, request.Token, ct);
@@ -171,6 +171,10 @@ public static class OrderEndpoints
         }
         order.PayPalCaptureId = payment.CaptureId;
         order.UpdatedAtUtc = now;
+        // Logged by the system, not a person: the payer's browser triggered it and PayPal confirmed it.
+        audit.Stage("order.payment_" + (order.Status == OrderStatus.Paid ? "completed" : "under_review"), "order", order.Reference,
+            [new("status", StatusName(OrderStatus.PendingPayment), StatusName(order.Status)), new("paypalCaptureId", null, payment.CaptureId), new("amountUsd", null, order.TotalUsd)],
+            actorEmail: "system");
         await store.SaveOrderAsync(order, ct);
         log.LogInformation("Order {Reference} is {Status}; PayPal capture {Capture}", order.Reference, order.Status, payment.CaptureId);
         return TypedResults.Ok(Result(order));

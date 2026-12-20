@@ -2,10 +2,17 @@ namespace PremiumAcademy.API.Infrastructure;
 
 public sealed class AdminSettings
 {
-    /// <summary>Secret for the X-Admin-Key header. Set it in the environment, never in a committed file.</summary>
+    /// <summary>
+    /// Secret for the X-Admin-Key header. Its only use is creating the first Owner account; once any
+    /// admin account exists it does nothing and can be removed from the environment.
+    /// </summary>
     public string? ApiKey { get; set; }
     public const int MinimumKeyLength = 32;
     public bool IsConfigured => !string.IsNullOrWhiteSpace(ApiKey) && ApiKey.Length >= MinimumKeyLength;
+    /// <summary>How long an access token works before the panel must refresh it.</summary>
+    public int AccessTokenMinutes { get; set; } = 15;
+    /// <summary>How long a session can stay unused before signing in again is required.</summary>
+    public int RefreshTokenDays { get; set; } = 14;
 }
 
 public sealed class RateLimitSettings
@@ -15,6 +22,10 @@ public sealed class RateLimitSettings
     public int WindowSeconds { get; set; } = 600;
     /// <summary>All requests allowed per visitor address per minute.</summary>
     public int RequestsPerMinute { get; set; } = 240;
+    /// <summary>Sign-in attempts allowed per visitor address in each five minutes.</summary>
+    public int LoginsPerWindow { get; set; } = 10;
+    /// <summary>Requests one address may make to the admin API each minute.</summary>
+    public int AdminRequestsPerMinute { get; set; } = 300;
 }
 
 public sealed class PayPalSettings

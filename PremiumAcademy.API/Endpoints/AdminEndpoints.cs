@@ -6,27 +6,40 @@ using PremiumAcademy.API.Services;
 namespace PremiumAcademy.API.Endpoints;
 
 /// <summary>
-/// Tutor-only endpoints, all behind the X-Admin-Key header. They exist so the tutor can read
-/// requests and set her prices without a dashboard; use them from a tool such as Postman or curl.
+/// The admin panel's data endpoints. Every one names the permission it needs, which the server checks
+/// from the signed-in account on each request; nothing here trusts what the panel chooses to show.
+/// Every change writes an activity-log row in the same save as the change.
 /// </summary>
 public static class AdminEndpoints
 {
     public static void MapAdminEndpoints(this IEndpointRouteBuilder app)
     {
-        var admin = app.MapGroup("/api/admin")
-            .RequireRateLimiting(WebSetup.AdminLimit)
-            .AddEndpointFilter<AdminKeyFilter>();
+        var admin = app.MapGroup("/api/admin").RequireRateLimiting(WebSetup.AdminLimit).AddEndpointFilter(NoStore);
 
-        admin.MapGet("/trial-bookings", ListBookings);
-        admin.MapPatch("/trial-bookings/{reference}", UpdateBooking);
-        admin.MapGet("/contact-messages", ListMessages);
-        admin.MapPatch("/contact-messages/{id:guid}", UpdateMessage);
-        admin.MapGet("/orders", ListOrders);
-        admin.MapGet("/plans", ListPlans);
-        admin.MapPut("/plans/{code}", UpdatePlan);
+        admin.MapGet("/trial-bookings", ListBookings).RequireAuthorization(Perm.Policy(Perm.BookingsRead));
+        admin.MapPatch("/trial-bookings/{reference}", UpdateBooking).RequireAuthorization(Perm.Policy(Perm.BookingsWrite));
+        admin.MapGet("/contact-messages", ListMessages).RequireAuthorization(Perm.Policy(Perm.MessagesRead));
+        admin.MapPatch("/contact-messages/{id:guid}", UpdateMessage).RequireAuthorization(Perm.Policy(Perm.MessagesWrite));
+        admin.MapGet("/orders", ListOrders).RequireAuthorization(Perm.Policy(Perm.OrdersRead));
+        admin.MapGet("/plans", ListPlans).RequireAuthorization(Perm.Policy(Perm.CatalogRead));
+        admin.MapPut("/plans/{code}", UpdatePlan).RequireAuthorization(Perm.Policy(Perm.CatalogWrite));
     }
 
-    private static async Task<IResult> ListBookings(IAcademyStore store, CancellationToken ct, string? status = null, int page = 1, int pageSize = 25)
+    /// <summary>Admin answers hold personal data and must never sit in a browser or proxy cache.</summary>
+    public static async ValueTask<object?> NoStore(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    {
+        context.HttpContext.Response.Headers.CacheControl = "no-store";
+        return await next(context);
+    }
+
+    public static ListOptions Options(string? search, string? sort, string? dir, int page, int pageSize)
+    {
+        search = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+        if (search is { Length: > 100 }) search = search[..100];
+        return new ListOptions(search, sort?.Trim().ToLowerInvariant(), !string.Equals(dir, "asc", StringComparison.OrdinalIgnoreCase), Math.Max(1, page), Math.Clamp(pageSize, 1, 100));
+    }
+
+    private static async Task<IResult> ListBookings(IAcademyStore store, CancellationToken ct, string? status = null, string? search = null, string? sort = null, string? dir = null, int page = 1, int pageSize = 25)
     {
         BookingStatus? filter = null;
         if (!string.IsNullOrWhiteSpace(status))
@@ -34,12 +47,12 @@ public static class AdminEndpoints
             if (!TryParse<BookingStatus>(status, out var parsed)) return BadChoice<BookingStatus>("status");
             filter = parsed;
         }
-        (page, pageSize) = Clamp(page, pageSize);
-        var (items, total) = await store.ListBookingsAsync(filter, page, pageSize, ct);
-        return TypedResults.Ok(new Page<BookingAdminView>(items.Select(View).ToList(), page, pageSize, total));
+        var options = Options(search, sort, dir, page, pageSize);
+        var (items, total) = await store.ListBookingsAsync(filter, options, ct);
+        return TypedResults.Ok(new Page<BookingAdminView>(items.Select(View).ToList(), options.Page, options.PageSize, total));
     }
 
-    private static async Task<IResult> UpdateBooking(string reference, UpdateBookingRequest request, IAcademyStore store, TimeProvider clock, CancellationToken ct)
+    private static async Task<IResult> UpdateBooking(string reference, UpdateBookingRequest request, IAcademyStore store, AuditTrail audit, TimeProvider clock, CancellationToken ct)
     {
         BookingStatus? status = null;
         if (!string.IsNullOrWhiteSpace(request.Status))
@@ -51,11 +64,19 @@ public static class AdminEndpoints
         if (note is { Length: > 1000 }) return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["adminNote"] = ["Use 1000 characters or fewer."] });
         if (status is null && note is null) return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["request"] = ["Send a status, an adminNote, or both."] });
 
-        var updated = await store.UpdateBookingAsync(reference.Trim().ToUpperInvariant(), status, note, clock.GetUtcNow(), ct);
-        return updated is null ? TypedResults.NotFound() : TypedResults.Ok(View(updated));
+        var booking = await store.FindBookingAsync(reference.Trim().ToUpperInvariant(), ct);
+        if (booking is null) return TypedResults.NotFound();
+
+        var before = (Status: Lower(booking.Status), Note: booking.AdminNote);
+        if (status is { } s) booking.Status = s;
+        if (note is not null) booking.AdminNote = note.Length == 0 ? null : note;
+        booking.UpdatedAtUtc = clock.GetUtcNow();
+        audit.Stage("booking.updated", "trial_booking", booking.Reference, [new("status", before.Status, Lower(booking.Status)), new("adminNote", before.Note, booking.AdminNote)]);
+        await store.SaveChangesAsync(ct);
+        return TypedResults.Ok(View(booking));
     }
 
-    private static async Task<IResult> ListMessages(IAcademyStore store, CancellationToken ct, string? status = null, int page = 1, int pageSize = 25)
+    private static async Task<IResult> ListMessages(IAcademyStore store, CancellationToken ct, string? status = null, string? search = null, string? sort = null, string? dir = null, int page = 1, int pageSize = 25)
     {
         MessageStatus? filter = null;
         if (!string.IsNullOrWhiteSpace(status))
@@ -63,19 +84,24 @@ public static class AdminEndpoints
             if (!TryParse<MessageStatus>(status, out var parsed)) return BadChoice<MessageStatus>("status");
             filter = parsed;
         }
-        (page, pageSize) = Clamp(page, pageSize);
-        var (items, total) = await store.ListContactMessagesAsync(filter, page, pageSize, ct);
-        return TypedResults.Ok(new Page<ContactAdminView>(items.Select(View).ToList(), page, pageSize, total));
+        var options = Options(search, sort, dir, page, pageSize);
+        var (items, total) = await store.ListContactMessagesAsync(filter, options, ct);
+        return TypedResults.Ok(new Page<ContactAdminView>(items.Select(View).ToList(), options.Page, options.PageSize, total));
     }
 
-    private static async Task<IResult> UpdateMessage(Guid id, UpdateContactRequest request, IAcademyStore store, CancellationToken ct)
+    private static async Task<IResult> UpdateMessage(Guid id, UpdateContactRequest request, IAcademyStore store, AuditTrail audit, CancellationToken ct)
     {
         if (!TryParse<MessageStatus>(request.Status, out var status)) return BadChoice<MessageStatus>("status");
-        var updated = await store.UpdateContactMessageAsync(id, status, ct);
-        return updated is null ? TypedResults.NotFound() : TypedResults.Ok(View(updated));
+        var message = await store.FindContactMessageAsync(id, ct);
+        if (message is null) return TypedResults.NotFound();
+        var before = Lower(message.Status);
+        message.Status = status;
+        audit.Stage("message.updated", "contact_message", message.Id.ToString(), [new("status", before, Lower(message.Status))]);
+        await store.SaveChangesAsync(ct);
+        return TypedResults.Ok(View(message));
     }
 
-    private static async Task<IResult> ListOrders(IAcademyStore store, CancellationToken ct, string? status = null, int page = 1, int pageSize = 25)
+    private static async Task<IResult> ListOrders(IAcademyStore store, CancellationToken ct, string? status = null, string? search = null, string? sort = null, string? dir = null, int page = 1, int pageSize = 25)
     {
         OrderStatus? filter = status?.Trim().ToLowerInvariant() switch
         {
@@ -88,30 +114,34 @@ public static class AdminEndpoints
         };
         if (filter is { } f && !Enum.IsDefined(f))
             return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["status"] = ["Choose one of: pending_payment, payment_review, paid, cancelled."] });
-        (page, pageSize) = Clamp(page, pageSize);
-        var (items, total) = await store.ListOrdersAsync(filter, page, pageSize, ct);
-        return TypedResults.Ok(new Page<OrderAdminView>(items.Select(View).ToList(), page, pageSize, total));
+        var options = Options(search, sort, dir, page, pageSize);
+        var (items, total) = await store.ListOrdersAsync(filter, options, ct);
+        return TypedResults.Ok(new Page<OrderAdminView>(items.Select(View).ToList(), options.Page, options.PageSize, total));
     }
 
     private static async Task<IResult> ListPlans(IAcademyStore store, CancellationToken ct) =>
         TypedResults.Ok((await store.GetPlansAsync(includeInactive: true, ct)).Select(View).ToList());
 
-    private static async Task<IResult> UpdatePlan(string code, UpdatePlanRequest request, IAcademyStore store, ILoggerFactory logs, CancellationToken ct)
+    private static async Task<IResult> UpdatePlan(string code, UpdatePlanRequest request, IAcademyStore store, AuditTrail audit, CancellationToken ct)
     {
         if (request.MonthlyPriceUsd is null && request.IsActive is null)
             return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["request"] = ["Send monthlyPriceUsd, isActive, or both."] });
         if (request.MonthlyPriceUsd is { } price && (price <= 0 || price > 10_000 || decimal.Round(price, 2) != price))
             return TypedResults.ValidationProblem(new Dictionary<string, string[]> { ["monthlyPriceUsd"] = ["Use an amount above 0 and up to 10000, with at most two decimal places."] });
 
-        var updated = await store.UpdatePlanAsync(code.Trim().ToLowerInvariant(), request.MonthlyPriceUsd, request.IsActive, ct);
-        if (updated is null) return TypedResults.NotFound();
-        logs.CreateLogger("Catalog").LogInformation("Plan {Code} updated: price {Price} USD, active {Active}", updated.Code, updated.MonthlyPriceUsd, updated.IsActive);
-        return TypedResults.Ok(View(updated));
+        var plan = await store.FindPlanAsync(code.Trim().ToLowerInvariant(), ct);
+        if (plan is null) return TypedResults.NotFound();
+        var before = (plan.MonthlyPriceUsd, plan.IsActive);
+        if (request.MonthlyPriceUsd is { } p) plan.MonthlyPriceUsd = p;
+        if (request.IsActive is { } active) plan.IsActive = active;
+        audit.Stage("plan.updated", "plan", plan.Code, [new("monthlyPriceUsd", before.MonthlyPriceUsd, plan.MonthlyPriceUsd), new("isActive", before.IsActive, plan.IsActive)]);
+        await store.SaveChangesAsync(ct);
+        return TypedResults.Ok(View(plan));
     }
 
-    // ---- helpers ----
-    private static (int Page, int PageSize) Clamp(int page, int pageSize) => (Math.Max(1, page), Math.Clamp(pageSize, 1, 100));
+    private static string Lower<T>(T value) where T : struct, Enum => value.ToString().ToLowerInvariant();
 
+    // ---- helpers ----
     private static bool TryParse<T>(string? value, out T result) where T : struct, Enum
     {
         // Names only: "2" must not be accepted as a status.

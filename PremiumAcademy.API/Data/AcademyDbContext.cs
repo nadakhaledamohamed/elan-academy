@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using PremiumAcademy.API.Domain;
 
 namespace PremiumAcademy.API.Data;
 
-public sealed class AcademyDbContext(DbContextOptions<AcademyDbContext> options) : DbContext(options)
+/// <summary>The academy's tables, plus the admin accounts kept by ASP.NET Core Identity (users, their tokens and claims).</summary>
+public sealed class AcademyDbContext(DbContextOptions<AcademyDbContext> options) : IdentityUserContext<AdminUser, Guid>(options)
 {
     public DbSet<Course> Courses => Set<Course>();
     public DbSet<Plan> Plans => Set<Plan>();
@@ -11,9 +14,52 @@ public sealed class AcademyDbContext(DbContextOptions<AcademyDbContext> options)
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<AdminSession> AdminSessions => Set<AdminSession>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
+        base.OnModelCreating(model);
+
+        model.Entity<AdminUser>(e =>
+        {
+            e.ToTable("AdminUsers");
+            e.Property(x => x.DisplayName).HasMaxLength(80);
+            e.Property(x => x.Role).HasConversion<string>().HasMaxLength(20).IsUnicode(false);
+        });
+        model.Entity<IdentityUserClaim<Guid>>().ToTable("AdminUserClaims");
+        model.Entity<IdentityUserLogin<Guid>>().ToTable("AdminUserLogins");
+        model.Entity<IdentityUserToken<Guid>>().ToTable("AdminUserTokens");
+
+        model.Entity<AdminSession>(e =>
+        {
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.Property(x => x.AccessTokenHash).HasMaxLength(64).IsUnicode(false);
+            e.Property(x => x.RefreshTokenHash).HasMaxLength(64).IsUnicode(false);
+            e.Property(x => x.PreviousRefreshTokenHash).HasMaxLength(64).IsUnicode(false);
+            e.Property(x => x.Ip).HasMaxLength(45).IsUnicode(false);
+            e.Property(x => x.UserAgent).HasMaxLength(200);
+            e.HasIndex(x => x.AccessTokenHash).IsUnique();
+            e.HasIndex(x => x.RefreshTokenHash).IsUnique();
+            e.HasIndex(x => x.PreviousRefreshTokenHash);
+            e.HasIndex(x => x.UserId);
+            e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        model.Entity<AuditLog>(e =>
+        {
+            e.Property(x => x.ActorEmail).HasMaxLength(254);
+            e.Property(x => x.Action).HasMaxLength(60).IsUnicode(false);
+            e.Property(x => x.EntityType).HasMaxLength(40).IsUnicode(false);
+            e.Property(x => x.EntityId).HasMaxLength(64);
+            e.Property(x => x.Changes).HasColumnType("jsonb");
+            e.Property(x => x.Ip).HasMaxLength(45).IsUnicode(false);
+            e.HasIndex(x => x.AtUtc);
+            e.HasIndex(x => x.Action);
+            e.HasIndex(x => new { x.EntityType, x.EntityId });
+            e.HasIndex(x => x.ActorId);
+        });
+
         model.Entity<Course>(e =>
         {
             e.Property(x => x.Slug).HasMaxLength(40).IsUnicode(false);

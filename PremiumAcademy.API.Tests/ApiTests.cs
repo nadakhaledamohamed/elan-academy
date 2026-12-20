@@ -178,16 +178,21 @@ public sealed class ApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task Admin_endpoints_refuse_a_missing_or_wrong_key()
+    public async Task Admin_endpoints_refuse_anyone_without_a_valid_admin_token()
     {
+        _ = factory.AdminClient(); // the first account exists, so the setup key has nothing left to open
         var client = factory.CreateClient();
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/admin/trial-bookings")).StatusCode);
+        var none = await client.GetAsync("/api/admin/trial-bookings");
+        Assert.Equal(HttpStatusCode.Unauthorized, none.StatusCode);
+        Assert.Equal("no-store", none.Headers.CacheControl?.ToString());
 
-        client.DefaultRequestHeaders.Add("X-Admin-Key", ApiFactory.AdminKey + "x");
-        var wrong = await client.GetAsync("/api/admin/trial-bookings");
-        Assert.Equal(HttpStatusCode.Unauthorized, wrong.StatusCode);
-        Assert.Equal("no-store", wrong.Headers.CacheControl?.ToString());
+        client.DefaultRequestHeaders.Add("X-Admin-Key", ApiFactory.AdminKey);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/admin/trial-bookings")).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.PutAsJsonAsync("/api/admin/plans/w1-m30", new { monthlyPriceUsd = 1 })).StatusCode);
+
+        var forged = factory.Authorised("not-a-real-token");
+        foreach (var path in new[] { "trial-bookings", "contact-messages", "orders", "plans", "users", "roles", "audit-logs", "me" })
+            Assert.Equal(HttpStatusCode.Unauthorized, (await forged.GetAsync("/api/admin/" + path)).StatusCode);
     }
 
     [Fact]
@@ -276,12 +281,14 @@ public sealed class RateLimitTests(LimitedFormsFactory factory) : IClassFixture<
 public sealed class NoAdminKeyTests(NoAdminKeyFactory factory) : IClassFixture<NoAdminKeyFactory>
 {
     [Fact]
-    public async Task Without_a_configured_key_admin_endpoints_are_closed_to_everyone()
+    public async Task Without_a_configured_key_the_first_account_cannot_be_created_and_admin_data_stays_closed()
     {
         var client = factory.CreateClient();
-        Assert.Equal(HttpStatusCode.ServiceUnavailable, (await client.GetAsync("/api/admin/trial-bookings")).StatusCode);
         client.DefaultRequestHeaders.Add("X-Admin-Key", ApiFactory.AdminKey);
-        Assert.Equal(HttpStatusCode.ServiceUnavailable, (await client.GetAsync("/api/admin/plans")).StatusCode);
+        var setup = await client.PostAsJsonAsync("/api/admin/auth/bootstrap", new { email = "a@taliah.test", name = "A", password = ApiFactory.Password });
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, setup.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/admin/trial-bookings")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/admin/plans")).StatusCode);
     }
 }
 

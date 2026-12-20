@@ -84,3 +84,24 @@ public sealed record OrderAdminView(
     IReadOnlyList<OrderLine> Items, string StudentName, string AgeGroup, string? GuardianName,
     string Email, string Whatsapp, string TimeZone, string Language, string? Notes,
     string? PaypalOrderId, string? PaypalCaptureId);
+
+// ---- Admin accounts, sessions and the activity log ----
+public sealed record BootstrapRequest(string? Email, string? Name, string? Password);
+public sealed record LoginRequest(string? Email, string? Password, string? Code, string? RecoveryCode);
+public sealed record RefreshRequest(string? RefreshToken);
+public sealed record AdminMe(Guid Id, string Email, string Name, string Role, IReadOnlyList<string> Permissions, bool TwoFactorEnabled, bool MustChangePassword);
+/// <summary>The two tokens are shown once. The panel keeps them for the browser tab only and never in long-term storage.</summary>
+public sealed record SessionResponse(string AccessToken, string RefreshToken, int ExpiresInSeconds, AdminMe User);
+public sealed record ChangePasswordRequest(string? CurrentPassword, string? NewPassword);
+public sealed record TwoFactorSetup(string SharedKey, string OtpauthUri);
+public sealed record TwoFactorCodeRequest(string? Code);
+public sealed record TwoFactorEnabled(IReadOnlyList<string> RecoveryCodes);
+public sealed record PasswordConfirmRequest(string? Password);
+
+public sealed record AdminUserView(Guid Id, string Email, string Name, string Role, bool IsActive, bool TwoFactorEnabled, bool LockedOut, DateTimeOffset CreatedAtUtc, DateTimeOffset? LastLoginAtUtc);
+public sealed record CreateAdminUserRequest(string? Email, string? Name, string? Role, string? Password);
+public sealed record UpdateAdminUserRequest(string? Name, string? Role, bool? IsActive);
+public sealed record ResetAdminPasswordRequest(string? NewPassword);
+public sealed record RoleInfo(string Role, IReadOnlyList<string> Permissions);
+
+public sealed record AuditView(long Id, DateTimeOffset AtUtc, string ActorEmail, string Action, string EntityType, string EntityId, System.Text.Json.JsonElement Changes, string? Ip);

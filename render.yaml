@@ -1,0 +1,36 @@
+# Render blueprint for the API (https://render.com/docs/blueprint-spec).
+# In Render: New > Blueprint > pick this repository. Render then asks for every value marked "sync: false";
+# they are secrets and are typed into Render only, never committed here.
+services:
+  - type: web
+    name: taliah-academy-api
+    runtime: docker
+    plan: free            # sleeps after 15 idle minutes; "starter" stays awake
+    region: frankfurt
+    branch: main
+    rootDir: PremiumAcademy.API
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - PremiumAcademy.API/**
+    envVars:
+      # PostgreSQL address from Neon (postgresql://user:password@host/db?sslmode=require).
+      - key: ConnectionStrings__Default
+        sync: false
+      # The website's address; only pages served from here may call the API from a browser.
+      - key: Cors__AllowedOrigins__0
+        value: https://taliah-academy.pages.dev
+      # One-time setup secret (32+ characters) used to create the first Owner account. Remove it afterwards.
+      - key: Admin__ApiKey
+        sync: false
+      - key: PayPal__ClientId
+        sync: false
+      - key: PayPal__ClientSecret
+        sync: false
+      - key: PayPal__Environment
+        value: sandbox
+      # Render sits in front of the API, so the visitor's address arrives in a forwarded header.
+      - key: Proxy__TrustForwardedHeaders
+        value: "true"

@@ -12,6 +12,7 @@ public static class WebSetup
     public const string FormsLimit = "forms";
     public const string AdminLimit = "admin";
     public const string PaymentsLimit = "payments";
+    public const string LoginLimit = "login";
 
     /// <summary>Only the website's own addresses (Cors:AllowedOrigins) may call the API from a browser.</summary>
     public static IServiceCollection AddSiteCors(this IServiceCollection services)
@@ -21,7 +22,7 @@ public static class WebSetup
         {
             var origins = (config.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
                 .Select(o => o.Trim().TrimEnd('/')).Where(o => o.Length > 0).ToArray();
-            options.AddPolicy(SiteCors, policy => policy.WithOrigins(origins).WithMethods("GET", "POST").WithHeaders("Content-Type"));
+            options.AddPolicy(SiteCors, policy => policy.WithOrigins(origins).WithMethods("GET", "POST", "PUT", "PATCH", "DELETE").WithHeaders("Content-Type", "Authorization"));
         });
         return services;
     }
@@ -65,10 +66,19 @@ public static class WebSetup
                     QueueLimit = 0,
                 }));
 
+            // Sign-in, refresh and first-account setup: slow enough to make guessing pointless.
+            options.AddPolicy(LoginLimit, http =>
+                RateLimitPartition.GetFixedWindowLimiter(ClientKey(http), _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = Math.Max(1, Settings(http).LoginsPerWindow),
+                    Window = TimeSpan.FromMinutes(5),
+                    QueueLimit = 0,
+                }));
+
             options.AddPolicy(AdminLimit, http =>
                 RateLimitPartition.GetFixedWindowLimiter(ClientKey(http), _ => new FixedWindowRateLimiterOptions
                 {
-                    PermitLimit = 60,
+                    PermitLimit = Math.Max(1, Settings(http).AdminRequestsPerMinute),
                     Window = TimeSpan.FromMinutes(1),
                     QueueLimit = 0,
                 }));
